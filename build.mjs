@@ -42,7 +42,7 @@ const footer = () => `<footer><div class="wrap fgrid">
 <div><span class="brand">${mark(34, true)}${wm()}</span><span style="font:400 14px/1.5 var(--sans)">Independent guides, tested tools and honest numbers. Every article shows when it was last checked.</span></div>
 <div><span class="k">Work smarter</span>${site.sections.slice(0, 4).concat(site.sections[8]).map(s => `<a href="${secHref(s.slug)}">${e(s.name)}</a>`).join('')}</div>
 <div><span class="k">Grow</span>${[4, 5, 6, 7, 9].map(i => site.sections[i]).map(s => `<a href="${secHref(s.slug)}">${e(s.name)}</a>`).join('')}</div>
-<div><span class="k">About</span><a href="#">About us</a><a href="#">Editorial policy</a><a href="#">How we test</a><a href="#">Advertise</a><a href="#">Contact</a></div>
+<div><span class="k">About</span><a href="#">About us</a><a href="#">Editorial policy</a><a href="#">How we test</a><a href="#">Advertise</a><a href="brand.html">Logo &amp; brand</a><a href="#">Contact</a></div>
 </div><div class="wrap fbase"><span>© ${new Date().getFullYear()} ${e(site.name)}. Some links earn us a commission; it never changes what we recommend.</span><a href="#top">Back to top ↑</a></div></footer>
 ${overlays()}<script src="main.js" defer></script></body></html>`;
 const newsletter = () => `<section class="news" id="newsletter" style="scroll-margin-top:60px"><div style="display:flex;flex-direction:column;gap:10px"><span class="k">The newsletter</span><h2 class="h" style="font-size:44px;line-height:1">The Stack, every Friday</h2><p class="dek">One email: the AI tools that changed, the fixes people needed, and one growth idea worth trying. Free.</p></div>
