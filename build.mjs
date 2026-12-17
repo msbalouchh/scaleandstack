@@ -12,14 +12,15 @@ const svgSearch = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" s
 const svgMenu = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
 const svgX = c => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>`;
 const heroArt = (w, h) => `<svg width="100%" height="100%" viewBox="0 0 ${w} ${h}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#2A2926"/></pattern></defs><rect width="${w}" height="${h}" fill="url(#g)"/><circle cx="${w * .75}" cy="${h * .45}" r="${h * .33}" fill="none" stroke="#C2340F" stroke-width="3"/><circle cx="${w * .75}" cy="${h * .45}" r="${h * .21}" fill="#C2340F"/><path d="M60 ${h - 60}h260M60 ${h - 100}h180M60 ${h - 140}h220" stroke="#FBFAF7" stroke-width="10" stroke-linecap="round"/></svg>`;
+const mark = (n, dark) => `<svg width="${n}" height="${n}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="${dark ? '#FBFAF7' : '#111110'}"/><rect x="12" y="40" width="22" height="9" fill="${dark ? '#111110' : '#FBFAF7'}"/><rect x="19" y="27.5" width="24" height="9" fill="${dark ? '#111110' : '#FBFAF7'}"/><rect x="26" y="15" width="26" height="9" fill="#C2340F"/></svg>`;
+const wm = () => `<span class="wm">Scale<em>&amp;</em>Stack</span>`;
 const tile = (bg, fg, mark) => `<span class="pic"><span class="tile" style="background:${bg}"><span style="color:${fg}">${e(mark)}</span></span></span>`;
 
 function head(title, desc, canonical) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${e(title)}</title><meta name="description" content="${e(desc)}">${site.prelaunch ? '<meta name="robots" content="noindex">' : ''}
 <link rel="canonical" href="${site.url}/${canonical}"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}"><meta property="og:type" content="website"><meta name="theme-color" content="#111110">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css"></head><body id="top">`;
 }
 const overlays = () => `
@@ -28,17 +29,17 @@ const overlays = () => `
 <label for="q" class="sr">Search articles</label><input id="q" type="search" placeholder="Try excel, adsense, scam, startup…" autocomplete="off">
 <span class="meta" id="resultLabel" role="status">Popular right now</span><div class="res" id="results"></div></div></div>
 <div class="drawer" id="drawer"><div class="panel" role="dialog" aria-modal="true" aria-label="Menu">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span style="font:700 24px/1 var(--serif)">${e(site.name)}</span><button type="button" class="iconbtn" data-close-menu aria-label="Close menu">${svgX('#FBFAF7')}</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="brand">${mark(26, true)}${wm()}</span><button type="button" class="iconbtn" data-close-menu aria-label="Close menu">${svgX('#FBFAF7')}</button></div>
 <a href="#" data-open-search>Search<span aria-hidden="true">→</span></a>
 ${site.sections.map(s => `<a href="${secHref(s.slug)}">${e(s.name)}<span aria-hidden="true">→</span></a>`).join('')}</div></div>`;
 const bar = active => `<header class="bar"><div class="wrap">
 <button type="button" class="iconbtn menu-btn" data-open-menu aria-label="Open menu">${svgMenu}</button>
-<a href="index.html" class="logo">${e(site.name)}</a>
+<a href="index.html" class="brand" aria-label="${e(site.name)} home">${mark(30)}${wm()}</a>
 <nav aria-label="Sections"><a href="index.html">Home</a>${site.sections.slice(0, 8).map(s => `<a href="${secHref(s.slug)}"${s.slug === active ? ' class="on" aria-current="page"' : ''}>${e(s.short)}</a>`).join('')}</nav>
 <span style="display:flex;gap:6px;align-items:center"><button type="button" class="iconbtn" data-open-search aria-label="Search">${svgSearch}</button><a href="index.html#newsletter" class="btn btn-dark" style="min-height:38px;font-size:12px">Get the newsletter</a></span>
 </div></header>`;
 const footer = () => `<footer><div class="wrap fgrid">
-<div><span class="flogo">${e(site.name)}</span><span style="font:400 14px/1.5 var(--sans)">Independent guides, tested tools and honest numbers. Every article shows when it was last checked.</span></div>
+<div><span class="brand">${mark(34, true)}${wm()}</span><span style="font:400 14px/1.5 var(--sans)">Independent guides, tested tools and honest numbers. Every article shows when it was last checked.</span></div>
 <div><span class="k">Work smarter</span>${site.sections.slice(0, 4).concat(site.sections[8]).map(s => `<a href="${secHref(s.slug)}">${e(s.name)}</a>`).join('')}</div>
 <div><span class="k">Grow</span>${[4, 5, 6, 7, 9].map(i => site.sections[i]).map(s => `<a href="${secHref(s.slug)}">${e(s.name)}</a>`).join('')}</div>
 <div><span class="k">About</span><a href="#">About us</a><a href="#">Editorial policy</a><a href="#">How we test</a><a href="#">Advertise</a><a href="#">Contact</a></div>
@@ -56,12 +57,12 @@ const blocks = site.sections.filter(s => S.blocks[s.slug]).map(s => { const [a, 
 ${[b, c].map(x => `<a class="card sub" href="${art}"><span class="k">${e(x[0])}</span><span class="h">${e(x[1])}</span><span class="dek" style="font-size:15px">${e(x[2])}</span><span class="meta">${e(x[3])}</span></a>`).join('')}</div></section>`; }).join('');
 const home = head(`${site.name}: ${site.tagline}`, 'Independent guides to AI tools for work, Excel and Sheets, quick tech fixes, marketing, earning online, business growth, startups, security and e-commerce.', '') + `
 <div class="util"><div class="wrap"><span class="meta" data-clock>${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' })}</span><nav><a href="#" class="meta">About</a><a href="#" class="meta">Editorial policy</a><a href="#newsletter" class="btn btn-dark" style="min-height:34px;font-size:12px">Get the newsletter</a></nav></div></div>
-<header class="wrap mast"><a href="index.html"><p class="logo">${e(site.name)}</p></a><p>${e(site.tagline)}</p><hr></header>
+<header class="wrap mast"><a href="index.html" aria-label="${e(site.name)} home"><h1 style="margin:0">${wm()}</h1></a><p class="brandline"><i></i>Est. 2026 · Independent · Tested<i></i></p><p class="tag">${e(site.tagline)}</p><hr></header>
 <nav class="secnav" aria-label="Sections"><div class="wrap"><button type="button" class="iconbtn menu-btn" data-open-menu aria-label="Open menu">${svgMenu}</button>${site.sections.map(s => `<a href="${secHref(s.slug)}">${e(s.short)}</a>`).join('')}<button type="button" class="iconbtn" data-open-search aria-label="Search">${svgSearch}</button></div></nav>
 <div class="wrap"><div class="ticker-row"><span class="k live"><span class="dot" aria-hidden="true"></span>Just in</span><div class="tickwrap"><div class="ticker">${tick}<span aria-hidden="true" style="display:contents">${tick}</span></div></div></div></div>
 <main class="wrap">
 <section class="lead"><article class="card"><a href="${art}" class="pic hero-art" aria-label="Read the lead story">${heroArt(800, 450)}<span class="mark">AI</span></a>
-<span class="k">${e(LEAD.kicker)}</span><h1 class="h" style="font-size:clamp(32px,4vw,52px);line-height:1.04;letter-spacing:-.02em"><a href="${art}">${e(LEAD.title)}</a></h1><p class="dek" style="font-size:18px">${e(LEAD.standfirst)}</p><span class="meta">By MS Balouch · ${e(LEAD.read)} · Updated 17 Dec 2026</span></article>
+<span class="k">${e(LEAD.kicker)}</span><h2 class="h" style="font-size:clamp(32px,4vw,52px);line-height:1.04;letter-spacing:-.02em"><a href="${art}">${e(LEAD.title)}</a></h2><p class="dek" style="font-size:18px">${e(LEAD.standfirst)}</p><span class="meta">By MS Balouch · ${e(LEAD.read)} · Updated 17 Dec 2026</span></article>
 <aside class="top"><div class="sechead"><h2 class="h" style="font-size:24px">Top stories</h2><span class="tabs"><button type="button" class="btn on" data-tab="most" aria-pressed="true">Most read</button><button type="button" class="btn" data-tab="new" aria-pressed="false">Latest</button></span></div>
 ${topList(S.top, 'most')}${topList(S.latest, 'new', true)}</aside></section>
 <section class="fix" id="sec-fix-it" aria-label="Fix it now"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:22px"><h2 class="h" style="font-size:34px">Fix it now</h2><a href="${art}" style="font:600 13px/1 var(--sans);color:var(--peach)">All quick fixes <span class="arr" aria-hidden="true">→</span></a></div>
@@ -119,6 +120,6 @@ S.top.concat(S.latest).forEach(t => idx.push({ k: t[0], h: t[1], u: art }));
 S.fixes.forEach(f => idx.push({ k: 'Fix It · ' + f[0], h: f[1], u: art }));
 Object.entries(S.blocks).forEach(([k, arr]) => arr.forEach(x => idx.push({ k: site.sections.find(s => s.slug === k).name + ' · ' + x[0], h: x[1], u: art })));
 const seen = new Set(); fs.writeFileSync(path.join(OUT, 'search.json'), JSON.stringify(idx.filter(r => !seen.has(r.h) && seen.add(r.h))));
-for (const f of fs.readdirSync('static')) fs.copyFileSync(path.join('static', f), path.join(OUT, f));
+fs.cpSync('static', OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, 'robots.txt'), site.prelaunch ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 console.log('Built', fs.readdirSync(OUT).join(', '));
