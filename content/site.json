@@ -2,7 +2,7 @@
  "name": "Scale & Stack",
  "tagline": "AI, tools and growth for people who work, build and earn online.",
  "url": "https://scaleandstack.com",
- "prelaunch": true,
+ "prelaunch": false,
  "sections": [
   {
    "slug": "ai-at-work",
