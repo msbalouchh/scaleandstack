@@ -137,4 +137,4 @@ Google Sheets has its own XLOOKUP. Google's help page gives the syntax as `XLOOK
 
 ## When to still use VLOOKUP
 
-Stick with VLOOKUP, or INDEX and MATCH, when the workbook will be opened in Excel 2019 or earlier. In those versions an XLOOKUP formula will not calculate. If you are not sure what everyone uses, ask before switching a shared file.
+Stick with VLOOKUP, or INDEX and MATCH, when the workbook will be opened in Excel 2019 or earlier. In those versions an XLOOKUP formula will not calculate. If you are not sure what everyone uses, ask before switching a shared file. If you need a total rather than a single value, see our [SUMIFS examples](/sumifs-excel).

@@ -90,6 +90,8 @@ The first answer is a draft. Reply with specific changes:
 
 Specific feedback gets a better second draft than rewriting the whole prompt from the start.
 
+The same habits apply when an AI acts on your computer rather than just chatting; our news piece on [Gemini computer use going free](/gemini-computer-use-free) covers the safety settings to check.
+
 ## Prompts you can copy
 
 ### Summarise a long document
