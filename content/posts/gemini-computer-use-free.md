@@ -97,3 +97,5 @@ Free computer use puts a desktop agent in front of millions of people who would 
 The catch is access. An agent is only as safe as what you let it touch, so set the app list carefully, keep sensitive accounts out of scope, and stay in the loop on anything that sends, buys or deletes.
 
 OpenAI is moving the same way on voice: it has switched every ChatGPT user to its new Live voice. Read [ChatGPT retires Advanced and Standard voice](/chatgpt-advanced-voice-retired) for what changed.
+
+OpenAI launched its own faster Mac agent the day before: see [ChatGPT Skydive](/chatgpt-skydive-mac) for who can use it and the weekly limits.
