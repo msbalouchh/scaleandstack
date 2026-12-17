@@ -7,7 +7,7 @@
  "description": "From 16 December 2026, AdSense, AdMob and Ad Manager publishers in 17 more countries, including Pakistan and the Philippines, can use PayPal Hyperwallet.",
  "standfirst": "Publishers in Pakistan, the Philippines, Malaysia, Vietnam, Peru and 12 other places now have a new way to receive Google ad earnings. Here is the full list, how it works and what to check before you switch.",
  "date": "2026-12-17",
- "time": "13:45",
+ "time": "13:25",
  "image": "https://images.unsplash.com/photo-1616077167555-51f6bc516dfa",
  "imageAlt": "Person holding a black Android smartphone",
  "imageCredit": "https://unsplash.com/photos/person-holding-black-android-smartphone-V06dt37iQFY",
