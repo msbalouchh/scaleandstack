@@ -95,3 +95,5 @@ They overlap but aren't the same thing. **Computer use** is a feature of the Mac
 Free computer use puts a desktop agent in front of millions of people who would not pay for one. For freelancers and small teams in the four countries, it is now cheap to test whether an agent can handle repetitive admin. Our [AI toolkit for every job](/ai-toolkit-for-every-job) is a good place to decide which tasks are worth trying first.
 
 The catch is access. An agent is only as safe as what you let it touch, so set the app list carefully, keep sensitive accounts out of scope, and stay in the loop on anything that sends, buys or deletes.
+
+OpenAI is moving the same way on voice: it has switched every ChatGPT user to its new Live voice. Read [ChatGPT retires Advanced and Standard voice](/chatgpt-advanced-voice-retired) for what changed.

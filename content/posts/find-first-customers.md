@@ -4,8 +4,9 @@
  "kicker": "Customers",
  "title": "How to find your first 10 customers without an ad budget",
  "seoTitle": "How to find your first 10 customers (no ad budget)",
- "description": "Practical ways to find your first 10 customers for a new business or freelance service without paid ads: your network, communities, partners and direct outreach.",
+ "description": "Practical ways to find your first 10 customers for a new business or freelance service without ads: your network, communities, partners and direct outreach.",
  "standfirst": "Your first customers rarely come from ads. They come from people, conversations and a clear offer. Here is a plan you can start this week.",
+ "updated": "2026-12-17",
  "date": "2026-12-17",
  "time": "06:50",
  "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d",
@@ -69,9 +70,11 @@ Read each group's rules before you post, and do not drop links in every thread. 
 
 Find businesses that sell something different to the same customers. A web designer and a copywriter, a florist and a wedding photographer, a bookkeeper and an IT support firm. Offer to recommend each other, or put together a joint package.
 
-## Step 5: reach out directly, carefully
+## Step 5: how do you reach out directly without spamming?
 
 Personal outreach to a small, researched list can work well. Look up the person, mention something specific about their business, and suggest one clear benefit. Keep it short.
+
+An AI assistant can help you draft a first version, but edit every message yourself so it sounds like you and names something real about the reader. Our [guide to writing AI prompts](/how-to-write-ai-prompts) shows how to ask for a draft that fits.
 
 :::warning Know the rules for marketing messages
 Marketing emails and messages are regulated in many countries. In the UK, the Information Commissioner's Office explains the rules on direct marketing, and in the US the Federal Trade Commission explains the CAN-SPAM Act. Keep messages individual, say who you are, and stop if someone asks.
