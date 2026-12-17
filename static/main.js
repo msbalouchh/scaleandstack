@@ -8,9 +8,9 @@
   var dlg=$('#search'),q=$('#q'),res=$('#results'),lab=$('#resultLabel'),idx=null;
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function render(){if(!idx)return;var v=q.value.trim().toLowerCase();var list=v?idx.filter(function(r){return(r.k+' '+r.h).toLowerCase().indexOf(v)>-1}).slice(0,8):idx.slice(0,5);
-    lab.textContent=v?(list.length?list.length+' matching articles':'Nothing yet for "'+q.value+'". Try another word.'):'Popular right now';
+    lab.textContent=v?(list.length?list.length+' matching articles':'Nothing yet for "'+q.value+'". Try another word.'):'Latest articles';
     res.innerHTML=list.map(function(r){return '<a class="card" href="'+esc(r.u)+'"><span class="k">'+esc(r.k)+'</span><span class="h">'+esc(r.h)+'</span></a>'}).join('')}
-  function openSearch(){if(!dlg)return;dlg.classList.add('open');q.focus();if(!idx){fetch('/search.json').then(function(r){return r.json()}).then(function(d){idx=d;render()}).catch(function(){lab.textContent='Search is not available right now.'})}else render()}
+  function openSearch(){if(!dlg)return;dlg.classList.add('open');q.focus();if(!idx){fetch('search.json').then(function(r){return r.json()}).then(function(d){idx=d;render()}).catch(function(){lab.textContent='Search is not available right now.'})}else render()}
   function closeSearch(){dlg.classList.remove('open');q.value=''}
   $$('[data-open-search]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();closeDrawer();openSearch()})});
   if(dlg){$('[data-close-search]').addEventListener('click',closeSearch);dlg.addEventListener('click',function(e){if(e.target===dlg)closeSearch()});q.addEventListener('input',render);dlg.addEventListener('keydown',function(e){if(e.key==='Escape')closeSearch()})}

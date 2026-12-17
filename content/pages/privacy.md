@@ -1,0 +1,23 @@
+{"title":"Privacy and cookies","description":"What information Scale & Stack collects, how it is used, and the choices you have."}
+---
+This policy explains what happens to your information when you visit Scale & Stack. Last updated: 17 December 2026.
+
+## What we collect
+
+- **Server logs.** Our hosting provider, Vercel, processes technical information such as your IP address, browser type and the pages you request, so the site can be delivered and protected from abuse.
+- **Images.** Article photos are loaded from Unsplash's image servers, which receive your IP address and browser information when the image loads.
+- **Preferences on your device.** If you use the Save button or change the text size on an article, your choice is stored in your own browser's local storage. It is not sent to us.
+
+We do not ask you to create an account, and we do not sell personal information.
+
+## Advertising
+
+If we show advertising in future, for example through Google AdSense, Google and its partners may use cookies to show ads and measure their performance. Where the law requires it, we will ask for your consent first, and we will update this policy before any ads go live. You can read how Google uses information from sites that use its services on Google's own privacy pages.
+
+## Your choices
+
+You can clear local storage and block cookies in your browser settings. The site works without them.
+
+## Changes to this policy
+
+When this policy changes, we update the date at the top of this page.
