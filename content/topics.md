@@ -14,7 +14,7 @@ Pick in order within each section, rotate sections daily. Tick [x] when publishe
 ## Sheets & Excel
 - [ ] "excel pivot table" – step by step
 - [ ] "google sheets filter function" – examples
-- [ ] "sumifs excel" – five everyday examples
+- [x] "sumifs excel" – five everyday examples
 - [ ] "budget template google sheets" – free template guide
 - [ ] "conditional formatting excel" – rules that save time
 ## Fix It
@@ -37,9 +37,13 @@ Pick in order within each section, rotate sections daily. Tick [x] when publishe
 - [ ] "bootstrapping vs venture capital" – trade-offs
 - [ ] "minimum viable product" – what it is and how to build one cheaply
 ## Security
-- [ ] "fake invoice scam" – spot and stop it
+- [x] "fake invoice scam" – spot and stop it
 - [ ] "password manager for small business" – set up guide
 - [ ] "what to do if your account is hacked" – first 30 minutes
 ## E-commerce
 - [ ] "shopify vs woocommerce vs etsy" – compared (official pricing only)
 - [ ] "how to take card payments online" – fees explained (official pricing only)
+## Added 17 Dec 2026
+- [ ] "gemini agent" – what the free Gemini agent can do and where it works
+- [ ] "countifs excel" – counting with several conditions
+- [ ] "business email compromise" – protect a small team
