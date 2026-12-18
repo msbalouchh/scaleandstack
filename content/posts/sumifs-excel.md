@@ -154,7 +154,7 @@ Both formulas above return 1,975. Microsoft points out the argument order differ
 4. **Ranges of different sizes.** Every criteria range must be the same shape as the sum range.
 5. **TRUE and FALSE in the sum range.** Microsoft says TRUE is treated as 1 and FALSE as 0.
 
-If a lookup is the real job rather than a total, see our guide to [XLOOKUP vs VLOOKUP](/xlookup-vs-vlookup). And if a newer dynamic formula shows a #SPILL! error, our [#SPILL! fix](/excel-spill-error-fix) explains why.
+To count rows instead of adding them up, use [COUNTIFS](/countifs-excel). To see SUMIFS in a full sheet, open our [free monthly budget template](/budget-template). If a lookup is the real job rather than a total, see our guide to [XLOOKUP vs VLOOKUP](/xlookup-vs-vlookup). And if a newer dynamic formula shows a #SPILL! error, our [#SPILL! fix](/excel-spill-error-fix) explains why.
 
 ## Which versions support SUMIFS?
 

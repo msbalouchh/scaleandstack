@@ -121,4 +121,4 @@ The FBI asks business email compromise victims to file a complaint with IC3 rega
 
 ## The bottom line
 
-Fake invoice scams work because they look like normal business. The defence is a habit, not a tool: never change bank details on the strength of an email, confirm by phone using a number you already trust, and have a second person approve new payees. Put that rule in writing today, and make sure everyone who pays bills follows it.
+Fake invoice scams work because they look like normal business. The defence is a habit, not a tool: never change bank details on the strength of an email, confirm by phone using a number you already trust, and have a second person approve new payees. Put that rule in writing today, and make sure everyone who pays bills follows it. Our [business email compromise checklist](/business-email-compromise) has ten habits for a small team, a call script and a first-hour plan.

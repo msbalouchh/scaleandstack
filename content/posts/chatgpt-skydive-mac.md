@@ -3,7 +3,7 @@
  "section": "ai-tech",
  "kicker": "News",
  "title": "ChatGPT Skydive: OpenAI's voice agent that drives your Mac",
- "seoTitle": "ChatGPT Skydive on Mac: who gets it and limits",
+ "seoTitle": "ChatGPT Skydive on Mac: who gets it, limits",
  "description": "OpenAI launched Skydive on 14 December 2026: ChatGPT sees your Mac screen and clicks and types for you. Plans, countries, weekly limits and how to stop it.",
  "standfirst": "Skydive turns spoken or typed requests into clicks and keystrokes across your Mac apps. It is only on Pro and Business Premium for now, and not yet for Pro users in the UK, EEA or Switzerland.",
  "date": "2026-12-17",

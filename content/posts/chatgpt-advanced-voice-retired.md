@@ -3,7 +3,7 @@
  "section": "ai-tech",
  "kicker": "News",
  "title": "ChatGPT retires Advanced and Standard voice: what Live voice changes",
- "seoTitle": "ChatGPT Advanced Voice retired: what replaces it",
+ "seoTitle": "ChatGPT Advanced Voice retired: what's next",
  "description": "OpenAI removed Advanced and Standard voice from ChatGPT on 11 December 2026. Live voice, powered by GPT-Live, is now the default. What changes and what stays.",
  "standfirst": "If ChatGPT's voice sounds different this week, this is why. OpenAI has switched everyone to Live voice. Here is what it does, which version your plan gets, and the features that still run on the old model.",
  "date": "2026-12-17",

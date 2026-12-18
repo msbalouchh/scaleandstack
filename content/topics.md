@@ -15,7 +15,7 @@ Pick in order within each section, rotate sections daily. Tick [x] when publishe
 - [ ] "excel pivot table" – step by step
 - [ ] "google sheets filter function" – examples
 - [x] "sumifs excel" – five everyday examples
-- [ ] "budget template google sheets" – free template guide
+- [x] "budget template google sheets" – free template guide
 - [ ] "conditional formatting excel" – rules that save time
 ## Fix It
 - [ ] "gmail not syncing iphone" – fixes in order
@@ -45,5 +45,9 @@ Pick in order within each section, rotate sections daily. Tick [x] when publishe
 - [ ] "how to take card payments online" – fees explained (official pricing only)
 ## Added 17 Dec 2026
 - [ ] "gemini agent" – what the free Gemini agent can do and where it works
-- [ ] "countifs excel" – counting with several conditions
-- [ ] "business email compromise" – protect a small team
+- [x] "countifs excel" – counting with several conditions
+- [x] "business email compromise" – protect a small team
+## Added 18 Dec 2026
+- [x] "meta muse video 2" – news, 16 Dec launch
+- [ ] "excel template calendar 2027" – free calendar file
+- [ ] "bills and payments tracker template" – free file with due dates and totals

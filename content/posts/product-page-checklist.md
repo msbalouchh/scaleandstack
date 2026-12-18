@@ -39,7 +39,7 @@ A product page that sells answers every question a buyer would ask in a real sho
 2. **Every angle that matters**: front, back, sides and any details a buyer would check.
 3. **Scale**: a photo in use or next to an everyday object, so size is obvious.
 4. **Close-ups** of materials, finish, ports or stitching.
-5. **Short video** if the product moves, folds or needs showing in action.
+5. **Short video** if the product moves, folds or needs showing in action. Meta's new [AI video tools](/meta-muse-video-2) can help with mood clips, but the product itself should be real footage.
 
 ## Title and description
 
