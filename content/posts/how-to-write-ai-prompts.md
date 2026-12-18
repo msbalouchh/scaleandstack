@@ -80,6 +80,8 @@ AI assistants are built to produce likely text, so they sometimes fill gaps with
 
 Say how the answer should be laid out: a table with named columns, a numbered list, a short email, or headings and bullet points. If you will paste the result into another tool, say so, for example: "Give me plain text with no formatting."
 
+To see which assistant follows your instructions best, use the score sheet in [ChatGPT vs Claude vs Gemini](/chatgpt-vs-claude-vs-gemini).
+
 ## Improve the answer instead of starting again
 
 The first answer is a draft. Reply with specific changes:

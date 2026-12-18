@@ -18,17 +18,42 @@
   "Use real reviews only; fake or selectively edited reviews can break consumer law."
  ],
  "faq": [
-  {"q": "How long should a product description be?", "a": "Long enough to answer the questions a buyer would ask in a shop: what it is, size, materials, how to use it and who it suits. Use short paragraphs and a bullet list of key details."},
-  {"q": "How many product photos do I need?", "a": "Enough to show the product from every angle that matters, in use, and next to something that shows its size. Add close-ups of details such as fabric or ports."},
-  {"q": "Do I have to offer returns?", "a": "It depends on where you and your customers are. In the UK and EU, consumers buying online generally have a legal right to cancel within a set period, with some exceptions. Check the official rules for the countries you sell to."},
-  {"q": "Can I write or edit reviews myself?", "a": "No. Fake reviews, and hiding negative reviews to mislead buyers, are banned in many countries, including under UK and US consumer protection rules. Only publish genuine reviews."}
+  {
+   "q": "How long should a product description be?",
+   "a": "Long enough to answer the questions a buyer would ask in a shop: what it is, size, materials, how to use it and who it suits. Use short paragraphs and a bullet list of key details."
+  },
+  {
+   "q": "How many product photos do I need?",
+   "a": "Enough to show the product from every angle that matters, in use, and next to something that shows its size. Add close-ups of details such as fabric or ports."
+  },
+  {
+   "q": "Do I have to offer returns?",
+   "a": "It depends on where you and your customers are. In the UK and EU, consumers buying online generally have a legal right to cancel within a set period, with some exceptions. Check the official rules for the countries you sell to."
+  },
+  {
+   "q": "Can I write or edit reviews myself?",
+   "a": "No. Fake reviews, and hiding negative reviews to mislead buyers, are banned in many countries, including under UK and US consumer protection rules. Only publish genuine reviews."
+  }
  ],
  "sources": [
-  {"name": "GOV.UK: Online and distance selling for businesses", "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"},
-  {"name": "Federal Trade Commission: Rule on fake reviews and testimonials (US)", "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"},
-  {"name": "CMA: Fake reviews guidance (UK)", "url": "https://www.gov.uk/government/publications/fake-reviews-cma208"},
-  {"name": "Google Search Central: Product structured data", "url": "https://developers.google.com/search/docs/appearance/structured-data/product"}
- ]
+  {
+   "name": "GOV.UK: Online and distance selling for businesses",
+   "url": "https://www.gov.uk/online-and-distance-selling-for-businesses"
+  },
+  {
+   "name": "Federal Trade Commission: Rule on fake reviews and testimonials (US)",
+   "url": "https://www.ftc.gov/business-guidance/resources/consumer-reviews-testimonials-rule-questions-answers"
+  },
+  {
+   "name": "CMA: Fake reviews guidance (UK)",
+   "url": "https://www.gov.uk/government/publications/fake-reviews-cma208"
+  },
+  {
+   "name": "Google Search Central: Product structured data",
+   "url": "https://developers.google.com/search/docs/appearance/structured-data/product"
+  }
+ ],
+ "updated": "2026-12-18"
 }
 ---
 A product page that sells answers every question a buyer would ask in a real shop: what it is, what it looks like up close, how big it is, what it costs in total, when it will arrive and what happens if it is not right. Work through the 15 checks below on your best-selling product first, then copy the pattern to the rest.
@@ -74,6 +99,18 @@ Clear delivery and returns information builds trust and reduces disputes. Hiding
 ## Search
 
 15. **Product information search engines can read**: a clear title, price, availability and reviews in the page text. Google's documentation on product structured data explains how shops can mark up these details so they can appear in search results. Most shop platforms add this for you; check that it is switched on.
+
+## What is a better product page worth?
+
+More of the same visitors buying is worth more than it looks, because you have already paid to get them there. Here is the sum for a shop with 2,000 visits a month to one product and $12 profit per sale:
+
+| Visitors who buy | Sales a month | Profit a month | Extra per year against 1.5% |
+|---|---|---|---|
+| 1.5% | 30 | $360 | – |
+| 2.0% | 40 | $480 | $1,440 |
+| 2.5% | 50 | $600 | $2,880 |
+
+These are example figures, not a promise. Put in your own visits and profit: visits × buying rate × profit per sale. If you sell on Amazon in the US, use your profit after the new fees, which change on 15 January: see [Amazon FBA fees 2027](/amazon-fba-fees-2027).
 
 ## A quick way to test your page
 

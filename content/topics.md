@@ -8,7 +8,7 @@ Pick in order within each section, rotate sections daily. Tick [x] when publishe
 - [ ] "ai for accountants" – client communication and checklists
 - [ ] "ai for recruiters" – adverts, screening fairness, scheduling
 ## AI & Tech
-- [ ] "chatgpt vs claude vs gemini" – compared by task (prices from official pages only)
+- [x] "chatgpt vs claude vs gemini" – compared by task (prices from official pages only)
 - [ ] "ai image generators" – what they do, licences, limits
 - [ ] "ai meeting notes" – tools and privacy settings
 ## Sheets & Excel
@@ -27,7 +27,7 @@ Pick in order within each section, rotate sections daily. Tick [x] when publishe
 - [ ] "email marketing for beginners" – first list and first campaign
 - [ ] "content calendar template" – one-person business
 ## Earn Online
-- [ ] "youtube partner programme requirements" – current rules (official YouTube help)
+- [x] "youtube partner programme requirements" – current rules (official YouTube help)
 - [ ] "affiliate marketing for beginners" – how it works, disclosure rules
 - [ ] "how to price freelance work"
 ## Business
@@ -51,3 +51,8 @@ Pick in order within each section, rotate sections daily. Tick [x] when publishe
 - [x] "meta muse video 2" – news, 16 Dec launch
 - [ ] "excel template calendar 2027" – free calendar file
 - [ ] "bills and payments tracker template" – free file with due dates and totals
+- [x] "amazon fba fees 2027" – worked examples and calculator (live from 15 Jan 2027)
+- [x] "turn off generative ai photoshop" – news, 16 Dec setting
+- [ ] "youtube shorts creator pool 10 million views" – what Shorts-only channels earn after 1 Feb 2027 (official YouTube help)
+- [ ] "amazon fba aged inventory 2027" – when to discount, remove or keep stock past 180 days
+- [ ] "ftc impersonation scam" – FTC alert of 17 Dec 2026, what to do if you get the call

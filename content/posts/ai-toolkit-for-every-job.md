@@ -38,6 +38,8 @@ Give AI the parts of a task that are slow but low-risk, and keep the parts you a
 
 When you follow that rule, AI saves time without creating new problems. When you break it, you end up checking everything twice and trusting nothing.
 
+Not sure which assistant to use? We compared the [prices of ChatGPT, Claude and Gemini by job](/chatgpt-vs-claude-vs-gemini).
+
 ## What AI does well in each job
 
 | Job | Hand to AI | Always check yourself |

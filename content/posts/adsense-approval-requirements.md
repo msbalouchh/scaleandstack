@@ -6,7 +6,7 @@
  "seoTitle": "AdSense approval requirements: a checklist",
  "description": "AdSense approval requirements explained: Google's eligibility rules, the policies that cause rejections, and a checklist to prepare your site before applying.",
  "standfirst": "Google's own eligibility rules, the policy mistakes that lead to rejection, and a checklist to work through before you apply.",
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "date": "2026-12-17",
  "time": "07:30",
  "image": "https://images.unsplash.com/photo-1547341074-62ae3f069f05",
@@ -19,15 +19,36 @@
   "Never click your own ads or ask others to; Google treats that as invalid activity."
  ],
  "faq": [
-  {"q": "How many posts do I need for AdSense approval?", "a": "Google does not set a number. Its requirement is original, high-quality content that can attract an audience, so focus on enough useful pages that the site clearly serves visitors."},
-  {"q": "Do I need traffic before applying to AdSense?", "a": "Google's eligibility page does not list a traffic minimum. Your content must be able to attract an audience, so a site that is useful and indexed in search is in a stronger position."},
-  {"q": "Can I apply if I am under 18?", "a": "Google says you must be at least 18. A parent or guardian can sign up with their own Google Account, and payments then go to that adult."},
-  {"q": "Can I put AdSense on a Blogger site or a YouTube channel?", "a": "Yes, but you sign up through that platform. Google says Blogger users apply through Blogger, and YouTube creators apply through YouTube Studio, each with its own eligibility rules."}
+  {
+   "q": "How many posts do I need for AdSense approval?",
+   "a": "Google does not set a number. Its requirement is original, high-quality content that can attract an audience, so focus on enough useful pages that the site clearly serves visitors."
+  },
+  {
+   "q": "Do I need traffic before applying to AdSense?",
+   "a": "Google's eligibility page does not list a traffic minimum. Your content must be able to attract an audience, so a site that is useful and indexed in search is in a stronger position."
+  },
+  {
+   "q": "Can I apply if I am under 18?",
+   "a": "Google says you must be at least 18. A parent or guardian can sign up with their own Google Account, and payments then go to that adult."
+  },
+  {
+   "q": "Can I put AdSense on a Blogger site or a YouTube channel?",
+   "a": "Yes, but you sign up through that platform. Google says Blogger users apply through Blogger, and YouTube creators apply through YouTube Studio, each with its own eligibility rules."
+  }
  ],
  "sources": [
-  {"name": "AdSense Help: Eligibility requirements", "url": "https://support.google.com/adsense/answer/9724"},
-  {"name": "AdSense Help: Program policies", "url": "https://support.google.com/adsense/answer/48182"},
-  {"name": "Google Search Central: Creating helpful content", "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"}
+  {
+   "name": "AdSense Help: Eligibility requirements",
+   "url": "https://support.google.com/adsense/answer/9724"
+  },
+  {
+   "name": "AdSense Help: Program policies",
+   "url": "https://support.google.com/adsense/answer/48182"
+  },
+  {
+   "name": "Google Search Central: Creating helpful content",
+   "url": "https://developers.google.com/search/docs/fundamentals/creating-helpful-content"
+  }
  ]
 }
 ---
@@ -45,6 +66,19 @@ These come straight from Google's AdSense eligibility page.
 | Access | You must be able to access your site's HTML source | You need to be able to add Google's code to your pages |
 
 If your site is on a hosting partner such as Blogger, Google says to sign up through that host. YouTube creators apply through YouTube Studio instead.
+
+## Should you apply with a website or a YouTube channel?
+
+The two routes pay through AdSense, but the entry rules are very different. YouTube sets hard numbers, and they double for new creators on 1 February 2027. Checked on 18 December 2026:
+
+| | Website (AdSense) | YouTube channel (ad revenue) |
+|---|---|---|
+| Minimum audience | None published | 1,000 subscribers |
+| Minimum activity | None published | 4,000 watch hours in 12 months or 10 million Shorts views in 90 days; 8,000 hours or 20 million views from 1 February 2027 |
+| What gets checked | Content quality, policies, site access | Policies, channel history, two-step verification |
+| Where you apply | AdSense | YouTube Studio → Earn |
+
+If you already have a site with useful original pages, AdSense is the quicker door to try. If you are close to 4,000 hours on YouTube, the date matters: see [what changes in the YouTube Partner Programme](/youtube-partner-programme-requirements).
 
 ## Which policies cause AdSense rejections?
 
