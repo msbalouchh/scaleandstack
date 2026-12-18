@@ -88,7 +88,7 @@ Computer use going free was one of several Gemini updates in Google's release no
 
 ## How is computer use different from the Gemini agent?
 
-They overlap but aren't the same thing. **Computer use** is a feature of the Mac app: Gemini operates the apps, files and browser on your own computer. The **Gemini agent**, launched on 14 December, is an assistant inside the Gemini app on web, Android, iOS and desktop that works across Google services and the web in one continuing conversation. Google also offers **tasks**, a background mode it made free in six countries on 17 November 2026. Availability differs for each, so check which one your country and account can use before planning work around it.
+They overlap but aren't the same thing. **Computer use** is a feature of the Mac app: Gemini operates the apps, files and browser on your own computer. The **Gemini agent**, launched on 14 December, is an assistant inside the Gemini app on web, Android, iOS and desktop that works across Google services and the web in one continuing conversation. Google also offers **tasks**, a background mode it made free in six countries on 17 November 2026. Availability differs for each, so check which one your country and account can use before planning work around it. Our [Gemini agent guide](/gemini-agent) has a country table, the limits by plan and which permissions to allow.
 
 ## Why this matters for work
 

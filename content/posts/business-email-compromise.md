@@ -148,4 +148,4 @@ Read these out at your next meeting and ask, "What do you do?"
 - The owner messages from an airport and wants 4,000 paid in the next 20 minutes. **Answer:** call the owner. No answer means no payment.
 - A caller says they are from the supplier and wants to "confirm" the new details. **Answer:** hang up and call back on your own number.
 
-If anyone hesitates, the rule isn't clear enough yet. Make it shorter and stick it next to the screen where payments are made.
+If anyone hesitates, the rule isn't clear enough yet. Make it shorter and stick it next to the screen where payments are made. Fake officials use the phone in the same way: see [what to say if "the FTC" calls](/ftc-impersonation-scam).

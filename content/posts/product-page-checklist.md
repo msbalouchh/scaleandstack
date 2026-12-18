@@ -60,6 +60,8 @@ A product page that sells answers every question a buyer would ask in a real sho
 
 ## Photos and video
 
+Selling on Etsy? Most physical items there now also need one unedited photo of the real item. See [what Etsy's new AI terms and photo rule mean for your shop](/etsy-ai-terms-december-2026).
+
 1. **Clear main photo** on a plain background, so the product is obvious at a glance.
 2. **Every angle that matters**: front, back, sides and any details a buyer would check.
 3. **Scale**: a photo in use or next to an everyday object, so size is obvious.

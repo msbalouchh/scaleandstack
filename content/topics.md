@@ -44,7 +44,7 @@ Pick in order within each section, rotate sections daily. Tick [x] when publishe
 - [ ] "shopify vs woocommerce vs etsy" – compared (official pricing only)
 - [ ] "how to take card payments online" – fees explained (official pricing only)
 ## Added 17 Dec 2026
-- [ ] "gemini agent" – what the free Gemini agent can do and where it works
+- [x] "gemini agent" – what the free Gemini agent can do and where it works
 - [x] "countifs excel" – counting with several conditions
 - [x] "business email compromise" – protect a small team
 ## Added 18 Dec 2026
@@ -55,4 +55,7 @@ Pick in order within each section, rotate sections daily. Tick [x] when publishe
 - [x] "turn off generative ai photoshop" – news, 16 Dec setting
 - [ ] "youtube shorts creator pool 10 million views" – what Shorts-only channels earn after 1 Feb 2027 (official YouTube help)
 - [ ] "amazon fba aged inventory 2027" – when to discount, remove or keep stock past 180 days
-- [ ] "ftc impersonation scam" – FTC alert of 17 Dec 2026, what to do if you get the call
+- [x] "ftc impersonation scam" – FTC alert of 17 Dec 2026, what to do if you get the call
+- [x] "etsy ai terms december 2026" – news, terms live 16 Dec, photo rule enforced early 2027
+- [ ] "claude quick write" – voice dictation in desktop apps, beta 17 Dec 2026 (check plans and platforms on claude.com)
+- [ ] "how to raise prices" upgrade: break-even table of how many customers you can lose at each price rise
