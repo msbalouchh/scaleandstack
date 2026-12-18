@@ -57,5 +57,7 @@ Pick in order within each section, rotate sections daily. Tick [x] when publishe
 - [ ] "amazon fba aged inventory 2027" – when to discount, remove or keep stock past 180 days
 - [x] "ftc impersonation scam" – FTC alert of 17 Dec 2026, what to do if you get the call
 - [x] "etsy ai terms december 2026" – news, terms live 16 Dec, photo rule enforced early 2027
-- [ ] "claude quick write" – voice dictation in desktop apps, beta 17 Dec 2026 (check plans and platforms on claude.com)
+- [x] "claude quick write" – voice dictation in desktop apps, beta 17 Dec 2026 (check plans and platforms on claude.com)
 - [ ] "how to raise prices" upgrade: break-even table of how many customers you can lose at each price rise
+- [x] "update chrome" – critical fix released 17 Dec 2026
+- [ ] "company browser policy" – one-page rule and update log for small teams (Sheets template)

@@ -107,3 +107,5 @@ Names with personal details, addresses, account or card numbers, health informat
 5. After two weeks, decide whether a paid plan would save enough time to be worth it.
 
 If you are new to writing prompts, start with our guide to [writing AI prompts that work](/how-to-write-ai-prompts).
+
+Prefer talking to typing? Our guide to [Claude Quick Write](/claude-quick-write) covers dictating into desktop apps, with a privacy checklist to read first.

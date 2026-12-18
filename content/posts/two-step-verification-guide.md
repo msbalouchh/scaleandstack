@@ -98,3 +98,5 @@ Use a strong, unique password for that account, ideally generated and stored by 
 Make 2SV a rule for every shared or business account: email, domain registrar, website, payments and accounting. When someone leaves, remove their access and check which phone or app the 2SV is tied to. If the person who set up 2SV leaves with the only device, you may lose access to the account. Pair 2SV with a simple payment check, because a hacked mailbox is the usual starting point for a [fake invoice scam](/fake-invoice-scam).
 
 Using AI tools at work too? Our guide to [using AI at work safely](/ai-toolkit-for-every-job) covers what you should never paste into them.
+
+Two-step verification protects your accounts, but your browser needs to be up to date as well. Google fixed a critical flaw on 17 December 2026: [check your Chrome version](/update-chrome-critical-flaw-december-2026).
