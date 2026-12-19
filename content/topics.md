@@ -49,7 +49,7 @@ Pick in order within each section, rotate sections daily. Tick [x] when publishe
 - [x] "business email compromise" – protect a small team
 ## Added 18 Dec 2026
 - [x] "meta muse video 2" – news, 16 Dec launch
-- [ ] "excel template calendar 2027" – free calendar file
+- [x] "excel template calendar 2027" – free calendar file
 - [ ] "bills and payments tracker template" – free file with due dates and totals
 - [x] "amazon fba fees 2027" – worked examples and calculator (live from 15 Jan 2027)
 - [x] "turn off generative ai photoshop" – news, 16 Dec setting

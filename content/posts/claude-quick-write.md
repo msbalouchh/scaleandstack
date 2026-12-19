@@ -3,7 +3,7 @@
  "section": "ai-at-work",
  "kicker": "News",
  "title": "Claude Quick Write: dictate into almost any app, with a privacy checklist first",
- "seoTitle": "Claude Quick Write: setup, limits and privacy",
+ "seoTitle": "Claude Quick Write: setup and privacy",
  "description": "Claude Quick Write lets you dictate and rewrite text in most desktop apps. It's in beta, free plan included. Setup, keys, limits and what gets sent or stored.",
  "standfirst": "Hold a key, speak, and the words land where your cursor is. Before you switch it on for client work, know what leaves your computer.",
  "time": "20:46",
@@ -48,7 +48,9 @@
  "checked": "2026-12-18"
 }
 ---
-**Claude Quick Write** lets you hold a key, speak, and have the text appear in almost any desktop app. It can also rewrite text you select or draft something from a short request. Anthropic released it in beta on 17 December 2026 for the Free, Pro, Max and Ultra plans. You need the Claude desktop app, and it works on Mac, Windows and some Linux systems.
+**Claude Quick Write** lets you hold a key, speak, and have the text appear in almost any desktop app. It can also rewrite text you select or draft something from a short request. Anthropic released it in beta on 17 December 2026 for the Free, Pro, Max and Ultra plans.
+
+You need the Claude desktop app, and it works on Mac, Windows and some Linux systems.
 
 It's handy for long emails and notes. It also means speech and sometimes text go to an outside company, so this guide puts the privacy check before the setup.
 

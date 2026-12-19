@@ -3,7 +3,7 @@
  "section": "ecommerce",
  "kicker": "Fee change",
  "title": "Amazon FBA fees 2027: what each product will cost from 15 January, with a free calculator",
- "seoTitle": "Amazon FBA fees 2027: rates, examples, calculator",
+ "seoTitle": "Amazon FBA fees 2027: rates, calculator",
  "description": "Amazon FBA fees in the US rise by $0.19 a unit on average from 15 January 2027. See worked examples by size and price, storage changes and a free calculator.",
  "standfirst": "The average rise hides big differences. A small item over $50 goes up by about 73 cents, while a large item under $10 does not move at all.",
  "time": "13:35",
@@ -60,7 +60,9 @@
  "checked": "2026-12-18"
 }
 ---
-**Amazon FBA fees** in the US rise on **15 January 2027** by an average of **$0.19 per unit**, according to Amazon. The real change depends on size, weight and price: a small item priced at $18 goes up by about 43 cents, a large item under $10 doesn't change, and a small item over $50 goes up by about 73 cents. Storage changes follow on 1 February.
+**Amazon FBA fees** in the US rise on **15 January 2027** by an average of **$0.19 per unit**, according to Amazon. The real change depends on size, weight and price: a small item priced at $18 goes up by about 43 cents, a large item under $10 doesn't change, and a small item over $50 goes up by about 73 cents.
+
+Storage changes follow on 1 February.
 
 :::tip Free calculator
 [Download the FBA 2027 calculator (.xlsx)](/files/amazon-fba-2027-calculator.xlsx). Pick a size and weight, type your price and monthly sales, and it shows the extra cost per unit, month and year. It covers US standard-size items that are not clothing, up to 3 lb.

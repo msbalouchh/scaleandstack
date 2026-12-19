@@ -4,7 +4,7 @@
  "quick": true,
  "kicker": "Security update",
  "title": "Update Chrome now: version 159.0.8154.112 fixes a critical flaw",
- "seoTitle": "Update Chrome now: critical flaw fixed (159.0.8154.112)",
+ "seoTitle": "Update Chrome now: critical flaw, Dec 2026",
  "description": "Google released a Chrome update on 17 December 2026 that fixes 16 flaws, one critical. Check your version number, update in a minute and see who is affected.",
  "standfirst": "Having 'Chrome 159' isn't enough, because an earlier 159 came out two days before. Check the last digits.",
  "time": "20:44",

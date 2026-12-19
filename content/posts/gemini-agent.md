@@ -4,7 +4,7 @@
  "kicker": "News",
  "time": "20:30",
  "title": "Gemini agent: what the free version does, where it works and what to allow",
- "seoTitle": "Gemini agent: free features, countries and limits",
+ "seoTitle": "Gemini agent: free features and limits",
  "description": "Google's free Gemini agent works in the US, Canada, Australia and South Korea. See what each country gets, the limits by plan and which permissions to allow.",
  "standfirst": "Google's new assistant reads your email and calendar, then acts when you say yes. Here is who can use it, what costs extra, and a safe set-up order.",
  "image": "https://images.unsplash.com/photo-1768055104910-8c8d213835fb",
@@ -64,7 +64,9 @@
  "checked": "2026-12-18"
 }
 ---
-The **Gemini agent** is a free assistant inside Google's Gemini app. It keeps one long conversation with you, reads your Gmail and Calendar if you connect them, and does jobs in the background after you approve them. It launched on 14 December 2026 in four countries: the **US, Canada, Australia and South Korea**. You need a personal Google account and must be 18 or over.
+The **Gemini agent** is a free assistant inside Google's Gemini app. It keeps one long conversation with you, reads your Gmail and Calendar if you connect them, and does jobs in the background after you approve them. It launched on 14 December 2026 in four countries: the **US, Canada, Australia and South Korea**.
+
+You need a personal Google account and must be 18 or over.
 
 Everything below was checked on Google's own pages on 18 December 2026.
 

@@ -3,7 +3,7 @@
  "section": "ai-tech",
  "kicker": "News",
  "title": "How to turn off generative AI in Photoshop and Lightroom, and what it doesn't switch off",
- "seoTitle": "Turn off generative AI in Photoshop and Lightroom",
+ "seoTitle": "Turn off AI in Photoshop and Lightroom",
  "description": "Adobe added a switch on 16 December 2026 to turn off generative AI in Photoshop and Lightroom. Versions, steps, and the edits and metadata it leaves behind.",
  "standfirst": "One checkbox now turns off Generative Fill, Generative Remove and the rest. It works app by app, and it does not undo edits you already made.",
  "time": "13:15",

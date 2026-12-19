@@ -61,7 +61,9 @@
  "checked": "2026-12-18"
 }
 ---
-If someone calls or texts as **the FTC, or as its chairman Andrew Ferguson, and asks you to move or send money, it is a scam. Hang up.** The US Federal Trade Commission published a new alert about this in mid-December 2026. In the version it describes, the caller tells you to put all your money in a shoebox and send it, so that he can "secure" it.
+If someone calls or texts as **the FTC, or as its chairman Andrew Ferguson, and asks you to move or send money, it is a scam. Hang up.** The US Federal Trade Commission published a new alert about this in mid-December 2026.
+
+In the version it describes, the caller tells you to put all your money in a shoebox and send it, so that he can "secure" it.
 
 You don't have to live in the US to get this call. UK police describe the same trick with fake police officers and bank staff.
 

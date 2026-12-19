@@ -223,7 +223,7 @@ for (const p of posts) {
 ${p.takeaways?.length ? `<div class="takeaways"><span class="k" style="color:var(--ink)">Key takeaways</span><ul>${p.takeaways.map(t => `<li>${inline(t)}</li>`).join('')}</ul></div>` : ''}
 ${p.html}
 ${p.faq?.length ? `<h2 class="h" id="faq">Frequently asked questions</h2><div class="faq">${p.faq.map((f, i) => `<details${i ? '' : ' open'}><summary>${e(f.q)}</summary><p>${inline(f.a)}</p></details>`).join('')}</div>` : ''}
-<div class="vote"><span>Was this guide useful?</span><button type="button" class="btn" data-vote="yes">Yes</button><button type="button" class="btn" data-vote="no">Not really</button></div>
+<div class="vote"><span>Was this guide useful?</span><button type="button" class="btn" data-vote="yes">Yes</button><button type="button" class="btn" data-vote="no">Not really</button><a class="btn" href="https://www.google.com/preferences/favorites?q=scaleandstack.com" target="_blank" rel="noopener">Add to favorites on Google</a></div>
 <div class="sources"><strong style="color:var(--ink)">Sources</strong> (checked ${fmt(p.checked || p.updated || p.date)}): ${p.sources.map(s => `<a href="${e(s.url)}" rel="noopener" target="_blank">${e(s.name)}</a>`).join(' · ')}. <a href="editorial-policy.html">How we check facts</a>.</div>
 <div class="author"><span class="avatar" aria-hidden="true">${e(AUTHOR.initials)}</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font:700 16px/1 var(--sans)">${e(AUTHOR.name)}</span><span style="font:400 15px/1.55 var(--sans);color:var(--body)">${e(AUTHOR.bio)}</span></div></div>
 </article>

@@ -6,7 +6,7 @@
  "seoTitle": "Fake invoice scam: how to spot and stop it",
  "description": "A fake invoice scam tricks you into paying a criminal, often by changing a supplier's bank details. Warning signs, a simple check and where to report it.",
  "standfirst": "Criminals pose as suppliers and ask you to pay a new bank account. One phone call to a number you already have stops most of these scams. Here's the process to put in place today.",
- "date": "2026-12-17",
+ "date": "2026-12-17", "updated": "2026-12-19",
  "time": "08:08",
  "image": "https://images.unsplash.com/photo-1614064548237-096f735f344f",
  "imageAlt": "Padlock on a laptop with light trails",
@@ -24,7 +24,7 @@
   {"q": "Can my supplier's real email account send a fake invoice?", "a": "Yes. Criminals sometimes hack a real supplier's mailbox and reply inside a genuine email thread. That's why a phone check on a known number matters more than checking the sender's address."}
  ],
  "sources": [
-  {"name": "Action Fraud: mandate fraud", "url": "https://www.actionfraud.police.uk/a-z-of-fraud/mandate-fraud"},
+  {"name": "Report Fraud (UK police): mandate fraud", "url": "https://www.reportfraud.police.uk/mandate-fraud/"},
   {"name": "NCSC: report a scam email", "url": "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-email"},
   {"name": "FBI IC3: business email compromise", "url": "https://www.ic3.gov/CrimeInfo/BEC"},
   {"name": "FBI IC3 PSA: Business Email Compromise, the $55 Billion Scam (September 2024)", "url": "https://www.ic3.gov/PSA/2024/PSA240911"},
@@ -73,7 +73,7 @@ If a supplier's mailbox has been hacked, the fake request can arrive as a reply 
 Put this simple process in place and follow it every time, however small the business:
 
 1. **Match the invoice to an order.** Is there a purchase order, contract or quote? Did someone actually receive the goods or service?
-2. **Treat any new bank details as unverified.** Action Fraud's advice is to verify all invoices and requests to change bank account details.
+2. **Treat any new bank details as unverified.** UK police describe mandate fraud as exactly this: a message telling you that a supplier's bank account has changed. In the UK, report it to Report Fraud, which replaced Action Fraud in December 2025, online or on 0300 123 2040.
 3. **Phone the supplier on a number you already have.** Use the contact details on file or on a previous invoice, never the number, link or "reply" in the email that asked for the change. The FBI also recommends verifying payment changes in person or by a known phone number.
 4. **Get a second person to approve new payees.** The FBI suggests requiring two people to sign off on payment transfers.
 5. **Make a small test payment** to new details, and confirm by phone that it arrived, before sending a large amount.

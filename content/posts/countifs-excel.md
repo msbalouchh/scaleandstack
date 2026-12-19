@@ -210,3 +210,6 @@ One thing to watch when you swap between them: SUMIFS starts with the column to 
 ## Which versions have COUNTIFS?
 
 Microsoft lists it for Excel in Microsoft 365 (Windows and Mac), Excel 2024, 2021, 2019 and 2016, and Excel on the web. Google Sheets has it too.
+
+
+For a bigger example, our [free 2027 Excel calendar](/excel-calendar-2027) uses COUNTIFS to find who is on leave each day.

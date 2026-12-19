@@ -60,7 +60,9 @@
  "checked": "2026-12-18"
 }
 ---
-**ChatGPT vs Claude vs Gemini** is not a price question: the main paid plans cost $20, $20 and $19.99 a month in the US. Choose Gemini if you live in Gmail and Google Drive or want storage included. Choose Claude or ChatGPT by testing your own writing, documents or code on the free plans. Everything below was checked on 18 December 2026.
+**ChatGPT vs Claude vs Gemini** is not a price question: the main paid plans cost $20, $20 and $19.99 a month in the US. Choose Gemini if you live in Gmail and Google Drive or want storage included. Choose Claude or ChatGPT by testing your own writing, documents or code on the free plans.
+
+Everything below was checked on 18 December 2026.
 
 ## How much do ChatGPT, Claude and Gemini cost?
 

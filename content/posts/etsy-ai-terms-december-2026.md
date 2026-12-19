@@ -4,7 +4,7 @@
  "kicker": "Rule change",
  "time": "20:35",
  "title": "Etsy's new AI terms are live: what they allow and what your shop must fix",
- "seoTitle": "Etsy AI terms December 2026: what sellers must do",
+ "seoTitle": "Etsy AI terms 2026: what sellers must do",
  "description": "Etsy's new terms took effect on 16 December 2026. See what Etsy can do with your listings and AI, the new photo rule, and a checklist to fix your shop in time.",
  "standfirst": "Two changes got mixed up in the row over Etsy and AI. One is about how Etsy uses your work. The other is about your photos, and that one needs action from you.",
  "image": "https://images.unsplash.com/photo-1506806732259-39c2d0268443",
@@ -72,7 +72,9 @@
  "checked": "2026-12-18"
 }
 ---
-**Etsy's new Terms of Use took effect on 16 December 2026.** They let Etsy and its partners use what sellers upload to develop, train, test and improve AI tools. After sellers complained, Etsy added a written promise not to train AI that copies their items. A separate rule on listing photos also applies now, and that is the one you have to act on.
+**Etsy's new Terms of Use took effect on 16 December 2026.** They let Etsy and its partners use what sellers upload to develop, train, test and improve AI tools. After sellers complained, Etsy added a written promise not to train AI that copies their items.
+
+A separate rule on listing photos also applies now, and that is the one you have to act on.
 
 This guide separates the two, shows the wording that changed, and gives you a checklist. It covers what we read on Etsy's own pages. It isn't legal advice.
 
@@ -169,3 +171,5 @@ Leaving does not cancel the licence for what you already uploaded, because it is
 ## What we don't know yet
 
 Etsy hasn't given an exact date for photo enforcement. It says it plans more ways to show buyers when AI was used. We will update this page when it does.
+
+If you edit product photos in Adobe apps, you can also [turn off generative AI in Photoshop and Lightroom](/turn-off-generative-ai-photoshop-lightroom), so nobody on your team adds an AI edit by accident.

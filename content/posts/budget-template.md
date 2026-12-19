@@ -174,3 +174,6 @@ For the category list, add a drop-down to the Category column so that you pick a
 One more limit: the sheet works by the date you enter, so a card payment counts on the day you type, not when it leaves your bank. Pick one method and stick to it.
 
 If you want to pull in extra details, such as a supplier name or a price list, a lookup is the next thing to learn: see [XLOOKUP vs VLOOKUP](/xlookup-vs-vlookup).
+
+
+Planning the year as well as the money? Our [free 2027 Excel calendar](/excel-calendar-2027) has a leave tracker and works the same way: change one cell and the rest follows.
