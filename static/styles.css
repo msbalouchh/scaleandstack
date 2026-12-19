@@ -276,3 +276,9 @@ footer .brand:hover .wm{color:var(--paper)}
 .secitem .h{font-size:22px;line-height:1.2}
 .secitem .dek{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .secitem .k{display:none}
+
+/* long formulas wrap instead of pushing the page sideways on phones */
+.prompt pre,.body code{overflow-wrap:anywhere}
+.prompt{min-width:0;max-width:100%}
+@media (max-width:700px){.prompt.formula pre{padding-right:0}}
+body{overflow-wrap:break-word}
