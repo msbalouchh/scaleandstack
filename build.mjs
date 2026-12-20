@@ -204,9 +204,26 @@ ${blocks}
 }
 
 // ARTICLES
+// "Read next": guides this post links to come first, then guides that link back, then shared topic words and category.
+// Ties go to the guide shown least often so far, so older guides get links too.
+const relShown = {};
+const relWords = (p) => new Set(`${p.title} ${p.kicker || ""}`.toLowerCase().match(/[a-z]{4,}/g) || []);
+const REL_STOP = new Set(["cost", "costs", "your", "what", "with", "from", "does", "much", "guide", "2026", "2027", "that", "this", "need", "explained", "electric", "best"]);
+const relLinks = (a, b) => a.raw.includes(`](/${b.slug})`);
+function relatedTo(p, all) {
+  const w = relWords(p);
+  const top = all.filter((x) => x.slug !== p.slug).map((x) => {
+    let shared = 0;
+    for (const k of relWords(x)) if (w.has(k) && !REL_STOP.has(k)) shared++;
+    return { x, s: (relLinks(p, x) ? 5 : 0) + (relLinks(x, p) ? 3 : 0) + Math.min(shared, 4) + (x.section === p.section ? 2 : 0) - Math.min(relShown[x.slug] || 0, 6) * 0.5 };
+  }).sort((a, b) => b.s - a.s).slice(0, 3).map((o) => o.x);
+  for (const x of top) relShown[x.slug] = (relShown[x.slug] || 0) + 1;
+  return top;
+}
+
 for (const p of posts) {
   const sec = secBy[p.section];
-  const related = posts.filter(x => x !== p && x.section === p.section).concat(posts.filter(x => x !== p && x.section !== p.section)).slice(0, 3);
+  const related = relatedTo(p, posts);
   const url = `${site.url}/${p.slug}`;
   const schema = [
     { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, image: [p.image + '?auto=format&fit=crop&w=1200&q=70'], datePublished: p.date, dateModified: p.updated || p.date, author: { '@type': 'Person', name: AUTHOR.name, url: site.url + '/about' }, publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: site.url + '/logo-mark.svg' } }, mainEntityOfPage: url },
