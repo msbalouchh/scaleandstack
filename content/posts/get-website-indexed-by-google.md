@@ -31,7 +31,9 @@
  ]
 }
 ---
-To get a new website indexed by Google, add it to Google Search Console, submit an XML sitemap, and use the URL Inspection tool to request indexing for your most important pages. Then make sure nothing blocks Google, such as a noindex tag, a robots.txt rule or a login page. Google says a new site can take a few weeks to be noticed, and that requesting a crawl never guarantees a page will appear in results.
+To get a new website indexed by Google, add it to Google Search Console, submit an XML sitemap and request indexing for your most important pages. Then check that nothing blocks Google, such as a noindex tag, a robots.txt rule or a login page.
+
+Google says a new site can take a few weeks to be noticed, and that asking for a crawl never guarantees a place in the results.
 
 ## Step 1: check whether you are already indexed
 

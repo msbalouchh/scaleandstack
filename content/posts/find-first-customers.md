@@ -6,7 +6,7 @@
  "seoTitle": "How to find your first 10 customers (no ad budget)",
  "description": "Practical ways to find your first 10 customers for a new business or freelance service without ads: your network, communities, partners and direct outreach.",
  "standfirst": "Your first customers rarely come from ads. They come from people, conversations and a clear offer. Here is a plan you can start this week.",
- "updated": "2026-12-17",
+ "updated": "2026-12-20",
  "date": "2026-12-17",
  "time": "06:50",
  "image": "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d",
@@ -90,5 +90,7 @@ Marketing emails and messages are regulated in many countries. In the UK, the In
 ## Track three numbers
 
 Keep a simple sheet with one row per person you contact and columns for date, where you found them, whether they replied and whether they bought. After a few weeks you will see which channel works, and you can spend more time there.
+
+Once those first customers are happy, check your price. Our guide to [raising prices](/how-to-raise-prices) has a free calculator that shows how many customers you can afford to lose.
 
 If you are still testing whether people want what you are offering, read our guide to [validating a startup idea in a week](/validate-startup-idea) first.

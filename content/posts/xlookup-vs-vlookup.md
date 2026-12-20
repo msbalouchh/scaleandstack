@@ -31,7 +31,9 @@
  ]
 }
 ---
-Use XLOOKUP if your version of Excel has it, and VLOOKUP only when the file must work in older Excel. XLOOKUP finds an exact match by default, can look to the left, can return several columns at once and lets you choose what to show when nothing is found. According to Microsoft, XLOOKUP is in Microsoft 365, Excel 2021, Excel 2024, Excel for the web and the mobile apps, but not in Excel 2016 or Excel 2019.
+Use XLOOKUP if your version of Excel has it, and VLOOKUP only when the file must work in older Excel. XLOOKUP finds an exact match by default, can look to the left, can return several columns at once and lets you choose what to show when nothing is found.
+
+According to Microsoft, XLOOKUP is in Microsoft 365, Excel 2021, Excel 2024, Excel for the web and the mobile apps, but not in Excel 2016 or Excel 2019.
 
 ## The quick comparison
 

@@ -52,7 +52,9 @@
  ]
 }
 ---
-To get approved for AdSense, Google says you must be at least 18, publish content that is your own, original and high quality, follow the AdSense Program policies and be able to access your site's HTML source code. Google does not publish a minimum number of posts or visitors. In practice, rejections usually come from thin or copied content, a site that is hard to use, or a policy problem that you can fix before you apply.
+To get approved for AdSense, Google says you must be at least 18, publish content that is your own, original and high quality, follow the AdSense Program policies and be able to access your site's HTML source code. 
+
+Google does not publish a minimum number of posts or visitors. In practice, rejections usually come from thin or copied content, a site that is hard to use, or a policy problem that you can fix before you apply.
 
 ## What are Google's AdSense eligibility rules?
 

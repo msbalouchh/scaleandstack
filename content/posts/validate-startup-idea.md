@@ -6,6 +6,7 @@
  "seoTitle": "How to validate a startup idea in one week",
  "description": "A seven-day plan to validate a startup idea before you build: define the problem, interview potential customers, test demand with a simple page and decide.",
  "standfirst": "Seven days, very little money and no code: a practical plan to find out whether people want your idea before you spend months building it.",
+ "updated": "2026-12-20",
  "date": "2026-12-17",
  "time": "06:30",
  "image": "https://images.unsplash.com/photo-1557804506-669a67965ba0",
@@ -84,6 +85,22 @@ You do not need the product. You need a clear promise you could deliver.
 ## Day 6: send people to the page
 
 Share it with the people you interviewed, in relevant groups where the rules allow, and with your network. A small test budget for ads is optional. What matters is the share of visitors who take the action, not the raw numbers.
+
+### How many sign-ups are enough to believe?
+
+Small numbers mislead. If 3 of 50 visitors sign up, that's 6%, but the true rate could be anywhere from about 2% to 16%. This table shows the likely range for common results.
+
+| Visitors | Sign-ups | Your rate | Likely true range |
+|---|---|---|---|
+| 50 | 1 | 2% | 0.4% to 10.5% |
+| 50 | 3 | 6% | 2.1% to 16.2% |
+| 100 | 5 | 5% | 2.2% to 11.2% |
+| 200 | 10 | 5% | 2.7% to 9.0% |
+| 500 | 25 | 5% | 3.4% to 7.3% |
+
+*Our calculation: 95% Wilson score intervals.*
+
+Use the **low** end when you plan. If the idea only works at 5% and your low end is 2%, send more people to the page before you decide. A few pre-orders with real money behind them tell you more than a longer list of free sign-ups. If people do pay, our guide to [raising prices](/how-to-raise-prices) shows how to test whether they'd pay more.
 
 ## Day 7: decide
 

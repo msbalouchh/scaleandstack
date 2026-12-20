@@ -30,7 +30,9 @@
  ]
 }
 ---
-Two-step verification (2SV) adds a second check when you sign in, so a stolen password on its own is not enough. Turn it on for your email account first, because anyone who controls your email can reset the passwords on most of your other accounts. The UK's National Cyber Security Centre (NCSC) says any 2SV is better than none, and that text messages, while helpful, are not the most secure option.
+Two-step verification (2SV) adds a second check when you sign in, so a stolen password on its own is not enough. Turn it on for your email account first, because anyone who controls your email can reset the passwords on most of your other accounts.
+
+The UK's National Cyber Security Centre (NCSC) says any 2SV is better than none, and that text messages, while helpful, are not the most secure option.
 
 ## Why your email comes first
 
