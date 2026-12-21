@@ -145,12 +145,12 @@ const overlays = () => `
 <span class="meta" id="resultLabel" role="status">Latest articles</span><div class="res" id="results"></div></div></div>
 <div class="drawer" id="drawer"><div class="panel" role="dialog" aria-modal="true" aria-label="Menu">
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="brand">${mark(26, true)}${wm()}</span><button type="button" class="iconbtn" data-close-menu aria-label="Close menu">${svgX('#FBFAF7')}</button></div>
-<a href="#" data-open-search>Search<span aria-hidden="true">→</span></a><a href="index.html">Home<span aria-hidden="true">→</span></a>
+<a href="#" data-open-search>Search<span aria-hidden="true">→</span></a><a href="index.html">Home<span aria-hidden="true">→</span></a><a href="latest.html">Latest<span aria-hidden="true">→</span></a><a href="tools.html">Free tools<span aria-hidden="true">→</span></a>
 ${liveSections.map(s => `<a href="${href(s.slug)}">${e(s.name)}<span aria-hidden="true">→</span></a>`).join('')}</div></div>`;
 const bar = active => `<header class="bar"><div class="wrap">
 <button type="button" class="iconbtn menu-btn" data-open-menu aria-label="Open menu">${svgMenu}</button>
 <a href="index.html" class="brand" aria-label="${e(site.name)} home">${mark(30)}${wm()}</a>
-<nav aria-label="Sections"><a href="latest.html"${active === 'latest' ? ' class="on" aria-current="page"' : ''} class="latestlink">Latest</a>${liveSections.slice(0, 6).map(s => `<a href="${href(s.slug)}"${s.slug === active ? ' class="on" aria-current="page"' : ''}>${e(s.short)}</a>`).join('')}</nav>
+<nav aria-label="Sections"><a href="latest.html"${active === 'latest' ? ' class="on" aria-current="page"' : ''} class="latestlink">Latest</a>${liveSections.slice(0, 5).map(s => `<a href="${href(s.slug)}"${s.slug === active ? ' class="on" aria-current="page"' : ''}>${e(s.short)}</a>`).join('')}<details class="moremenu"><summary${liveSections.slice(5).some(s => s.slug === active) ? ' class="on"' : ''}>More</summary><div class="mm">${liveSections.slice(5).map(s => `<a href="${href(s.slug)}"${s.slug === active ? ' aria-current="page"' : ''}>${e(s.name)}</a>`).join('')}</div></details><a href="tools.html" class="toolslink${active === 'tools' ? ' on' : ''}"${active === 'tools' ? ' aria-current="page"' : ''}>Free tools</a></nav>
 <button type="button" class="iconbtn" data-open-search aria-label="Search">${svgSearch}</button>
 </div></header>`;
 const footer = () => {
@@ -177,8 +177,7 @@ fs.cpSync('static', OUT, { recursive: true });
   const lead = posts.find(p => p.lead) || posts[0];
   const rest = posts.filter(p => p !== lead);
   const latest = rest.slice(0, 5);
-  const quick = posts.filter(p => p.quick && p !== lead).slice(0, 4);
-  const tick = posts.slice(0, 8).map(p => `<a href="${href(p.slug)}"><b>${fmt(p.date)}</b>${e(p.title)}</a>`).join('');
+  const quick = posts.filter(p => p.quick && p !== lead).concat(posts.filter(p => !p.quick && p.section === 'fix-it' && p !== lead)).slice(0, 5);
   const multi = [], single = [];
   for (const s of liveSections) {
     const ps = posts.filter(p => p.section === s.slug && p !== lead);
@@ -191,17 +190,16 @@ fs.cpSync('static', OUT, { recursive: true });
   const html = head({ title: `${site.name}: ${site.tagline}`, desc: site.description, canonical: '', schema: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url + '/', description: site.description }, { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url + '/', logo: site.url + '/logo-mark.svg' }] }) + `
 <div class="util"><div class="wrap"><span class="meta" data-clock>${new Date(BUILD_DATE + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span><nav><a href="about.html" class="meta">About</a><a href="editorial-policy.html" class="meta">How we test</a></nav></div></div>
 <header class="wrap mast"><a href="index.html" aria-label="${e(site.name)} home"><h1 style="margin:0">${wm()}</h1></a><p class="brandline"><i></i>Est. 2026 · Independent · Tested<i></i></p><p class="tag">${e(site.tagline)}</p><hr></header>
-<nav class="secnav" aria-label="Sections"><div class="wrap"><button type="button" class="iconbtn menu-btn" data-open-menu aria-label="Open menu">${svgMenu}</button><a href="latest.html" class="latestlink">Latest</a>${liveSections.map(s => `<a href="${href(s.slug)}">${e(s.short)}</a>`).join('')}<button type="button" class="iconbtn" data-open-search aria-label="Search">${svgSearch}</button></div></nav>
-<div class="wrap"><div class="ticker-row"><span class="k live"><span class="dot" aria-hidden="true"></span>Latest</span><div class="tickwrap"><div class="ticker">${tick}<span aria-hidden="true" style="display:contents">${tick}</span></div></div></div></div>
+<nav class="secnav" aria-label="Sections"><div class="wrap"><button type="button" class="iconbtn menu-btn" data-open-menu aria-label="Open menu">${svgMenu}</button><a href="latest.html" class="latestlink">Latest</a>${liveSections.map(s => `<a href="${href(s.slug)}">${e(s.short)}</a>`).join('')}<a href="tools.html" class="toolslink">Free tools</a><button type="button" class="iconbtn" data-open-search aria-label="Search">${svgSearch}</button></div></nav>
 <main class="wrap">
 <section class="lead"><article class="card"><a href="${href(lead.slug)}" class="pic hero-art" tabindex="-1" aria-hidden="true">${img(lead, 1200, true)}</a>
 <span class="k">${e(kicker(lead))}</span><h2 class="h" style="font-size:clamp(32px,4vw,52px);line-height:1.04;letter-spacing:-.02em"><a href="${href(lead.slug)}">${e(lead.title)}</a></h2><p class="dek" style="font-size:18px">${e(lead.standfirst || lead.description)}</p><span class="meta">By ${e(AUTHOR.name)} · ${lead.read} · ${fmt(lead.updated || lead.date)}</span></article>
-<aside class="top"><div class="sechead"><h2 class="h" style="font-size:24px">Latest</h2><span class="meta">${posts.length} guides</span></div>
-<div class="toplist">${latest.map((p, i) => `<a class="card" href="${href(p.slug)}"><span class="n">${i + 1}</span><span class="t"><span class="k">${e(secBy[p.section].name)}</span><span class="h">${e(p.title)}</span><span class="meta">${newTag(p)}${fmt(p.date)}</span></span></a>`).join('')}</div><a class="more" href="latest.html" style="display:inline-block;margin-top:14px">All latest posts <span class="arr" aria-hidden="true">→</span></a></aside></section>
+<aside class="top"><a class="toolpromo" href="freelance-rate-calculator.html"><span class="k">Free tool</span><span class="h">Freelance rate calculator</span><span class="dek">Work out your hourly and day rate from the income you want, in any currency.</span><span class="more">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+<div class="sechead"><h2 class="h" style="font-size:22px">Quick fixes</h2><a class="more" href="fix-it.html">All fixes <span class="arr" aria-hidden="true">→</span></a></div>
+<div class="toplist">${quick.map((p, i) => `<a class="card" href="${href(p.slug)}"><span class="n">${i + 1}</span><span class="t"><span class="k">${e(secBy[p.section].name)}</span><span class="h">${e(p.title)}</span><span class="meta">${p.read}</span></span></a>`).join('')}</div></aside></section>
 <section class="block latestblock" id="latest"><div class="sechead"><h2 class="h"><a href="latest.html">Latest posts</a></h2><span style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><span class="meta">New guides every day, newest first</span><a href="latest.html" class="more">See all <span class="arr" aria-hidden="true">→</span></a></span></div>
-<div class="grid4">${posts.slice(0, 8).map(p => card(p, { dek: false })).join('')}</div></section>
-${quick.length ? `<section class="fix" aria-label="Quick fixes"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:22px"><h2 class="h" style="font-size:34px">Fix it now</h2><span style="font:500 13px/1.4 var(--sans);color:#D8D4CB">Short, step-by-step answers</span></div>
-<div class="fixgrid">${quick.map(p => `<a href="${href(p.slug)}"><span class="kk">${e(secBy[p.section].name)}</span><span class="tt">${e(p.title)}</span><span class="mm">${p.read} <span class="arr" aria-hidden="true">→</span></span></a>`).join('')}</div></section>` : ''}
+<div class="grid4">${rest.slice(0, 8).map(p => card(p, { dek: false })).join('')}</div></section>
+
 ${blocks}
 </main>` + footer();
   write('index.html', fixLinks(html));
@@ -296,9 +294,64 @@ for (const f of fs.readdirSync('content/pages')) {
 }
 write('404.html', head({ title: `Page not found | ${site.name}`, desc: 'Page not found', canonical: '404' }) + bar('') + `<main class="wrap" style="padding:80px 32px"><span class="k">Error 404</span><h1 class="h" style="font-size:56px;margin:12px 0">That page is not here.</h1><p class="dek">It may have moved. Try the search, or start from the <a href="/" style="color:var(--red);text-decoration:underline">homepage</a>.</p></main>` + footer().replace(/(href|src)="(?!https?:|#|\/)([^"]+)"/g, '$1="/$2"'));
 
+// FREE TOOLS
+{
+  const cal = bySlug['excel-calendar-2027'];
+  const toolCards = [
+    ['freelance-rate-calculator.html', 'Calculator', 'Freelance rate calculator', 'Turn the yearly income you want into an hourly rate, a day rate and a monthly retainer. Works in any currency.'],
+    ...(cal ? [[href(cal.slug), 'Free download', '2027 calendar for Excel and Google Sheets', 'A ready-made 2027 calendar you can download, print or edit.']] : []),
+  ];
+  write('tools.html', fixLinks(head({ title: `Free tools | ${site.name}`, desc: 'Free calculators, templates and downloads from Scale & Stack. No sign-up.', canonical: 'tools' }) + bar('tools') + `<main class="wrap" style="padding-top:48px"><div class="ahead"><span class="k">No sign-up, free forever</span><h1 class="h">Free tools</h1><p class="standfirst">Calculators and templates that do the maths for you.</p></div>
+<div class="toolgrid">${toolCards.map(([u, k, h, d]) => `<a class="card toolcard" href="${u}"><span class="k">${k}</span><span class="h">${e(h)}</span><span class="dek">${e(d)}</span><span class="more">Open <span class="arr" aria-hidden="true">→</span></span></a>`).join('')}</div></main>` + footer()));
+  const curs = [['USD', '$'], ['GBP', '£'], ['EUR', '€'], ['INR', '₹'], ['PKR', 'Rs '], ['NGN', '₦'], ['CAD', 'CA$'], ['AUD', 'A$'], ['AED', 'AED '], ['PHP', '₱']];
+  const field = (id, label, val, hint, extra = '') => `<label>${label}<input id="${id}" type="number" inputmode="decimal" min="0" value="${val}"${extra}>${hint ? `<small>${hint}</small>` : ''}</label>`;
+  const faq = [
+    ['How do I calculate my freelance hourly rate?', 'Add the income you want to keep to your yearly business costs, allow for tax, then divide by the hours you can actually bill in a year. Billable hours are usually far fewer than the hours you work, because admin, sales and time off are unpaid.'],
+    ['What is a day rate?', 'A day rate is your hourly rate multiplied by the billable hours in one working day. Many clients prefer it because it is simpler to budget.'],
+    ['Which tax rate should I enter?', 'Use your own estimate of the share of profit you pay in income tax and social contributions. Rules differ by country, so check your tax office or an accountant.'],
+  ];
+  const ldApp = { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'Freelance rate calculator', applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0' }, url: site.url + '/freelance-rate-calculator' };
+  const ldFaq = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+  write('freelance-rate-calculator.html', fixLinks(head({ title: `Freelance rate calculator: hourly and day rate | ${site.name}`, desc: 'Free freelance rate calculator: turn the income you want into an hourly rate, day rate and monthly retainer, in any currency. No sign-up.', canonical: 'freelance-rate-calculator', schema: [ldApp, ldFaq] }) + bar('tools') + `<main class="wrap" style="padding-top:40px">
+<nav class="crumbs meta" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="tools.html">Free tools</a></nav>
+<div class="ahead"><span class="k">Free tool</span><h1 class="h">Freelance rate calculator</h1><p class="standfirst">Find the hourly and day rate you need to charge to earn the income you want, after costs, tax and time off.</p></div>
+<div class="calc" id="calc"><div class="calc-in">
+<label>Currency<select id="cur">${curs.map(([c]) => `<option>${c}</option>`).join('')}</select></label>
+${field('inc', 'Income you want to keep each year', 40000, 'After tax and business costs')}
+${field('cost', 'Business costs each year', 3000, 'Software, equipment, insurance, accountant, internet')}
+${field('tax', 'Tax and social contributions (%)', 25, 'Your own estimate of the share of profit you pay', ' max="90" step="1"')}
+${field('off', 'Weeks off each year', 6, 'Holidays, public holidays and sick days', ' max="51" step="1"')}
+${field('hrs', 'Billable hours a week', 25, 'Hours you can actually charge for, not admin or sales', ' max="80" step="1"')}
+${field('day', 'Hours in a working day', 7, 'Used for the day rate', ' max="24" step="0.5"')}
+</div><div class="calc-out" aria-live="polite">
+<span class="k">Charge at least</span><p class="big"><span id="o-h">0</span><small> an hour</small></p>
+<dl class="res"><div><dt>Day rate</dt><dd id="o-d">0</dd></div><div><dt>Monthly retainer (full time)</dt><dd id="o-m">0</dd></div><div><dt>Yearly revenue needed</dt><dd id="o-y">0</dd></div><div><dt>Billable hours a year</dt><dd id="o-b">0</dd></div></dl>
+<p class="meta" id="o-note"></p></div></div>
+<div class="acols" style="margin-top:8px"><article class="body page">
+<h2 class="h">How the calculator works</h2>
+<p>It starts from the money you want to keep. Tax is worked out on profit, so it divides that figure by (1 minus your tax rate), adds your yearly costs to get the revenue you need, then divides by your billable hours: weeks worked × billable hours a week.</p>
+<table><thead><tr><th>Step</th><th>Formula</th></tr></thead><tbody>
+<tr><td>Profit before tax</td><td>Income you want ÷ (1 − tax rate)</td></tr>
+<tr><td>Revenue needed</td><td>Profit before tax + business costs</td></tr>
+<tr><td>Billable hours</td><td>(52 − weeks off) × billable hours a week</td></tr>
+<tr><td>Hourly rate</td><td>Revenue needed ÷ billable hours</td></tr>
+<tr><td>Day rate</td><td>Hourly rate × hours in a working day</td></tr>
+</tbody></table>
+<p>Most freelancers can bill far fewer hours than they work. If you are unsure, start with 20 to 25 billable hours a week and adjust once you have a few months of real numbers. This is a planning tool, not tax or financial advice.</p>
+<h2 class="h" id="faq">Frequently asked questions</h2><div class="faq">${faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</div>
+</article></div></main>
+<script>{const C=${JSON.stringify(Object.fromEntries(curs))},$=i=>document.getElementById(i);
+function run(){const s=C[$('cur').value],n=i=>Math.max(0,parseFloat($(i).value)||0),t=Math.min(n('tax'),90)/100,wk=Math.max(0,52-Math.min(n('off'),52)),bh=wk*n('hrs');
+const f=x=>s+Math.round(x).toLocaleString('en-US');const prof=n('inc')/(1-t),rev=prof+n('cost');
+if(!bh){$('o-h').textContent='–';['o-d','o-m','o-y'].forEach(i=>$(i).textContent='–');$('o-b').textContent='0';$('o-note').textContent='Add some billable hours and working weeks to see a rate.';return}
+const h=rev/bh;$('o-h').textContent=s+(h<100?h.toFixed(2):Math.round(h).toLocaleString('en-US'));$('o-d').textContent=f(h*n('day'));$('o-m').textContent=f(rev/12);$('o-y').textContent=f(rev);$('o-b').textContent=Math.round(bh).toLocaleString('en-US');
+$('o-note').textContent='Based on '+wk+' working weeks and '+n('hrs')+' billable hours a week. Tax rules differ by country, so check yours.'}
+document.querySelectorAll('#calc input,#calc select').forEach(x=>x.addEventListener('input',run));run()}</script>` + footer()));
+}
+
 // SEARCH, SITEMAP, RSS, LLMS, ROBOTS
 write('search.json', JSON.stringify(posts.map(p => ({ k: secBy[p.section].name, h: p.title, u: href(p.slug) }))));
-const urls = ['', 'latest'].concat(liveSections.map(s => s.slug), posts.map(p => p.slug), ['about', 'editorial-policy', 'privacy']);
+const urls = ['', 'latest', 'tools', 'freelance-rate-calculator'].concat(liveSections.map(s => s.slug), posts.map(p => p.slug), ['about', 'editorial-policy', 'privacy']);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${site.url}/${u}</loc>${bySlug[u] ? `<lastmod>${bySlug[u].updated || bySlug[u].date}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${e(site.name)}</title><link>${site.url}/</link><description>${e(site.description)}</description><language>en-gb</language>\n${posts.slice(0, 30).map(p => `<item><title>${e(p.title)}</title><link>${site.url}/${p.slug}</link><guid>${site.url}/${p.slug}</guid><pubDate>${new Date(p.date + 'T' + (p.time || '09:00') + ':00Z').toUTCString()}</pubDate><description>${e(p.description)}</description></item>`).join('\n')}\n</channel></rss>\n`);
 write('llms.txt', `# ${site.name}\n\n> ${site.description}\n\nEditor: ${AUTHOR.name}. Every article lists its sources and the date they were checked. Full text: ${site.url}/llms-full.txt\n\n${liveSections.map(s => `## ${s.name}\n\n${posts.filter(p => p.section === s.slug).map(p => `- [${p.title}](${site.url}/${p.slug}): ${p.description}`).join('\n')}`).join('\n\n')}\n`);
