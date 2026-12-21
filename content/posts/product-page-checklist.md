@@ -3,7 +3,7 @@
  "section": "ecommerce",
  "kicker": "Growth",
  "title": "Product page checklist: 15 things buyers look for before they order",
- "seoTitle": "Product page checklist: 15 things buyers look for",
+ "seoTitle": "Product page checklist: 15 checks",
  "description": "A product page checklist for small online shops: photos, titles, descriptions, prices, delivery and returns information, reviews and the details buyers need.",
  "standfirst": "Fifteen checks for any product page, from photos to returns, so buyers find the answers they need before they leave.",
  "date": "2026-12-17",

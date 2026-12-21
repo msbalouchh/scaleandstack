@@ -4,7 +4,7 @@
  "kicker": "Accounts",
  "quick": true,
  "title": "Two-step verification: which accounts to protect first, and how",
- "seoTitle": "Two-step verification: which accounts to protect first",
+ "seoTitle": "Two-step verification: protect these first",
  "description": "How to turn on two-step verification, which accounts to protect first, which methods are stronger than text messages, and how to avoid getting locked out.",
  "standfirst": "Start with your email, choose a stronger method than text messages where you can, and keep a way back in.",
  "date": "2026-12-17",
@@ -97,7 +97,7 @@ Use a strong, unique password for that account, ideally generated and stored by 
 
 ## For small businesses
 
-Make 2SV a rule for every shared or business account: email, domain registrar, website, payments and accounting. When someone leaves, remove their access and check which phone or app the 2SV is tied to. If the person who set up 2SV leaves with the only device, you may lose access to the account. Pair 2SV with a simple payment check, because a hacked mailbox is the usual starting point for a [fake invoice scam](/fake-invoice-scam).
+Make 2SV a rule for every shared or business account: email, domain registrar, website, payments and accounting. When someone leaves, remove their access and check which phone or app the 2SV is tied to. If the person who set up 2SV leaves with the only device, you may lose access to the account. If Gmail stops updating after you change a password or sign-in method, see [Gmail not syncing](/gmail-not-syncing) for the fix by app. Pair 2SV with a simple payment check, because a hacked mailbox is the usual starting point for a [fake invoice scam](/fake-invoice-scam).
 
 Using AI tools at work too? Our guide to [using AI at work safely](/ai-toolkit-for-every-job) covers what you should never paste into them.
 

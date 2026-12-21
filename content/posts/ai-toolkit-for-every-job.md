@@ -4,7 +4,7 @@
  "kicker": "The big guide",
  "lead": true,
  "title": "The AI toolkit for every job: what to hand over and what to keep",
- "seoTitle": "AI tools for work: what to use them for, job by job",
+ "seoTitle": "AI tools for work, job by job",
  "description": "How teachers, estate agents, shop owners, bookkeepers and freelancers can use AI at work: the tasks to hand over, the checks to keep, and prompts to copy.",
  "standfirst": "The tasks AI does well, the checks you must never skip, and prompts you can copy, set out job by job.",
  "date": "2026-12-17",

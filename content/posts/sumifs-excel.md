@@ -30,7 +30,7 @@
  ]
 }
 ---
-**SUMIFS** adds up the numbers in one column only where other columns meet all the conditions you set. The pattern is `=SUMIFS(what to add, where to look, what to match)`, and you can repeat the last two parts for each extra condition. It works the same way in Excel and Google Sheets. Below are five examples on one small table, with the results checked in code.
+**SUMIFS** adds up the numbers in one column only where other columns meet all the conditions you set. The pattern is `=SUMIFS(what to add, where to look, what to match)`, and you can repeat the last two parts for each extra condition. It works the same way in Excel and Google Sheets. Below are five examples, checked in code.
 
 ## How does the SUMIFS formula work?
 

@@ -84,7 +84,7 @@ Points 2, 6, 8 and 9 follow the advice on the two FBI pages listed at the end. T
 2. **Check changes another way.** Confirm any change of account details by phone or in person, not in the same email thread.
 3. **Keep a trusted contact list.** Save a phone number for every supplier you pay, taken from a contract or an earlier call. Keep it outside your email.
 4. **Have two people approve** every new payee and any payment above a limit you choose. If you work alone, make yourself wait until the next day.
-5. **Turn on two-step verification** for every mailbox, starting with the owner and whoever pays bills. Here is [which accounts to protect first](/two-step-verification-guide).
+5. **Turn on two-step verification** for every mailbox, starting with the owner and whoever pays bills. Here is [which accounts to protect first](/two-step-verification-guide). If a mailbox stops updating after a password change, follow our [Gmail sync fix](/gmail-not-syncing).
 6. **Use a different password for each service**, and never send a login or personal data by email, even if the request looks real.
 7. **Look at mailbox rules once a month.** Delete any forwarding or filter rule you didn't create. A thief can use one to hide replies from you.
 8. **Show full email addresses.** Set your mail app to display the whole address and not only the name, and take extra care on a phone. Check links for misspelled domains too.

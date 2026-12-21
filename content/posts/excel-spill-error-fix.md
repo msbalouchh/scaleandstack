@@ -30,7 +30,7 @@
  ]
 }
 ---
-The #SPILL! error means your formula returns several results that should fill the cells next to it, but Excel cannot put them there. Usually something is already in the way. To fix it, click the cell with the error, click the yellow warning icon beside it and read the reason Excel gives. If it says the spill range is not blank, choose **Select Obstructing Cells**, then clear or move what is in those cells.
+The #SPILL! error means your formula returns several results, but Excel can't put them in the cells next to it, usually because something is in the way. Click the error cell, then the yellow warning icon, and read the reason. If the spill range isn't blank, choose **Select Obstructing Cells** and clear or move those cells.
 
 ## Find your cause in ten seconds
 

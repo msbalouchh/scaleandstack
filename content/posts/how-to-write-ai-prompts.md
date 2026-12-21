@@ -3,7 +3,7 @@
  "section": "ai-tech",
  "kicker": "Explained",
  "title": "How to write AI prompts that work: a simple method with examples",
- "seoTitle": "How to write AI prompts that work (with examples)",
+ "seoTitle": "How to write AI prompts that work",
  "description": "A simple five-part method for writing AI prompts that give useful answers, with before-and-after examples you can copy for emails, summaries and plans.",
  "standfirst": "Five parts, one habit and a handful of examples: everything you need to get better answers from any AI assistant.",
  "date": "2026-12-17",

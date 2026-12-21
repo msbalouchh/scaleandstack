@@ -3,7 +3,7 @@
  "section": "business",
  "kicker": "Customers",
  "title": "How to find your first 10 customers without an ad budget",
- "seoTitle": "How to find your first 10 customers (no ad budget)",
+ "seoTitle": "How to find your first 10 customers",
  "description": "Practical ways to find your first 10 customers for a new business or freelance service without ads: your network, communities, partners and direct outreach.",
  "standfirst": "Your first customers rarely come from ads. They come from people, conversations and a clear offer. Here is a plan you can start this week.",
  "updated": "2026-12-20",
