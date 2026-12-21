@@ -114,6 +114,8 @@ const img = (p, w, eager, cls = '') => {
   const u = p.image;
   return `<img class="${cls}" src="${u}?auto=format&fit=crop&w=${w}&q=70" srcset="${u}?auto=format&fit=crop&w=${Math.round(w / 2)}&q=70 ${Math.round(w / 2)}w, ${u}?auto=format&fit=crop&w=${w}&q=70 ${w}w, ${u}?auto=format&fit=crop&w=${w * 2}&q=60 ${w * 2}w" sizes="(max-width: 900px) 100vw, ${w}px" alt="${e(p.imageAlt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="${w}" height="${Math.round(w * 2 / 3)}">`;
 };
+const isNew = p => (new Date(BUILD_DATE) - new Date(p.date)) / 864e5 <= 2;
+const newTag = p => isNew(p) ? '<b class="newtag">New</b>' : '';
 const fmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 const mark = (n, dark) => `<svg width="${n}" height="${n}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="${dark ? '#FBFAF7' : '#111110'}"/><rect x="12" y="40" width="22" height="9" fill="${dark ? '#111110' : '#FBFAF7'}"/><rect x="19" y="27.5" width="24" height="9" fill="${dark ? '#111110' : '#FBFAF7'}"/><rect x="26" y="15" width="26" height="9" fill="#C2340F"/></svg>`;
 const wm = () => `<span class="wm">Scale<em>&amp;</em>Stack</span>`;
@@ -148,7 +150,7 @@ ${liveSections.map(s => `<a href="${href(s.slug)}">${e(s.name)}<span aria-hidden
 const bar = active => `<header class="bar"><div class="wrap">
 <button type="button" class="iconbtn menu-btn" data-open-menu aria-label="Open menu">${svgMenu}</button>
 <a href="index.html" class="brand" aria-label="${e(site.name)} home">${mark(30)}${wm()}</a>
-<nav aria-label="Sections">${liveSections.slice(0, 7).map(s => `<a href="${href(s.slug)}"${s.slug === active ? ' class="on" aria-current="page"' : ''}>${e(s.short)}</a>`).join('')}</nav>
+<nav aria-label="Sections"><a href="latest.html"${active === 'latest' ? ' class="on" aria-current="page"' : ''} class="latestlink">Latest</a>${liveSections.slice(0, 6).map(s => `<a href="${href(s.slug)}"${s.slug === active ? ' class="on" aria-current="page"' : ''}>${e(s.short)}</a>`).join('')}</nav>
 <button type="button" class="iconbtn" data-open-search aria-label="Search">${svgSearch}</button>
 </div></header>`;
 const footer = () => {
@@ -163,7 +165,7 @@ ${overlays()}<script src="main.js" defer></script></body></html>`;
 };
 const write = (name, html) => fs.writeFileSync(path.join(OUT, name), html);
 const kicker = p => `${secBy[p.section].name}${p.kicker ? ' · ' + p.kicker : ''}`;
-const card = (p, { big, imgW = 600, dek = true, imgShow = true } = {}) => `<a class="card ${big ? 'big' : ''}" href="${href(p.slug)}">${imgShow ? `<span class="pic ph">${img(p, imgW)}</span>` : ''}<span class="k">${e(kicker(p))}</span><span class="h">${e(p.title)}</span>${dek ? `<span class="dek">${e(p.description)}</span>` : ''}<span class="meta">${p.read} · ${fmt(p.updated || p.date)}</span></a>`;
+const card = (p, { big, imgW = 600, dek = true, imgShow = true } = {}) => `<a class="card ${big ? 'big' : ''}" href="${href(p.slug)}">${imgShow ? `<span class="pic ph">${img(p, imgW)}</span>` : ''}<span class="k">${e(kicker(p))}</span><span class="h">${e(p.title)}</span>${dek ? `<span class="dek">${e(p.description)}</span>` : ''}<span class="meta">${newTag(p)}${fmt(p.date)} · ${p.read}</span></a>`;
 
 // ---------- output ----------
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -189,13 +191,15 @@ fs.cpSync('static', OUT, { recursive: true });
   const html = head({ title: `${site.name}: ${site.tagline}`, desc: site.description, canonical: '', schema: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url + '/', description: site.description }, { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url + '/', logo: site.url + '/logo-mark.svg' }] }) + `
 <div class="util"><div class="wrap"><span class="meta" data-clock>${new Date(BUILD_DATE + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span><nav><a href="about.html" class="meta">About</a><a href="editorial-policy.html" class="meta">How we test</a></nav></div></div>
 <header class="wrap mast"><a href="index.html" aria-label="${e(site.name)} home"><h1 style="margin:0">${wm()}</h1></a><p class="brandline"><i></i>Est. 2026 · Independent · Tested<i></i></p><p class="tag">${e(site.tagline)}</p><hr></header>
-<nav class="secnav" aria-label="Sections"><div class="wrap"><button type="button" class="iconbtn menu-btn" data-open-menu aria-label="Open menu">${svgMenu}</button>${liveSections.map(s => `<a href="${href(s.slug)}">${e(s.short)}</a>`).join('')}<button type="button" class="iconbtn" data-open-search aria-label="Search">${svgSearch}</button></div></nav>
+<nav class="secnav" aria-label="Sections"><div class="wrap"><button type="button" class="iconbtn menu-btn" data-open-menu aria-label="Open menu">${svgMenu}</button><a href="latest.html" class="latestlink">Latest</a>${liveSections.map(s => `<a href="${href(s.slug)}">${e(s.short)}</a>`).join('')}<button type="button" class="iconbtn" data-open-search aria-label="Search">${svgSearch}</button></div></nav>
 <div class="wrap"><div class="ticker-row"><span class="k live"><span class="dot" aria-hidden="true"></span>Latest</span><div class="tickwrap"><div class="ticker">${tick}<span aria-hidden="true" style="display:contents">${tick}</span></div></div></div></div>
 <main class="wrap">
 <section class="lead"><article class="card"><a href="${href(lead.slug)}" class="pic hero-art" tabindex="-1" aria-hidden="true">${img(lead, 1200, true)}</a>
 <span class="k">${e(kicker(lead))}</span><h2 class="h" style="font-size:clamp(32px,4vw,52px);line-height:1.04;letter-spacing:-.02em"><a href="${href(lead.slug)}">${e(lead.title)}</a></h2><p class="dek" style="font-size:18px">${e(lead.standfirst || lead.description)}</p><span class="meta">By ${e(AUTHOR.name)} · ${lead.read} · ${fmt(lead.updated || lead.date)}</span></article>
 <aside class="top"><div class="sechead"><h2 class="h" style="font-size:24px">Latest</h2><span class="meta">${posts.length} guides</span></div>
-<div class="toplist">${latest.map((p, i) => `<a class="card" href="${href(p.slug)}"><span class="n">${i + 1}</span><span class="t"><span class="k">${e(secBy[p.section].name)}</span><span class="h">${e(p.title)}</span></span></a>`).join('')}</div></aside></section>
+<div class="toplist">${latest.map((p, i) => `<a class="card" href="${href(p.slug)}"><span class="n">${i + 1}</span><span class="t"><span class="k">${e(secBy[p.section].name)}</span><span class="h">${e(p.title)}</span><span class="meta">${newTag(p)}${fmt(p.date)}</span></span></a>`).join('')}</div><a class="more" href="latest.html" style="display:inline-block;margin-top:14px">All latest posts <span class="arr" aria-hidden="true">→</span></a></aside></section>
+<section class="block latestblock" id="latest"><div class="sechead"><h2 class="h"><a href="latest.html">Latest posts</a></h2><span style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><span class="meta">New guides every day, newest first</span><a href="latest.html" class="more">See all <span class="arr" aria-hidden="true">→</span></a></span></div>
+<div class="grid4">${posts.slice(0, 8).map(p => card(p, { dek: false })).join('')}</div></section>
 ${quick.length ? `<section class="fix" aria-label="Quick fixes"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;margin-bottom:22px"><h2 class="h" style="font-size:34px">Fix it now</h2><span style="font:500 13px/1.4 var(--sans);color:#D8D4CB">Short, step-by-step answers</span></div>
 <div class="fixgrid">${quick.map(p => `<a href="${href(p.slug)}"><span class="kk">${e(secBy[p.section].name)}</span><span class="tt">${e(p.title)}</span><span class="mm">${p.read} <span class="arr" aria-hidden="true">→</span></span></a>`).join('')}</div></section>` : ''}
 ${blocks}
@@ -268,6 +272,17 @@ ${more.length ? `<div class="sechead" style="margin-top:56px"><h2 class="h" styl
   write(s.slug + '.html', fixLinks(html));
 }
 
+// LATEST: every post, newest first, grouped by day
+{
+  const days = [];
+  for (const p of posts) { const d = days.find(x => x.d === p.date); d ? d.ps.push(p) : days.push({ d: p.date, ps: [p] }); }
+  const long = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const html = head({ title: `Latest posts | ${site.name}`, desc: `Every new ${site.name} guide, newest first: AI, Excel and Sheets, fixes, marketing, earning online, business and security. New posts every day.`, canonical: 'latest', schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Latest posts', url: `${site.url}/latest` }] }) + bar('latest') + `
+<section class="shero"><div class="wrap"><div style="display:flex;flex-direction:column;gap:16px"><span class="k" style="color:var(--peach)">Newest first</span><h1>Latest posts</h1><p>Every guide we publish, with the newest at the top. New posts are added every day.</p></div><span class="meta" style="color:#B9B5AC">${posts.length} guides · last updated ${fmt(posts[0].date)}</span></div></section>
+<main class="wrap" style="padding-top:40px">${days.map(x => `<section class="block dayblock"><div class="sechead"><h2 class="h" style="font-size:26px">${long(x.d)}</h2><span class="meta">${x.ps.length} ${x.ps.length === 1 ? 'post' : 'posts'}</span></div><div class="grid4">${x.ps.map(p => card(p, { dek: false })).join('')}</div></section>`).join('')}</main>` + footer();
+  write('latest.html', fixLinks(html));
+}
+
 // STATIC PAGES
 function page(slug, title, desc, bodyMd) {
   const { html } = markdown(bodyMd);
@@ -283,7 +298,7 @@ write('404.html', head({ title: `Page not found | ${site.name}`, desc: 'Page not
 
 // SEARCH, SITEMAP, RSS, LLMS, ROBOTS
 write('search.json', JSON.stringify(posts.map(p => ({ k: secBy[p.section].name, h: p.title, u: href(p.slug) }))));
-const urls = [''].concat(liveSections.map(s => s.slug), posts.map(p => p.slug), ['about', 'editorial-policy', 'privacy']);
+const urls = ['', 'latest'].concat(liveSections.map(s => s.slug), posts.map(p => p.slug), ['about', 'editorial-policy', 'privacy']);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${site.url}/${u}</loc>${bySlug[u] ? `<lastmod>${bySlug[u].updated || bySlug[u].date}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${e(site.name)}</title><link>${site.url}/</link><description>${e(site.description)}</description><language>en-gb</language>\n${posts.slice(0, 30).map(p => `<item><title>${e(p.title)}</title><link>${site.url}/${p.slug}</link><guid>${site.url}/${p.slug}</guid><pubDate>${new Date(p.date + 'T' + (p.time || '09:00') + ':00Z').toUTCString()}</pubDate><description>${e(p.description)}</description></item>`).join('\n')}\n</channel></rss>\n`);
 write('llms.txt', `# ${site.name}\n\n> ${site.description}\n\nEditor: ${AUTHOR.name}. Every article lists its sources and the date they were checked. Full text: ${site.url}/llms-full.txt\n\n${liveSections.map(s => `## ${s.name}\n\n${posts.filter(p => p.section === s.slug).map(p => `- [${p.title}](${site.url}/${p.slug}): ${p.description}`).join('\n')}`).join('\n\n')}\n`);
