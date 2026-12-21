@@ -290,8 +290,9 @@ a.latestlink{color:var(--red)}
 .latestblock .sechead{border-top-color:var(--red)}
 .dayblock{margin-bottom:48px}
 .toplist .t .meta{margin-top:2px}
+.latestblock .grid4,.dayblock .grid4{grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr))}
 @media (max-width:700px){
- .latestblock .grid4,.dayblock .grid4{gap:0}
+ .latestblock .grid4,.dayblock .grid4{gap:0;grid-template-columns:minmax(0,1fr)}
  .latestblock .grid4 a,.dayblock .grid4 a{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto auto 1fr;column-gap:14px;row-gap:6px;padding:16px 0;border-bottom:1px solid var(--line)}
  .latestblock .grid4 .pic,.dayblock .grid4 .pic{grid-row:1/4;aspect-ratio:1;margin:0}
  .latestblock .grid4 .h,.dayblock .grid4 .h{font-size:18px}
