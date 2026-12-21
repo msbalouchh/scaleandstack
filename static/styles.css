@@ -393,4 +393,4 @@ a.latestlink{color:var(--red)}
  .drop{float:none!important;font:inherit!important;color:inherit!important;padding:0!important}
 }
 main>.lead{margin-top:30px}@media(max-width:700px){main>.lead{margin-top:18px}}
-.body.page table{width:100%;table-layout:fixed;word-break:break-word}
+.body.page table{width:100%;min-width:0;word-break:break-word}
