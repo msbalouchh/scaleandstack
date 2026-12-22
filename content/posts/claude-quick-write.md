@@ -45,18 +45,21 @@
   }
  ],
  "date": "2026-12-18",
- "checked": "2026-12-18"
+ "updated": "2026-12-22",
+ "checked": "2026-12-22"
 }
 ---
-**Claude Quick Write** lets you hold a key, speak, and have the text appear in almost any desktop app. It can also rewrite text you select or draft something from a short request. Anthropic released it in beta on 17 December 2026 for the Free, Pro, Max and Ultra plans.
+**Claude Quick Write** lets you hold a key, speak, and have the text appear in almost any desktop app. It can also rewrite text you select or draft something from a short request. Anthropic [released it in beta on 17 December 2026](https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/) for the Free, Pro, Max and Ultra plans.
 
 You need the Claude desktop app, and it works on Mac, Windows and some Linux systems.
 
 It's handy for long emails and notes. It also means speech and sometimes text go to an outside company, so this guide puts the privacy check before the setup.
 
-*Disclosure: Claude, the product in this article, also helped to write it. We used Anthropic's help page for the facts and don't rank it against rivals here.*
+*Disclosure: Claude, the product in this article, also helped to write it. We haven't tested Quick Write ourselves. The setup steps, keys and limits come from [Anthropic's help page](https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop), checked on 22 December 2026, and we don't rank it against rivals here.*
 
 ## Who can use Claude Quick Write?
+
+Anyone on a Free, Pro, Max or Ultra plan who has an up-to-date Claude desktop app on Mac, Windows or Linux with X11.
 
 | What | Requirement |
 |---|---|
@@ -68,7 +71,7 @@ It's handy for long emails and notes. It also means speech and sometimes text go
 
 ## What gets sent, and what gets stored?
 
-This is the part to read before you dictate anything about a client.
+Your voice is sent to Anthropic but isn't stored. Dictated text is stored if you turn on clean-up or ask Claude to work on it, according to [Anthropic's help page](https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop). Read this table before you dictate anything about a client.
 
 | Data | Sent to Anthropic? | Stored? |
 |---|---|---|
@@ -84,6 +87,8 @@ Anthropic says full records may be kept for a limited time even after you delete
 It doesn't type into password managers, secure fields or terminals.
 
 ## Should you use it for this job?
+
+Use it for your own notes and routine emails. Don't use a personal plan for confidential, health, legal, HR or customer information.
 
 | What you're writing | Our advice |
 |---|---|

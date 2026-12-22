@@ -15,11 +15,15 @@ We write about the questions people actually ask: how to use a tool for a real t
 
 ## How we test tools and methods
 
-When we explain how to do something, we follow the steps ourselves where we can, using the current version of the tool. Where a step depends on your plan, device or region, we say so.
+We test our own templates, formulas and calculators before we publish them. For other companies' tools, the steps come from the maker's own help pages unless the guide says we tried the tool ourselves. Where a step depends on your plan, device or region, we say so.
 
 ## Use of AI
 
-We use AI tools to help with research, drafting and checking. Every guide is reviewed by our editor, and every fact is checked against the sources listed. We never publish AI output without that review.
+We use AI tools to research and draft our guides and to check them against the sources listed. Our editor, MS Balouch, is responsible for what appears on the site.
+
+Since 22 December 2026, he approves which new guides we publish and is sent each one before it goes live, so he can correct it or stop it. Guides published before that date, and updates to existing guides, may have gone live after automated checks only.
+
+AI can make mistakes. If something looks wrong, tell us through the [contact page](/contact) and we'll check it.
 
 ## Advertising and independence
 

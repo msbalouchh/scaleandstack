@@ -12,7 +12,7 @@
       "bg": "#111110",
       "fg": "#FBFAF7",
       "mark": "AI",
-      "dek": "Which AI tools to use for your job, how to set them up, and what to never hand over. Tested, priced and dated.",
+      "dek": "Which AI tools to use for your job, how to set them up, and what to never hand over. Sourced, priced and dated.",
       "seoTitle": "AI at work: tools and workflows by job | Scale & Stack",
       "seoDescription": "Which AI tools fit your job, how to set them up and what never to hand over. Guides by role, with prices, sources and the date we checked."
     },
@@ -126,12 +126,12 @@
     }
   ],
   "description": "Independent, plain-English guides to AI tools for work, Excel and Google Sheets, quick tech fixes, marketing, earning online, business growth, startups, online security and e-commerce.",
-  "about": "Independent guides, tested tools and honest numbers. Every article lists its sources and when they were last checked.",
+  "about": "Independent guides, clear sources and honest numbers. Every article lists its sources and when they were last checked.",
   "author": {
     "name": "MS Balouch",
     "initials": "MS",
     "role": "Founder and editor",
-    "bio": "Founder and editor of Scale & Stack, and founder of ROVIK, a UK digital technology and growth agency. He writes about the tools and methods he uses with real businesses."
+    "bio": "Founder and editor of Scale & Stack, and founder of ROVIK, a UK digital technology and growth agency. He is responsible for what the site publishes."
   },
   "email": "",
   "adsense": "",
