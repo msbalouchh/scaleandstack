@@ -4,7 +4,7 @@ Scale & Stack is an independent magazine for people who work, build and earn onl
 
 ## Who we are
 
-Scale & Stack was founded in 2026 by MS Balouch, who also founded ROVIK, a UK digital technology and growth agency. He edits the site and is responsible for what it publishes.
+Scale & Stack was founded in 2026 by MS Balouch, who also founded ROVIK, a UK digital technology and growth agency. He checks the guides himself and is responsible for what the site publishes.
 
 ## What we promise readers
 

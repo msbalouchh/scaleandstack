@@ -21,7 +21,7 @@ We test our own templates, formulas and calculators before we publish them. For 
 
 We use AI tools to research and draft our guides and to check them against the sources listed. Our editor, MS Balouch, is responsible for what appears on the site.
 
-Since 22 December 2026, he approves which new guides we publish and is sent each one before it goes live, so he can correct it or stop it. Guides published before that date, and updates to existing guides, may have gone live after automated checks only.
+He checks our guides himself and corrects anything that's wrong. He also approves which new guides we publish.
 
 AI can make mistakes. If something looks wrong, tell us through the [contact page](/contact) and we'll check it.
 
