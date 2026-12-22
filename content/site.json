@@ -1,119 +1,141 @@
 {
- "name": "Scale & Stack",
- "tagline": "AI, tools and growth for people who work, build and earn online.",
- "url": "https://www.scaleandstack.com",
- "prelaunch": false,
- "sections": [
-  {
-   "slug": "ai-at-work",
-   "name": "AI at Work",
-   "short": "AI at Work",
-   "sub": "Tools and workflows, job by job",
-   "bg": "#111110",
-   "fg": "#FBFAF7",
-   "mark": "AI",
-   "dek": "Which AI tools to use for your job, how to set them up, and what to never hand over. Tested, priced and dated."
+  "name": "Scale & Stack",
+  "tagline": "AI, tools and growth for people who work, build and earn online.",
+  "url": "https://www.scaleandstack.com",
+  "prelaunch": false,
+  "sections": [
+    {
+      "slug": "ai-at-work",
+      "name": "AI at Work",
+      "short": "AI at Work",
+      "sub": "Tools and workflows, job by job",
+      "bg": "#111110",
+      "fg": "#FBFAF7",
+      "mark": "AI",
+      "dek": "Which AI tools to use for your job, how to set them up, and what to never hand over. Tested, priced and dated.",
+      "seoTitle": "AI at work: tools and workflows by job | Scale & Stack",
+      "seoDescription": "Which AI tools fit your job, how to set them up and what never to hand over. Guides by role, with prices, sources and the date we checked."
+    },
+    {
+      "slug": "ai-tech",
+      "name": "AI & Tech",
+      "short": "AI & Tech",
+      "sub": "New tools, explained plainly",
+      "bg": "#2B3A67",
+      "fg": "#FBFAF7",
+      "mark": "New",
+      "dek": "What the newest AI and tech tools actually do, and whether you need them.",
+      "seoTitle": "New AI and tech tools explained | Scale & Stack",
+      "seoDescription": "What the newest AI and tech tools do, what they cost, who can use them now and whether you need them. Plain-English guides with sources."
+    },
+    {
+      "slug": "sheets-excel",
+      "name": "Sheets & Excel",
+      "short": "Sheets & Excel",
+      "sub": "Formulas, how-tos and free templates",
+      "bg": "#1F6F4A",
+      "fg": "#FBFAF7",
+      "mark": "fx",
+      "dek": "Formulas explained with real examples, and free templates you can copy.",
+      "seoTitle": "Excel and Google Sheets guides | Scale & Stack",
+      "seoDescription": "Excel and Google Sheets formulas explained with worked examples, plus free templates for budgets, invoices and calendars that you can download."
+    },
+    {
+      "slug": "fix-it",
+      "name": "Fix It",
+      "short": "Fix It",
+      "sub": "Quick fixes for apps, software and sites",
+      "bg": "#111110",
+      "fg": "#FFB59E",
+      "mark": "Fix",
+      "dek": "Step-by-step fixes for the app, software and website problems people search for.",
+      "seoTitle": "Quick fixes for apps and software | Scale & Stack",
+      "seoDescription": "Step-by-step fixes for common app, email and spreadsheet problems, in the order to try them, with a warning when a step can delete something."
+    },
+    {
+      "slug": "marketing",
+      "name": "Marketing & Tools",
+      "short": "Marketing",
+      "sub": "SEO, social, email and ads",
+      "bg": "#C2340F",
+      "fg": "#FBFAF7",
+      "mark": "SEO",
+      "dek": "SEO, social media, email and ads for small teams, with the tools compared.",
+      "seoTitle": "Marketing guides for small teams | Scale & Stack",
+      "seoDescription": "SEO, social media, email and advertising guides for small teams: what to do first, what it costs and how to tell whether it is working."
+    },
+    {
+      "slug": "earn-online",
+      "name": "Earn Online",
+      "short": "Earn Online",
+      "sub": "Ads, affiliates, YouTube and freelancing",
+      "bg": "#E9E4D9",
+      "fg": "#111110",
+      "mark": "£$€",
+      "dek": "How ads, affiliates, YouTube and freelancing really pay, and the rules that decide it.",
+      "seoTitle": "Earn online: ads, YouTube, freelancing | Scale & Stack",
+      "seoDescription": "How ads, affiliate links, YouTube and freelancing pay, the rules that decide whether you qualify, and what to check before you start."
+    },
+    {
+      "slug": "business",
+      "name": "Business & Growth",
+      "short": "Business",
+      "sub": "Ideas, customers and scaling",
+      "bg": "#2B3A67",
+      "fg": "#FBFAF7",
+      "mark": "Grow",
+      "dek": "Business ideas, finding customers and growing without guesswork.",
+      "seoTitle": "Business growth guides | Scale & Stack",
+      "seoDescription": "Pricing, finding customers and growing a small business, with worked numbers and free templates you can copy for your own business."
+    },
+    {
+      "slug": "startups",
+      "name": "Startups & Risks",
+      "short": "Startups",
+      "sub": "Validate, fund and avoid the traps",
+      "bg": "#111110",
+      "fg": "#FFB59E",
+      "mark": "!",
+      "dek": "Validating ideas, funding choices and the risks founders notice too late.",
+      "seoTitle": "Startup guides: ideas and risks | Scale & Stack",
+      "seoDescription": "How to test a startup idea before you spend money, compare funding choices and spot the risks that founders often notice too late."
+    },
+    {
+      "slug": "security",
+      "name": "Security & Privacy",
+      "short": "Security",
+      "sub": "Scams, passwords and protecting your business",
+      "bg": "#3F3D39",
+      "fg": "#FBFAF7",
+      "mark": "2FA",
+      "dek": "Scams, passwords and account safety for people and small businesses.",
+      "seoTitle": "Scams and account security guides | Scale & Stack",
+      "seoDescription": "How to spot fake invoices and other scams, protect your accounts and act quickly if something goes wrong. For people and small businesses."
+    },
+    {
+      "slug": "ecommerce",
+      "name": "E-commerce",
+      "short": "E-commerce",
+      "sub": "Shops, marketplaces and payments",
+      "bg": "#E9E4D9",
+      "fg": "#C2340F",
+      "mark": "Shop",
+      "dek": "Selling online: platforms, payments and product pages that convert.",
+      "seoTitle": "E-commerce guides: fees and shops | Scale & Stack",
+      "seoDescription": "Selling online explained: marketplace fees, shop platforms, payments and product pages, with worked examples and the date each fee was checked."
+    }
+  ],
+  "description": "Independent, plain-English guides to AI tools for work, Excel and Google Sheets, quick tech fixes, marketing, earning online, business growth, startups, online security and e-commerce.",
+  "about": "Independent guides, tested tools and honest numbers. Every article lists its sources and when they were last checked.",
+  "author": {
+    "name": "MS Balouch",
+    "initials": "MS",
+    "role": "Founder and editor",
+    "bio": "Founder and editor of Scale & Stack, and founder of ROVIK, a UK digital technology and growth agency. He writes about the tools and methods he uses with real businesses."
   },
-  {
-   "slug": "ai-tech",
-   "name": "AI & Tech",
-   "short": "AI & Tech",
-   "sub": "New tools, explained plainly",
-   "bg": "#2B3A67",
-   "fg": "#FBFAF7",
-   "mark": "New",
-   "dek": "What the newest AI and tech tools actually do, and whether you need them."
-  },
-  {
-   "slug": "sheets-excel",
-   "name": "Sheets & Excel",
-   "short": "Sheets & Excel",
-   "sub": "Formulas, how-tos and free templates",
-   "bg": "#1F6F4A",
-   "fg": "#FBFAF7",
-   "mark": "fx",
-   "dek": "Formulas explained with real examples, and free templates you can copy."
-  },
-  {
-   "slug": "fix-it",
-   "name": "Fix It",
-   "short": "Fix It",
-   "sub": "Quick fixes for apps, software and sites",
-   "bg": "#111110",
-   "fg": "#FFB59E",
-   "mark": "Fix",
-   "dek": "Step-by-step fixes for the app, software and website problems people search for."
-  },
-  {
-   "slug": "marketing",
-   "name": "Marketing & Tools",
-   "short": "Marketing",
-   "sub": "SEO, social, email and ads",
-   "bg": "#C2340F",
-   "fg": "#FBFAF7",
-   "mark": "SEO",
-   "dek": "SEO, social media, email and ads for small teams, with the tools compared."
-  },
-  {
-   "slug": "earn-online",
-   "name": "Earn Online",
-   "short": "Earn Online",
-   "sub": "Ads, affiliates, YouTube and freelancing",
-   "bg": "#E9E4D9",
-   "fg": "#111110",
-   "mark": "£$€",
-   "dek": "How ads, affiliates, YouTube and freelancing really pay, and the rules that decide it."
-  },
-  {
-   "slug": "business",
-   "name": "Business & Growth",
-   "short": "Business",
-   "sub": "Ideas, customers and scaling",
-   "bg": "#2B3A67",
-   "fg": "#FBFAF7",
-   "mark": "Grow",
-   "dek": "Business ideas, finding customers and growing without guesswork."
-  },
-  {
-   "slug": "startups",
-   "name": "Startups & Risks",
-   "short": "Startups",
-   "sub": "Validate, fund and avoid the traps",
-   "bg": "#111110",
-   "fg": "#FFB59E",
-   "mark": "!",
-   "dek": "Validating ideas, funding choices and the risks founders notice too late."
-  },
-  {
-   "slug": "security",
-   "name": "Security & Privacy",
-   "short": "Security",
-   "sub": "Scams, passwords and protecting your business",
-   "bg": "#3F3D39",
-   "fg": "#FBFAF7",
-   "mark": "2FA",
-   "dek": "Scams, passwords and account safety for people and small businesses."
-  },
-  {
-   "slug": "ecommerce",
-   "name": "E-commerce",
-   "short": "E-commerce",
-   "sub": "Shops, marketplaces and payments",
-   "bg": "#E9E4D9",
-   "fg": "#C2340F",
-   "mark": "Shop",
-   "dek": "Selling online: platforms, payments and product pages that convert."
-  }
- ],
- "description": "Independent, plain-English guides to AI tools for work, Excel and Google Sheets, quick tech fixes, marketing, earning online, business growth, startups, online security and e-commerce.",
- "about": "Independent guides, tested tools and honest numbers. Every article lists its sources and when they were last checked.",
- "author": {
-  "name": "MS Balouch",
-  "initials": "MS",
-  "role": "Founder and editor",
-  "bio": "Founder and editor of Scale & Stack, and founder of ROVIK, a UK digital technology and growth agency. He writes about the tools and methods he uses with real businesses."
- },
- "email": "",
- "adsense": "",
- "newsletter": false
+  "email": "",
+  "adsense": "",
+  "newsletter": false,
+  "homeTitle": "Scale & Stack: AI, Excel and small business guides",
+  "homeDescription": "Plain-English guides to AI tools, Excel and Google Sheets, quick tech fixes and running a small business, with free templates and calculators."
 }
