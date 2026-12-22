@@ -131,7 +131,7 @@ function head({ title, desc, canonical, image, type = 'website', schema = [] }) 
 <title>${e(title)}</title><meta name="description" content="${e(desc)}">${site.prelaunch ? '\n<meta name="robots" content="noindex,nofollow">' : '\n<meta name="robots" content="index,follow,max-image-preview:large">'}
 <link rel="canonical" href="${url}"><meta property="og:site_name" content="${e(site.name)}"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}"><meta property="og:type" content="${type}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${image || posts[0].image}?auto=format&fit=crop&w=1200&h=630&q=70"><meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#111110"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${e(site.name)}" href="rss.xml">
+<meta name="msvalidate.01" content="D9CB40E837AEFCDFA792D2C12A683DAE"><meta name="theme-color" content="#111110"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${e(site.name)}" href="rss.xml">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com"><link rel="stylesheet" href="styles.css">
 ${site.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsense}" crossorigin="anonymous"></script>` : ''}
