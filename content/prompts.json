@@ -1,0 +1,218 @@
+[
+ {
+  "job": "Teachers",
+  "title": "Plan a lesson",
+  "prompt": "Plan a [length]-minute lesson on [topic] for [age or year group]. Include: a starter activity (5 minutes), the main explanation in simple steps, one hands-on activity, three check-for-understanding questions with answers, and a short exit task. Note where students who finish early can go further and where students who struggle may need help.",
+  "tip": "Check every fact and adapt it to your curriculum before teaching."
+ },
+ {
+  "job": "Teachers",
+  "title": "Write report comments",
+  "prompt": "Write a short report comment (60–80 words) for a student in [subject]. Strengths: [strengths]. Area to improve: [area]. Next step: [next step]. Use a warm, professional tone, no clichés, and speak to the parent, not the child.",
+  "tip": "Never paste a student's full name or private details into an AI tool."
+ },
+ {
+  "job": "Teachers",
+  "title": "Make a quiz from a text",
+  "prompt": "Here is a text for [age group]: [paste text]. Write 8 multiple-choice questions on it, each with 4 options and one correct answer. Mark the answer, and add one sentence explaining why it is right. Mix easy, medium and hard questions.",
+  "tip": ""
+ },
+ {
+  "job": "Shop owners",
+  "title": "Write a product description",
+  "prompt": "Write a product description for [product] for my online shop. Customer: [who buys it]. Key features: [features]. Write a 1-line headline, a 60-word description that focuses on the benefit, and 5 short bullet points. Plain, friendly English, no exaggerated claims.",
+  "tip": "Only include claims you can back up, especially on health, safety or the environment."
+ },
+ {
+  "job": "Shop owners",
+  "title": "Reply to an unhappy customer",
+  "prompt": "A customer wrote this: [paste message]. Draft a calm, polite reply that says sorry for the problem, explains what we will do: [your fix], and gives a clear next step. Keep it under 120 words. Don't blame the customer.",
+  "tip": ""
+ },
+ {
+  "job": "Shop owners",
+  "title": "Plan a month of social posts",
+  "prompt": "Give me 12 social media post ideas for my [type of shop] for [month]. Mix: 4 product posts, 3 behind-the-scenes, 3 helpful tips, 2 customer stories. For each, write the caption (under 40 words) and say what photo or video to take.",
+  "tip": ""
+ },
+ {
+  "job": "Accountants and bookkeepers",
+  "title": "Explain a figure to a client",
+  "prompt": "Explain this to a small business client who isn't an accountant: [paste figure or note]. Use plain words, one short example, and end with what they need to do, if anything. Under 150 words.",
+  "tip": "Check the explanation against the rules in your country before you send it."
+ },
+ {
+  "job": "Accountants and bookkeepers",
+  "title": "Chase a late document",
+  "prompt": "Write a polite reminder email to a client who hasn't sent [document] that we need by [date] for [reason]. Make the deadline and the consequence of missing it clear, but keep a friendly tone. Under 100 words.",
+  "tip": ""
+ },
+ {
+  "job": "Accountants and bookkeepers",
+  "title": "Turn notes into a checklist",
+  "prompt": "Turn these notes into a step-by-step month-end checklist for a bookkeeper: [paste notes]. Group the steps by stage, put them in order, and mark which steps need a second person to check.",
+  "tip": ""
+ },
+ {
+  "job": "Recruiters and HR",
+  "title": "Write a fair job advert",
+  "prompt": "Write a job advert for a [role] at [company type]. Must-have skills: [list]. Nice to have: [list]. Salary: [range]. Location and hours: [details]. Use inclusive, plain language, avoid jargon, and keep the must-haves to the real essentials.",
+  "tip": "Check the advert against equal-opportunity rules where you hire."
+ },
+ {
+  "job": "Recruiters and HR",
+  "title": "Interview questions for a role",
+  "prompt": "Write 8 structured interview questions for a [role]. For each, add what a strong answer would include and one follow-up question. Cover skills, past examples and how they handle problems. Avoid questions about age, family, health or religion.",
+  "tip": ""
+ },
+ {
+  "job": "Recruiters and HR",
+  "title": "Turn feedback into a kind rejection",
+  "prompt": "Write a kind, honest rejection email to a candidate for [role]. They were strong at [strength] but we chose someone with more [reason]. Thank them, give one useful piece of feedback, and keep it under 120 words.",
+  "tip": ""
+ },
+ {
+  "job": "Freelancers",
+  "title": "Write a proposal",
+  "prompt": "Write a short project proposal for [client] who needs [project]. Include: what I understand they need, what I will deliver, the timeline in weeks, my price of [price] and what it includes, and the next step. Confident, clear, under 300 words.",
+  "tip": "Use our freelance rate calculator to set the price first."
+ },
+ {
+  "job": "Freelancers",
+  "title": "Ask for a late payment",
+  "prompt": "Write a firm but polite email chasing invoice [number] for [amount], which was due on [date]. Restate what was delivered, ask for payment within [days] days, and say how to pay. Under 100 words.",
+  "tip": ""
+ },
+ {
+  "job": "Freelancers",
+  "title": "Say no to scope creep",
+  "prompt": "A client asked for [extra request], which wasn't in our agreement for [original scope]. Write a friendly reply that says yes, it can be done as extra work for [price or time], or offers a smaller option within the current budget.",
+  "tip": ""
+ },
+ {
+  "job": "Marketers",
+  "title": "Write ad variations",
+  "prompt": "Write 5 short ad versions for [product] aimed at [audience]. Each needs a headline under 30 characters and a description under 90 characters. Try a different angle in each: price, speed, quality, trust, and a question.",
+  "tip": "Check each platform's current character limits before you upload."
+ },
+ {
+  "job": "Marketers",
+  "title": "Plan a blog post outline",
+  "prompt": "Create an outline for a blog post that answers the search \"[search query]\". Give a title, a 2-sentence answer for the top, 5–7 headings phrased the way people search, and 3 FAQs. Note where a table or example would help.",
+  "tip": ""
+ },
+ {
+  "job": "Marketers",
+  "title": "Summarise survey answers",
+  "prompt": "Here are customer survey answers: [paste answers]. Group them into the top 5 themes, count roughly how often each comes up, and quote one short example for each. Then suggest one action per theme.",
+  "tip": "Remove names and emails before pasting."
+ },
+ {
+  "job": "Estate agents",
+  "title": "Write a property listing",
+  "prompt": "Write a property listing for a [type] in [area]. Facts: [bedrooms, bathrooms, size, garden, parking, key features]. Write a 1-line headline and 120 words that sound natural. Only use the facts given, no exaggeration.",
+  "tip": "Listings must be accurate: check every detail with the seller."
+ },
+ {
+  "job": "Estate agents",
+  "title": "Reply to a viewing request",
+  "prompt": "Write a short reply to someone asking to view [property]. Offer these times: [times], ask for their phone number and whether they need a mortgage or are a cash buyer, and confirm the address.",
+  "tip": ""
+ },
+ {
+  "job": "Estate agents",
+  "title": "Explain the next steps to a buyer",
+  "prompt": "Explain to a first-time buyer, in simple steps, what happens after their offer on a property is accepted in [country]. Keep it to 6–8 steps and say who does each step.",
+  "tip": "Rules and steps differ by country; check them before sending."
+ },
+ {
+  "job": "Customer service",
+  "title": "Turn a long answer into steps",
+  "prompt": "Rewrite this support answer as clear numbered steps a non-technical customer can follow: [paste answer]. Keep each step to one action and add what they should see after it.",
+  "tip": ""
+ },
+ {
+  "job": "Customer service",
+  "title": "Write a help article",
+  "prompt": "Write a help-centre article titled \"[question customers ask]\". Start with the short answer, then the steps, then 3 common problems and fixes. Plain English, under 400 words.",
+  "tip": ""
+ },
+ {
+  "job": "Customer service",
+  "title": "Calm an angry message",
+  "prompt": "Rewrite my draft reply so it sounds calm, caring and clear, without changing what we are offering: [paste draft].",
+  "tip": ""
+ },
+ {
+  "job": "Students",
+  "title": "Explain a topic simply",
+  "prompt": "Explain [topic] to me as if I'm new to it. Use one everyday example, then check my understanding with 3 short questions. Don't give me the answers until I reply.",
+  "tip": "Use AI to understand, not to write work you hand in. Check your school's rules."
+ },
+ {
+  "job": "Students",
+  "title": "Make a revision plan",
+  "prompt": "I have exams in [subjects] starting on [date]. I can study [hours] hours a day. Make a day-by-day revision plan that mixes subjects, adds short breaks and saves the last two days for practice papers.",
+  "tip": ""
+ },
+ {
+  "job": "Students",
+  "title": "Check my argument",
+  "prompt": "Here is my essay paragraph: [paste]. Don't rewrite it. Tell me: is the main point clear, is there evidence for it, and what question would a sceptical marker ask?",
+  "tip": ""
+ },
+ {
+  "job": "YouTubers and creators",
+  "title": "Hook ideas for a video",
+  "prompt": "Give me 10 opening lines (under 15 words each) for a video about [topic] for [audience]. Mix: a question, a surprising fact I must check, a promise, and a mistake people make.",
+  "tip": ""
+ },
+ {
+  "job": "YouTubers and creators",
+  "title": "Turn a video into a post",
+  "prompt": "Here is my video transcript: [paste]. Turn it into a blog post with a clear title, a short intro that answers the main question, headings, and a list of key points.",
+  "tip": ""
+ },
+ {
+  "job": "YouTubers and creators",
+  "title": "Plan a content series",
+  "prompt": "Plan a 6-part video series about [topic] for [audience]. For each part give a title, the one question it answers, and how it leads into the next part.",
+  "tip": ""
+ },
+ {
+  "job": "Small business owners",
+  "title": "Write a simple business plan",
+  "prompt": "Help me write a one-page business plan for [business idea]. Sections: the problem, the customer, what we sell and the price, how customers find us, costs to start, and the first 3 goals. Ask me questions where you need more detail.",
+  "tip": ""
+ },
+ {
+  "job": "Small business owners",
+  "title": "Compare two options",
+  "prompt": "I'm choosing between [option A] and [option B] for [purpose]. Make a table comparing cost, time to set up, risks and who each suits best, based on what I tell you: [details]. Then list what I should check before deciding.",
+  "tip": "AI may not know current prices: check them on the official sites."
+ },
+ {
+  "job": "Small business owners",
+  "title": "Write a polite price rise notice",
+  "prompt": "Write a short message telling customers our prices for [product or service] will go up by [amount] from [date]. Explain the reason in one sentence: [reason]. Thank them and say what stays the same.",
+  "tip": ""
+ },
+ {
+  "job": "Job seekers",
+  "title": "Tailor my CV to a job",
+  "prompt": "Here is a job advert: [paste]. Here is my CV: [paste]. List the 5 most important skills in the advert, show where my CV proves each one, and suggest bullet points I could rewrite. Don't invent experience.",
+  "tip": ""
+ },
+ {
+  "job": "Job seekers",
+  "title": "Practise an interview",
+  "prompt": "Act as an interviewer for a [role] job. Ask me one question at a time, wait for my answer, then give short feedback on what was strong and what was missing before the next question.",
+  "tip": ""
+ },
+ {
+  "job": "Job seekers",
+  "title": "Write a cover letter",
+  "prompt": "Write a cover letter for [role] at [company] using these facts about me: [facts]. Three short paragraphs: why this job, proof I can do it, and a confident close. Under 250 words.",
+  "tip": ""
+ }
+]

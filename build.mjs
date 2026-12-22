@@ -194,7 +194,8 @@ fs.cpSync('static', OUT, { recursive: true });
 <main class="wrap">
 <section class="lead"><article class="card"><a href="${href(lead.slug)}" class="pic hero-art" tabindex="-1" aria-hidden="true">${img(lead, 1200, true)}</a>
 <span class="k">${e(kicker(lead))}</span><h2 class="h" style="font-size:clamp(32px,4vw,52px);line-height:1.04;letter-spacing:-.02em"><a href="${href(lead.slug)}">${e(lead.title)}</a></h2><p class="dek" style="font-size:18px">${e(lead.standfirst || lead.description)}</p><span class="meta">By ${e(AUTHOR.name)} · ${lead.read} · ${fmt(lead.updated || lead.date)}</span></article>
-<aside class="top"><a class="toolpromo" href="freelance-rate-calculator.html"><span class="k">Free tool</span><span class="h">Freelance rate calculator</span><span class="dek">Work out your hourly and day rate from the income you want, in any currency.</span><span class="more">Open the calculator <span class="arr" aria-hidden="true">→</span></span></a>
+<aside class="top"><div class="toolbox"><a class="toolpromo" href="ai-prompts.html"><span class="k">Free tool</span><span class="h">AI prompt library</span><span class="dek">Copy-ready prompts for your job. Paste into ChatGPT, Claude, Gemini or Copilot.</span><span class="more">Browse prompts <span class="arr" aria-hidden="true">→</span></span></a>
+<div class="toollinks"><a href="excel-formula-finder.html">Excel formula finder</a><a href="templates.html">Free templates</a><a href="freelance-rate-calculator.html">Freelance rate calculator</a></div></div>
 <div class="sechead"><h2 class="h" style="font-size:22px">Quick fixes</h2><a class="more" href="fix-it.html">All fixes <span class="arr" aria-hidden="true">→</span></a></div>
 <div class="toplist">${quick.map((p, i) => `<a class="card" href="${href(p.slug)}"><span class="n">${i + 1}</span><span class="t"><span class="k">${e(secBy[p.section].name)}</span><span class="h">${e(p.title)}</span><span class="meta">${p.read}</span></span></a>`).join('')}</div></aside></section>
 <section class="block latestblock" id="latest"><div class="sechead"><h2 class="h"><a href="latest.html">Latest posts</a></h2><span style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><span class="meta">New guides every day, newest first</span><a href="latest.html" class="more">See all <span class="arr" aria-hidden="true">→</span></a></span></div>
@@ -298,8 +299,10 @@ write('404.html', head({ title: `Page not found | ${site.name}`, desc: 'Page not
 {
   const cal = bySlug['excel-calendar-2027'];
   const toolCards = [
+    ['ai-prompts.html', 'Library', 'AI prompt library', 'Ready-to-copy AI prompts sorted by job: teachers, shop owners, recruiters, freelancers and more.'],
+    ['excel-formula-finder.html', 'Finder', 'Excel formula finder', 'Type what you want to do and get the formula, tested, with a plain explanation.'],
+    ['templates.html', 'Downloads', 'Free templates', 'Invoice, budget, task tracker, 2027 calendar and more for Excel and Google Sheets.'],
     ['freelance-rate-calculator.html', 'Calculator', 'Freelance rate calculator', 'Turn the yearly income you want into an hourly rate, a day rate and a monthly retainer. Works in any currency.'],
-    ...(cal ? [[href(cal.slug), 'Free download', '2027 calendar for Excel and Google Sheets', 'A ready-made 2027 calendar you can download, print or edit.']] : []),
   ];
   write('tools.html', fixLinks(head({ title: `Free tools | ${site.name}`, desc: 'Free calculators, templates and downloads from Scale & Stack. No sign-up.', canonical: 'tools' }) + bar('tools') + `<main class="wrap" style="padding-top:48px"><div class="ahead"><span class="k">No sign-up, free forever</span><h1 class="h">Free tools</h1><p class="standfirst">Calculators and templates that do the maths for you.</p></div>
 <div class="toolgrid">${toolCards.map(([u, k, h, d]) => `<a class="card toolcard" href="${u}"><span class="k">${k}</span><span class="h">${e(h)}</span><span class="dek">${e(d)}</span><span class="more">Open <span class="arr" aria-hidden="true">→</span></span></a>`).join('')}</div></main>` + footer()));
@@ -349,9 +352,57 @@ $('o-note').textContent='Based on '+wk+' working weeks and '+n('hrs')+' billable
 document.querySelectorAll('#calc input,#calc select').forEach(x=>x.addEventListener('input',run));run()}</script>` + footer()));
 }
 
+// PROMPT LIBRARY, FORMULA FINDER, TEMPLATES
+{
+  const toolHead = (slug, title, desc, kicker, h1, lead, schema = []) => head({ title: `${title} | ${site.name}`, desc, canonical: slug, schema }) + bar('tools') + `<main class="wrap" style="padding-top:40px">
+<nav class="crumbs meta" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="tools.html">Free tools</a></nav>
+<div class="ahead"><span class="k">${kicker}</span><h1 class="h">${h1}</h1><p class="standfirst">${lead}</p></div>`;
+  const pickBlocks = (kind) => posts.flatMap(p => [...p.raw.matchAll(new RegExp('```' + kind + '\\n([\\s\\S]*?)\\n```', 'g'))].map(m => ({ text: m[1].trim(), post: p })));
+  // prompts
+  const lib = JSON.parse(fs.readFileSync('content/prompts.json', 'utf8'));
+  const fromPosts = pickBlocks('prompt').map(({ text, post }) => ({ job: 'From our guides', title: post.title, prompt: text, tip: '', post }));
+  const all = lib.concat(fromPosts);
+  const jobs = [...new Set(all.map(x => x.job))];
+  let pn = 0;
+  const pcard = x => { pn++; return `<div class="pcard" data-job="${e(x.job)}" data-q="${e((x.job + ' ' + x.title + ' ' + x.prompt).toLowerCase())}"><span class="k">${e(x.job)}</span><h3 class="h">${e(x.title)}</h3><div class="prompt"><span class="kk">Prompt</span><pre id="lp${pn}">${e(x.prompt)}</pre><button type="button" class="btn copy" data-copy="#lp${pn}">Copy</button></div>${x.tip ? `<p class="meta">Tip: ${e(x.tip)}</p>` : ''}${x.post ? `<p class="meta">From <a href="${href(x.post.slug)}">${e(x.post.title)}</a></p>` : ''}</div>`; };
+  write('ai-prompts.html', fixLinks(toolHead('ai-prompts', 'AI prompt library: copy-ready prompts by job', `${all.length} free, copy-ready AI prompts for teachers, shop owners, recruiters, freelancers, marketers and more. Works with ChatGPT, Claude, Gemini and Copilot.`, 'Free tool', 'AI prompt library', `${all.length} copy-ready prompts, sorted by job. Fill in the [brackets], paste into ChatGPT, Claude, Gemini or Copilot, and check the answer before you use it.`) + `
+<div class="toolbar"><input id="pq" type="search" placeholder="Search prompts, e.g. invoice, lesson, CV" aria-label="Search prompts"><div class="chips">${['All'].concat(jobs).map((j, i) => `<button type="button" class="chip${i ? '' : ' on'}" data-j="${i ? e(j) : ''}" aria-pressed="${i ? 'false' : 'true'}">${e(j)}</button>`).join('')}</div></div>
+<p class="meta" id="pcount" aria-live="polite"></p><div class="pgrid">${all.map(pcard).join('')}</div>
+<div class="callout info" style="margin:30px 0 70px;max-width:760px"><strong>Keep it safe.</strong> Don't paste passwords, card numbers or other people's private details into any AI tool, and check facts, figures and laws yourself before you use an answer.</div></main>
+<script>{const q=document.getElementById('pq'),cs=[...document.querySelectorAll('.pcard')],n=document.getElementById('pcount');let j='';
+function run(){const t=q.value.toLowerCase().trim();let k=0;cs.forEach(c=>{const ok=(!j||c.dataset.job===j)&&(!t||t.split(/\\s+/).every(w=>c.dataset.q.includes(w)));c.hidden=!ok;if(ok)k++});n.textContent=k+' prompt'+(k===1?'':'s')}
+document.querySelectorAll('.chips .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chips .chip').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');j=b.dataset.j;run()}));q.addEventListener('input',run);run()}</script>` + footer()));
+  // formulas
+  const fx = JSON.parse(fs.readFileSync('content/formulas.json', 'utf8'));
+  const fxPosts = pickBlocks('formula').map(({ text, post }) => ({ task: post.title, keys: post.title.toLowerCase(), formula: text, explain: '', works: '', post }));
+  let fn = 0;
+  const fcard = x => { fn++; return `<div class="fxcard" data-q="${e((x.task + ' ' + x.keys + ' ' + x.formula + ' ' + (x.explain || '')).toLowerCase())}"><h3 class="h">${e(x.task)}</h3><div class="prompt formula"><span class="kk">Formula</span><pre id="fx${fn}">${e(x.formula)}</pre><button type="button" class="btn copy" data-copy="#fx${fn}">Copy</button></div>${x.explain ? `<p>${e(x.explain)}</p>` : ''}${x.works ? `<p class="meta">Works in ${e(x.works)}.</p>` : ''}${x.post ? `<p class="meta">From <a href="${href(x.post.slug)}">${e(x.post.title)}</a></p>` : ''}</div>`; };
+  const sample = `<table class="sample"><thead><tr><th></th><th>A</th><th>B</th><th>C</th></tr></thead><tbody>${[['Name', 'Region', 'Sales'], ['Ana', 'North', 120], ['Ben', 'South', 80], ['Chen', 'North', 200], ['Dara', 'East', 50], ['Eli', 'North', 90]].map((r, i) => `<tr><th>${i + 1}</th>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  write('excel-formula-finder.html', fixLinks(toolHead('excel-formula-finder', 'Excel formula finder: type what you want to do', `Free Excel and Google Sheets formula finder: ${fx.length} tested formulas for sums, lookups, counting, dates and text, each explained in plain English.`, 'Free tool', 'Excel formula finder', 'Type what you want to do, like "count cells", "lookup" or "days between dates", and copy the formula. The ' + fx.length + ' core formulas were tested on the sample data shown here; the rest come from our step-by-step guides.') + `
+<div class="toolbar"><input id="fq" type="search" placeholder="What do you want to do? e.g. add up if, lookup, remove spaces" aria-label="Search formulas" autofocus></div>
+<div class="fxlayout"><div><p class="meta" id="fcount" aria-live="polite"></p><div class="fxlist">${fx.map(fcard).join('')}${fxPosts.length ? `<h2 class="h fxsub">More formulas from our guides</h2>` : ''}${fxPosts.map(fcard).join('')}</div><p class="note" id="fnone" hidden>No match yet. Try a simpler word, like "count", "sum", "date" or "text".</p></div>
+<aside class="fxside"><span class="k">Sample data used in the examples</span>${sample}<p class="meta">In Google Sheets, formulas are the same unless noted. Some European versions of Excel use ; instead of , between parts.</p><a class="toolpromo" href="templates.html" style="margin-top:18px"><span class="k">Free downloads</span><span class="h">Excel templates</span><span class="dek">Invoice, budget, task tracker and more.</span></a></aside></div></main>
+<script>{const q=document.getElementById('fq'),cs=[...document.querySelectorAll('.fxcard')],n=document.getElementById('fcount'),no=document.getElementById('fnone');
+function run(){const w=q.value.toLowerCase().trim().split(/\\s+/).filter(Boolean);let k=0;cs.forEach(c=>{const ok=!w.length||w.every(x=>c.dataset.q.includes(x));c.hidden=!ok;if(ok)k++});n.textContent=k+' formula'+(k===1?'':'s');no.hidden=k>0}
+q.addEventListener('input',run);run()}</script>` + footer()));
+  // templates
+  const T = [
+    ['invoice-template.xlsx', null, 'Invoice template', 'Add your details and items; it works out amounts, tax and the due date. Prints on one page.'],
+    ['task-tracker.xlsx', null, 'Project and task tracker', 'Status and priority drop-downs, days left, late tasks in red and a live summary.'],
+    ['budget-template.xlsx', 'budget-template', 'Monthly budget', 'Track income, bills and spending. Comes with a filled-in example.'],
+    ['calendar-2027.xlsx', 'excel-calendar-2027', '2027 calendar and leave tracker', 'Pick your weekend, add holidays and leave, and it colours itself.'],
+    ['price-rise-calculator.xlsx', 'how-to-raise-prices', 'Price rise calculator', 'See how a price rise changes profit and how many customers you could lose and still be ahead.'],
+    ['countifs-examples.xlsx', 'countifs-excel', 'COUNTIFS practice workbook', 'Worked examples of COUNTIF and COUNTIFS to copy.'],
+    ['amazon-fba-2027-calculator.xlsx', 'amazon-fba-fees-2027', 'Amazon FBA profit calculator', 'Estimate profit per unit after Amazon fees.'],
+  ].filter(([f]) => fs.existsSync('static/files/' + f));
+  write('templates.html', fixLinks(toolHead('templates', 'Free Excel and Google Sheets templates', 'Free Excel and Google Sheets templates: invoice, monthly budget, task tracker, 2027 calendar and more. No sign-up.', 'Free downloads', 'Free templates', 'Download, open in Excel or upload to Google Sheets. Yellow cells are for you to fill in; the rest works itself out.') + `
+<div class="toolgrid">${T.map(([f, slug, h, d]) => `<div class="card toolcard"><span class="k">Excel · ${Math.max(1, Math.round(fs.statSync('static/files/' + f).size / 1024))} KB</span><span class="h">${e(h)}</span><span class="dek">${e(d)}</span><span style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:auto"><a class="btn dl" href="files/${f}" download>Download</a>${slug && bySlug[slug] ? `<a class="more" href="${href(slug)}">How to use it <span class="arr" aria-hidden="true">→</span></a>` : ''}</span></div>`).join('')}</div>
+<p class="meta" style="margin:-40px 0 70px">To use a template in Google Sheets: open Google Drive, choose New, then File upload, then open the file with Google Sheets.</p></main>` + footer()));
+}
+
 // SEARCH, SITEMAP, RSS, LLMS, ROBOTS
 write('search.json', JSON.stringify(posts.map(p => ({ k: secBy[p.section].name, h: p.title, u: href(p.slug) }))));
-const urls = ['', 'latest', 'tools', 'freelance-rate-calculator'].concat(liveSections.map(s => s.slug), posts.map(p => p.slug), ['about', 'editorial-policy', 'privacy']);
+const urls = ['', 'latest', 'tools', 'freelance-rate-calculator', 'ai-prompts', 'excel-formula-finder', 'templates'].concat(liveSections.map(s => s.slug), posts.map(p => p.slug), ['about', 'editorial-policy', 'privacy']);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${site.url}/${u}</loc>${bySlug[u] ? `<lastmod>${bySlug[u].updated || bySlug[u].date}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${e(site.name)}</title><link>${site.url}/</link><description>${e(site.description)}</description><language>en-gb</language>\n${posts.slice(0, 30).map(p => `<item><title>${e(p.title)}</title><link>${site.url}/${p.slug}</link><guid>${site.url}/${p.slug}</guid><pubDate>${new Date(p.date + 'T' + (p.time || '09:00') + ':00Z').toUTCString()}</pubDate><description>${e(p.description)}</description></item>`).join('\n')}\n</channel></rss>\n`);
 write('llms.txt', `# ${site.name}\n\n> ${site.description}\n\nEditor: ${AUTHOR.name}. Every article lists its sources and the date they were checked. Full text: ${site.url}/llms-full.txt\n\n${liveSections.map(s => `## ${s.name}\n\n${posts.filter(p => p.section === s.slug).map(p => `- [${p.title}](${site.url}/${p.slug}): ${p.description}`).join('\n')}`).join('\n\n')}\n`);

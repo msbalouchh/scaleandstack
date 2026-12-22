@@ -1,0 +1,306 @@
+[
+ {
+  "task": "Add up a column",
+  "keys": "sum total add",
+  "formula": "=SUM(C2:C6)",
+  "explain": "Adds every number in C2 to C6.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Add up only the rows that match one condition",
+  "keys": "sumif conditional total region",
+  "formula": "=SUMIF(B2:B6,\"North\",C2:C6)",
+  "explain": "Adds the sales in C only where column B says North.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Add up rows that match two or more conditions",
+  "keys": "sumifs multiple conditions",
+  "formula": "=SUMIFS(C2:C6,B2:B6,\"North\",C2:C6,\">100\")",
+  "explain": "Adds sales for North where the sale is over 100.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Count cells that match a condition",
+  "keys": "countif count how many",
+  "formula": "=COUNTIF(B2:B6,\"North\")",
+  "explain": "Counts how many cells in B2:B6 say North.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Count rows that match several conditions",
+  "keys": "countifs count multiple",
+  "formula": "=COUNTIFS(B2:B6,\"North\",C2:C6,\">=100\")",
+  "explain": "Counts North rows with sales of 100 or more.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Count cells that are not empty",
+  "keys": "counta count filled non blank",
+  "formula": "=COUNTA(A2:A6)",
+  "explain": "Counts cells that contain anything.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Count empty cells",
+  "keys": "countblank blanks empty",
+  "formula": "=COUNTBLANK(A1:A8)",
+  "explain": "Counts empty cells in a range.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Average of a column",
+  "keys": "average mean",
+  "formula": "=AVERAGE(C2:C6)",
+  "explain": "The mean of the numbers in C2:C6.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Average only the rows that match",
+  "keys": "averageif conditional mean",
+  "formula": "=AVERAGEIF(B2:B6,\"North\",C2:C6)",
+  "explain": "The average sale for North rows.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Biggest and smallest value",
+  "keys": "max min largest smallest highest lowest",
+  "formula": "=MAX(C2:C6)-MIN(C2:C6)",
+  "explain": "MAX gives the largest number, MIN the smallest. Here: the gap between them.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Second-largest value",
+  "keys": "large top second highest",
+  "formula": "=LARGE(C2:C6,2)",
+  "explain": "LARGE(range, k) gives the k-th largest value. Use SMALL for the k-th smallest.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Rank a value in a list",
+  "keys": "rank position place",
+  "formula": "=RANK(C2,$C$2:$C$6)",
+  "explain": "Gives the position of C2 in the list, 1 = highest.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Look up a value in another column (any Excel)",
+  "keys": "index match lookup vlookup left",
+  "formula": "=INDEX(C2:C6,MATCH(\"Chen\",A2:A6,0))",
+  "explain": "MATCH finds the row of Chen; INDEX returns the sales from that row. Works left or right.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Look up a value with VLOOKUP",
+  "keys": "vlookup lookup exact match",
+  "formula": "=VLOOKUP(\"Dara\",A2:C6,3,FALSE)",
+  "explain": "Finds Dara in the first column and returns column 3. FALSE means exact match.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Look up a value with XLOOKUP",
+  "keys": "xlookup lookup modern",
+  "formula": "=XLOOKUP(\"Eli\",A2:A6,C2:C6,\"Not found\")",
+  "explain": "Finds Eli in A and returns the matching value from C, or \"Not found\".",
+  "works": "Excel 365 or 2021+, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Show a message instead of an error",
+  "keys": "iferror error n/a hide",
+  "formula": "=IFERROR(VLOOKUP(\"Zoe\",A2:C6,3,FALSE),\"Not found\")",
+  "explain": "If the formula inside gives an error, show the text instead.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Pick a result based on a condition",
+  "keys": "if condition pass fail",
+  "formula": "=IF(C2>=100,\"Target met\",\"Below target\")",
+  "explain": "Shows one result if the test is true, another if it is false.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Check two conditions at once",
+  "keys": "and or if both either",
+  "formula": "=IF(AND(B2=\"North\",C2>100),\"Bonus\",\"No bonus\")",
+  "explain": "AND needs both tests true. Use OR when either is enough.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Join text from two cells",
+  "keys": "concatenate join combine text ampersand",
+  "formula": "=A2&\" (\"&B2&\")\"",
+  "explain": "The & sign joins text. Here: Ana (North).",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Join a list with commas",
+  "keys": "textjoin join list comma",
+  "formula": "=TEXTJOIN(\", \",TRUE,A2:A4)",
+  "explain": "Joins the cells with a comma and space, skipping blanks.",
+  "works": "Excel 365 or 2021+, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Take the first word or letters",
+  "keys": "left first characters initials",
+  "formula": "=LEFT(A4,2)",
+  "explain": "LEFT(text, n) gives the first n characters. RIGHT gives the last.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Remove extra spaces",
+  "keys": "trim spaces clean",
+  "formula": "=TRIM(\"  Ana   Smith \")",
+  "explain": "Removes spaces at the start and end, and double spaces in the middle.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": ""
+ },
+ {
+  "task": "Change text to capitals or lower case",
+  "keys": "upper lower proper case",
+  "formula": "=PROPER(\"ana SMITH\")",
+  "explain": "PROPER makes each word start with a capital. UPPER and LOWER change all letters.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": ""
+ },
+ {
+  "task": "Count the characters in a cell",
+  "keys": "len length characters",
+  "formula": "=LEN(A4)",
+  "explain": "Counts letters, numbers and spaces.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Percentage change between two numbers",
+  "keys": "percentage change increase growth",
+  "formula": "=(C4-C3)/C3",
+  "explain": "New minus old, divided by old. Format the cell as %.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Share of the total",
+  "keys": "percentage of total share",
+  "formula": "=C4/SUM($C$2:$C$6)",
+  "explain": "One value divided by the total. Format as %.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Round to 2 decimal places",
+  "keys": "round decimals",
+  "formula": "=ROUND(10/3,2)",
+  "explain": "ROUND(number, digits). Use ROUNDUP or ROUNDDOWN to force a direction.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": ""
+ },
+ {
+  "task": "Days between two dates",
+  "keys": "days between dates difference",
+  "formula": "=DATE(2027,3,1)-DATE(2027,1,15)",
+  "explain": "Subtracting dates gives the number of days.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": ""
+ },
+ {
+  "task": "Working days between two dates",
+  "keys": "networkdays business days weekdays",
+  "formula": "=NETWORKDAYS(DATE(2027,1,4),DATE(2027,1,15))",
+  "explain": "Counts Monday to Friday days, including both dates. Add a holiday range as a third part.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": ""
+ },
+ {
+  "task": "Add months to a date",
+  "keys": "edate add months due date",
+  "formula": "=EDATE(DATE(2027,1,31),1)",
+  "explain": "Moves a date forward by whole months. Format the cell as a date.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": ""
+ },
+ {
+  "task": "Last day of the month",
+  "keys": "eomonth month end",
+  "formula": "=EOMONTH(DATE(2027,2,10),0)",
+  "explain": "0 = this month, 1 = next month. Format as a date.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": ""
+ },
+ {
+  "task": "Age or full years between dates",
+  "keys": "datedif age years",
+  "formula": "=DATEDIF(DATE(1990,6,15),DATE(2027,1,1),\"Y\")",
+  "explain": "Whole years between two dates. Use \"M\" for months, \"D\" for days.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": ""
+ },
+ {
+  "task": "Today's date that updates itself",
+  "keys": "today now date",
+  "formula": "=TODAY()",
+  "explain": "Gives today's date every time the sheet opens. NOW() adds the time.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": ""
+ },
+ {
+  "task": "Weekday name from a date",
+  "keys": "weekday day name text",
+  "formula": "=TEXT(DATE(2027,1,1),\"dddd\")",
+  "explain": "TEXT turns a date into words. \"ddd\" gives a short name.",
+  "works": "Excel 2010 or later, and Google Sheets",
+  "example": ""
+ },
+ {
+  "task": "List unique values",
+  "keys": "unique distinct remove duplicates",
+  "formula": "=UNIQUE(B2:B6)",
+  "explain": "Returns each region once. The list spills into the cells below.",
+  "works": "Excel 365 or 2021+, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Show only rows that match",
+  "keys": "filter rows criteria",
+  "formula": "=FILTER(A2:A6,B2:B6=\"North\",\"None\")",
+  "explain": "Returns the names in North. The list spills down.",
+  "works": "Excel 365 or 2021+, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Sort a list",
+  "keys": "sort order a-z",
+  "formula": "=SORT(C2:C6,1,-1)",
+  "explain": "Sorts the sales, largest first (-1). Use 1 for smallest first.",
+  "works": "Excel 365 or 2021+, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ },
+ {
+  "task": "Pick the result for several conditions",
+  "keys": "ifs multiple if grades bands",
+  "formula": "=IFS(C2>=150,\"High\",C2>=100,\"Medium\",TRUE,\"Low\")",
+  "explain": "Tests in order and returns the first match. TRUE at the end catches everything else.",
+  "works": "Excel 365 or 2021+, and Google Sheets",
+  "example": "Sample data: names in A2:A6, regions in B2:B6, sales in C2:C6"
+ }
+]
