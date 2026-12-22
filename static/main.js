@@ -3,7 +3,7 @@
   var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
   // live London clock
   var clk=$('[data-clock]');
-  if(clk){var tick=function(){var d=new Date();clk.textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Europe/London'})+' · London '+d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'})};tick();setInterval(tick,15000)}
+  if(clk){var tick=function(){var d=new Date();clk.textContent=d.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Europe/London'})};tick();setInterval(tick,15000)}
   // search
   var dlg=$('#search'),q=$('#q'),res=$('#results'),lab=$('#resultLabel'),idx=null;
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
