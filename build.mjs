@@ -2,6 +2,7 @@
 // Content: content/site.json, content/posts/*.md (JSON front matter, then "---", then Markdown).
 import fs from 'node:fs';
 import path from 'node:path';
+import { KIT } from './content/kit.mjs';
 
 const site = JSON.parse(fs.readFileSync('content/site.json', 'utf8'));
 const OUT = 'dist';
@@ -104,7 +105,7 @@ const bySlug = Object.fromEntries(posts.map(p => [p.slug, p]));
 // internal link check
 for (const p of posts) for (const m of p.raw.matchAll(/\]\(\/([a-z0-9-]+)\)/g)) {
   const t = m[1];
-  if (!bySlug[t] && !secBy[t] && !['about', 'contact', 'editorial-policy', 'privacy'].includes(t)) throw new Error(`${p.slug}: broken internal link /${t}`);
+  if (!bySlug[t] && !secBy[t] && !['about', 'contact', 'editorial-policy', 'privacy', 'tools', 'business-kit', ...KIT.map(k => k.slug)].includes(t)) throw new Error(`${p.slug}: broken internal link /${t}`);
 }
 
 // ---------- helpers ----------
@@ -197,7 +198,7 @@ fs.cpSync('static', OUT, { recursive: true });
 <span class="k">${e(kicker(lead))}</span><h2 class="h" style="font-size:clamp(32px,4vw,52px);line-height:1.04;letter-spacing:-.02em"><a href="${href(lead.slug)}">${e(lead.title)}</a></h2><p class="dek" style="font-size:18px">${e(lead.standfirst || lead.description)}</p><span class="meta">By ${e(AUTHOR.name)} · ${lead.read} · ${fmt(lead.updated || lead.date)}</span>
 <div class="justin"><span class="k">Just published</span><div class="jgrid">${rest.slice(0, 3).map(p => card(p, { dek: false, imgW: 400 })).join('')}</div></div></article>
 <aside class="top"><div class="toolbox"><a class="toolpromo" href="ai-prompts.html"><span class="k">Free tool</span><span class="h">AI prompt library</span><span class="dek">Copy-ready prompts for your job. Paste into ChatGPT, Claude, Gemini or Copilot.</span><span class="more">Browse prompts <span class="arr" aria-hidden="true">→</span></span></a>
-<div class="toollinks"><a href="excel-formula-finder.html">Excel formula finder</a><a href="templates.html">Free templates</a><a href="freelance-rate-calculator.html">Freelance rate calculator</a></div></div>
+<div class="toollinks"><a href="business-kit.html">Business kit: 9 free generators</a><a href="invoice-generator.html">Invoice generator</a><a href="excel-formula-finder.html">Excel formula finder</a><a href="templates.html">Free templates</a><a href="freelance-rate-calculator.html">Freelance rate calculator</a></div></div>
 <div class="sechead"><h2 class="h" style="font-size:22px">Quick fixes</h2><a class="more" href="fix-it.html">All fixes <span class="arr" aria-hidden="true">→</span></a></div>
 <div class="toplist">${quick.map((p, i) => `<a class="card" href="${href(p.slug)}"><span class="n">${i + 1}</span><span class="t"><span class="k">${e(secBy[p.section].short)}</span><span class="h">${e(p.title)}</span><span class="meta">${p.read}</span></span></a>`).join('')}</div></aside></section>
 <section class="block latestblock" id="latest"><div class="sechead"><h2 class="h"><a href="latest.html">More new posts</a></h2><span style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><span class="meta">New guides every day, newest first</span><a href="latest.html" class="more">See all <span class="arr" aria-hidden="true">→</span></a></span></div>
@@ -301,6 +302,7 @@ write('404.html', head({ title: `Page not found | ${site.name}`, desc: 'Page not
 {
   const cal = bySlug['excel-calendar-2027'];
   const toolCards = [
+    ['business-kit.html', '9 generators', 'Business kit', 'Invoices, quotes, receipts, timesheets, schedules, barcodes, QR codes and price lists. Your details are filled in once.'],
     ['ai-prompts.html', 'Library', 'AI prompt library', 'Ready-to-copy AI prompts sorted by job: teachers, shop owners, recruiters, freelancers and more.'],
     ['excel-formula-finder.html', 'Finder', 'Excel formula finder', 'Type what you want to do and get the formula, tested, with a plain explanation.'],
     ['templates.html', 'Downloads', 'Free templates', 'Invoice, budget, task tracker, 2027 calendar and more for Excel and Google Sheets.'],
@@ -403,12 +405,43 @@ q.addEventListener('input',run);run()}</script>` + footer()));
 <p class="meta" style="margin:-40px 0 70px">To use a template in Google Sheets: open Google Drive, choose New, then File upload, then open the file with Google Sheets.</p></main>` + footer()));
 }
 
+// BUSINESS KIT: hub page and nine generators (text in content/kit.mjs, behaviour in static/kit/kit.js)
+{
+  const css = '<link rel="stylesheet" href="kit/kit.css">';
+  const nav = on => `<nav class="kitnav" aria-label="Business kit"><a href="business-kit.html"${on ? '' : ' class="on" aria-current="page"'}>All tools</a>${KIT.map(k => `<a href="${k.slug}.html"${k.slug === on ? ' class="on" aria-current="page"' : ''}>${e(k.nav)}</a>`).join('')}</nav>`;
+  const ld = (name, slug, description) => ({ '@context': 'https://schema.org', '@type': 'WebApplication', name, description, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, url: `${site.url}/${slug}` });
+  const crumbs = t => `<nav class="crumbs meta" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="tools.html">Free tools</a>${t ? '<span>/</span><a href="business-kit.html">Business kit</a>' : ''}</nav>`;
+  const tb = t => t ? `<table><thead><tr>${t[0].map(c => `<th>${e(c)}</th>`).join('')}</tr></thead><tbody>${t.slice(1).map(r => `<tr>${r.map(c => `<td>${e(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>` : '';
+  for (const k of KIT) {
+    if (`${k.title} | ${site.name}`.length > 65 || k.desc.length < 120 || k.desc.length > 160) throw new Error(`kit ${k.slug}: title or description length`);
+    const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: k.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+    const others = KIT.filter(o => o !== k).slice(0, 3);
+    write(k.slug + '.html', fixLinks(head({ title: `${k.title} | ${site.name}`, desc: k.desc, canonical: k.slug, schema: [ld(k.name, k.slug, k.desc), faqLd] }).replace('</head>', css + '</head>') + bar('tools') + `<main class="wrap" style="padding-top:26px">
+${nav(k.slug)}<div class="kithead"><h1 class="h">${e(k.name)}</h1><p>${e(k.lead)}</p><p class="meta">Free · No sign-up · Saved only on your device</p></div>
+<div id="kit" data-tool="${k.tool}"><p>Loading the tool…</p><noscript><p>This tool needs JavaScript. Please switch it on in your browser.</p></noscript></div>
+<div class="kitinfo"><article class="body page"><h2 class="h">${e(k.h2)}</h2>${k.table && !k.body[1] ? tb(k.table) : ''}${k.body.map(b => `<p>${e(b)}</p>`).join('')}${k.table && k.body[1] ? tb(k.table) : ''}${k.list ? `<ul class="list">${k.list.map(l => `<li>${e(l)}</li>`).join('')}</ul>` : ''}${k.source ? `<p class="meta">Source: <a href="${k.source[1]}" target="_blank" rel="noopener">${e(k.source[0])}</a>. Checked ${fmt('2026-12-22')}.</p>` : ''}
+<h2 class="h" id="faq">Questions people ask</h2><div class="faq">${k.faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</div>
+<p>These tools give general help, not legal, tax or accounting advice.</p></article></div>
+<h2 class="kitsub">More from the kit</h2><div class="kithub">${others.map(o => `<a href="${o.slug}.html"><span class="h">${e(o.name)}</span><span class="dek">${e(o.card)}</span><span class="more">Open <span class="arr" aria-hidden="true">→</span></span></a>`).join('')}</div>
+</main><script src="kit/kit.js" defer></script>` + footer()));
+  }
+  const by = Object.fromEntries(KIT.map(k => [k.tool, k]));
+  const cardsOf = l => `<div class="kithub">${l.map(t => by[t]).map(o => `<a href="${o.slug}.html"><span class="h">${e(o.name)}</span><span class="dek">${e(o.card)}</span><span class="more">Open <span class="arr" aria-hidden="true">→</span></span></a>`).join('')}</div>`;
+  const hubDesc = 'Nine free generators for small businesses: invoices, quotes, receipts, timesheets, staff schedules, barcodes, QR codes, purchase orders and price lists.';
+  write('business-kit.html', fixLinks(head({ title: `Free business kit: 9 generators | ${site.name}`, desc: hubDesc, canonical: 'business-kit', schema: [ld('Scale & Stack business kit', 'business-kit', hubDesc)] }).replace('</head>', css + '</head>') + bar('tools') + `<main class="wrap" style="padding-top:26px">${nav('')}${crumbs()}
+<div class="kithead"><h1 class="h">Your business paperwork, done</h1><p>Nine free generators that share one set of details. Add your name, logo and currency once, and every page you make already has them.</p><p class="meta">Free · No sign-up · Saved only on your device</p></div>
+<h2 class="kitsub">Get paid</h2>${cardsOf(['quote', 'timesheet', 'invoice', 'receipt'])}
+<h2 class="kitsub">Sell and stock</h2>${cardsOf(['prices', 'labels', 'qr', 'po'])}
+<h2 class="kitsub">Run the team</h2>${cardsOf(['rota'])}
+<div class="kitinfo" style="margin-top:10px"><article class="body page"><h2 class="h">How the kit fits together</h2><p>Quote the job, log the hours, send the invoice, then give a receipt. Each step can pass its details to the next one, so you do not type them twice.</p><p>Nothing you type is sent to us. It stays in your browser, on your device. If you clear your browser it is gone, so each tool has a "Download a backup" button.</p></article></div></main>` + footer()));
+}
+
 // SEARCH, SITEMAP, RSS, LLMS, ROBOTS
-write('search.json', JSON.stringify(posts.map(p => ({ k: secBy[p.section].name, h: p.title, u: href(p.slug) }))));
-const urls = ['', 'latest', 'tools', 'freelance-rate-calculator', 'ai-prompts', 'excel-formula-finder', 'templates'].concat(liveSections.map(s => s.slug), posts.map(p => p.slug), ['about', 'contact', 'editorial-policy', 'privacy']);
+write('search.json', JSON.stringify(posts.map(p => ({ k: secBy[p.section].name, h: p.title, u: href(p.slug) })).concat([{ k: 'Free tools', h: 'Business kit: 9 free generators', u: 'business-kit.html' }], KIT.map(k => ({ k: 'Free tool', h: k.name, u: k.slug + '.html' })))));
+const urls = ['', 'latest', 'tools', 'freelance-rate-calculator', 'ai-prompts', 'excel-formula-finder', 'templates', 'business-kit', ...KIT.map(k => k.slug)].concat(liveSections.map(s => s.slug), posts.map(p => p.slug), ['about', 'contact', 'editorial-policy', 'privacy']);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${site.url}/${u}</loc>${bySlug[u] ? `<lastmod>${bySlug[u].updated || bySlug[u].date}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${e(site.name)}</title><link>${site.url}/</link><description>${e(site.description)}</description><language>en-gb</language>\n${posts.slice(0, 30).map(p => `<item><title>${e(p.title)}</title><link>${site.url}/${p.slug}</link><guid>${site.url}/${p.slug}</guid><pubDate>${new Date(p.date + 'T' + (p.time || '09:00') + ':00Z').toUTCString()}</pubDate><description>${e(p.description)}</description></item>`).join('\n')}\n</channel></rss>\n`);
-write('llms.txt', `# ${site.name}\n\n> ${site.description}\n\nEditor: ${AUTHOR.name}. Every article lists its sources and the date they were checked. Full text: ${site.url}/llms-full.txt\n\n${liveSections.map(s => `## ${s.name}\n\n${posts.filter(p => p.section === s.slug).map(p => `- [${p.title}](${site.url}/${p.slug}): ${p.description}`).join('\n')}`).join('\n\n')}\n`);
+write('llms.txt', `# ${site.name}\n\n> ${site.description}\n\nEditor: ${AUTHOR.name}. Every article lists its sources and the date they were checked. Full text: ${site.url}/llms-full.txt\n\n## Free tools\n\n${KIT.map(k => `- [${k.name}](${site.url}/${k.slug}): ${k.desc}`).join('\n')}\n\n${liveSections.map(s => `## ${s.name}\n\n${posts.filter(p => p.section === s.slug).map(p => `- [${p.title}](${site.url}/${p.slug}): ${p.description}`).join('\n')}`).join('\n\n')}\n`);
 write('llms-full.txt', posts.map(p => `# ${p.title}\n\nURL: ${site.url}/${p.slug}\nUpdated: ${p.updated || p.date}\n\n${p.raw.trim()}\n\n${(p.faq || []).map(f => `Q: ${f.q}\nA: ${f.a}`).join('\n\n')}\n\nSources: ${p.sources.map(s => s.url).join(', ')}`).join('\n\n---\n\n'));
 write('robots.txt', site.prelaunch ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
 console.log(`Built ${posts.length} posts, ${liveSections.length} sections (${BUILD_DATE})`);

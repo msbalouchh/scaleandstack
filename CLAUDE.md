@@ -62,3 +62,8 @@ WebFetch on https://unsplash.com/s/photos/<topic>?license=free, add them to imag
 ## Site settings (content/site.json)
 prelaunch: true adds noindex and blocks robots; keep false once live. adsense: set the ca-pub id only when the owner
 gives it. email: empty until the owner gives a contact address (then add it to the About and Privacy pages).
+
+## Business kit (added 22 Dec 2026)
+- Nine generators plus the /business-kit hub. Page text: content/kit.mjs. Behaviour: static/kit/kit.js (one file, one shared page model drawn as screen, PDF and Excel). Styles: static/kit/kit.css. Libraries are self-hosted in static/kit with LICENSES.txt.
+- Owner rules: always free, no watermark, only the small "Made with Scale & Stack" line. No pay stub generator and no copies of shop receipts (fraud risk).
+- Everything stays in the reader's browser (localStorage keys start with "kit:"). Never send it anywhere without the owner's approval and a privacy page update.

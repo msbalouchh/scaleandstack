@@ -1,0 +1,6 @@
+Open-source software used by the Scale & Stack business kit:
+jsPDF 4.2.1 (MIT), https://github.com/parallax/jsPDF
+ExcelJS 4.4.0 (MIT), https://github.com/exceljs/exceljs
+JsBarcode 3.12.3 (MIT), https://github.com/lindell/JsBarcode
+qrcode-generator 2.0.4 (MIT), https://github.com/kazuhikoarase/qrcode-generator. "QR Code" is a registered trademark of DENSO WAVE INCORPORATED.
+Inter (SIL Open Font License 1.1), https://github.com/rsms/inter
