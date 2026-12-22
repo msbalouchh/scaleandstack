@@ -104,7 +104,7 @@ const bySlug = Object.fromEntries(posts.map(p => [p.slug, p]));
 // internal link check
 for (const p of posts) for (const m of p.raw.matchAll(/\]\(\/([a-z0-9-]+)\)/g)) {
   const t = m[1];
-  if (!bySlug[t] && !secBy[t] && !['about', 'editorial-policy', 'privacy'].includes(t)) throw new Error(`${p.slug}: broken internal link /${t}`);
+  if (!bySlug[t] && !secBy[t] && !['about', 'contact', 'editorial-policy', 'privacy'].includes(t)) throw new Error(`${p.slug}: broken internal link /${t}`);
 }
 
 // ---------- helpers ----------
@@ -159,9 +159,9 @@ const footer = () => {
 <div><span class="brand">${mark(34, true)}${wm()}</span><span style="font:400 14px/1.5 var(--sans)">${e(site.about)}</span></div>
 <div><span class="k">Sections</span>${liveSections.slice(0, half).map(s => `<a href="${href(s.slug)}">${e(s.name)}</a>`).join('')}</div>
 <div><span class="k">More</span>${liveSections.slice(half).map(s => `<a href="${href(s.slug)}">${e(s.name)}</a>`).join('')}</div>
-<div><span class="k">About</span><a href="about.html">About us</a><a href="editorial-policy.html">Editorial policy and how we test</a><a href="privacy.html">Privacy and cookies</a><a href="rss.xml">RSS feed</a><a href="brand.html">Logo and brand</a></div>
+<div><span class="k">About</span><a href="about.html">About us</a><a href="editorial-policy.html">Editorial policy and how we test</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy and cookies</a><a href="rss.xml">RSS feed</a><a href="brand.html">Logo and brand</a></div>
 </div><div class="wrap fbase"><span>© ${BUILD_DATE.slice(0, 4)} ${e(site.name)}. General information only, not professional advice. We may earn from ads and some links; it never changes what we recommend.</span><a href="#top">Back to top ↑</a></div></footer>
-${overlays()}<script src="main.js" defer></script></body></html>`;
+${overlays()}<script src="main.js" defer></script><script defer src="/_vercel/insights/script.js"></script></body></html>`;
 };
 const write = (name, html) => fs.writeFileSync(path.join(OUT, name), html);
 const kicker = p => `${secBy[p.section].short}${p.kicker ? ' · ' + p.kicker : ''}`;
@@ -405,7 +405,7 @@ q.addEventListener('input',run);run()}</script>` + footer()));
 
 // SEARCH, SITEMAP, RSS, LLMS, ROBOTS
 write('search.json', JSON.stringify(posts.map(p => ({ k: secBy[p.section].name, h: p.title, u: href(p.slug) }))));
-const urls = ['', 'latest', 'tools', 'freelance-rate-calculator', 'ai-prompts', 'excel-formula-finder', 'templates'].concat(liveSections.map(s => s.slug), posts.map(p => p.slug), ['about', 'editorial-policy', 'privacy']);
+const urls = ['', 'latest', 'tools', 'freelance-rate-calculator', 'ai-prompts', 'excel-formula-finder', 'templates'].concat(liveSections.map(s => s.slug), posts.map(p => p.slug), ['about', 'contact', 'editorial-policy', 'privacy']);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${site.url}/${u}</loc>${bySlug[u] ? `<lastmod>${bySlug[u].updated || bySlug[u].date}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${e(site.name)}</title><link>${site.url}/</link><description>${e(site.description)}</description><language>en-gb</language>\n${posts.slice(0, 30).map(p => `<item><title>${e(p.title)}</title><link>${site.url}/${p.slug}</link><guid>${site.url}/${p.slug}</guid><pubDate>${new Date(p.date + 'T' + (p.time || '09:00') + ':00Z').toUTCString()}</pubDate><description>${e(p.description)}</description></item>`).join('\n')}\n</channel></rss>\n`);
 write('llms.txt', `# ${site.name}\n\n> ${site.description}\n\nEditor: ${AUTHOR.name}. Every article lists its sources and the date they were checked. Full text: ${site.url}/llms-full.txt\n\n${liveSections.map(s => `## ${s.name}\n\n${posts.filter(p => p.section === s.slug).map(p => `- [${p.title}](${site.url}/${p.slug}): ${p.description}`).join('\n')}`).join('\n\n')}\n`);
