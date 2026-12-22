@@ -177,7 +177,8 @@ fs.cpSync('static', OUT, { recursive: true });
   const lead = posts.find(p => p.lead) || posts[0];
   const rest = posts.filter(p => p !== lead);
   const latest = rest.slice(0, 5);
-  const quick = posts.filter(p => p.quick && p !== lead).concat(posts.filter(p => !p.quick && p.section === 'fix-it' && p !== lead)).slice(0, 5);
+  const fresh = rest.slice(0, 3);
+  const quick = posts.filter(p => p.quick && p !== lead).concat(posts.filter(p => !p.quick && p.section === 'fix-it' && p !== lead)).filter(p => !fresh.includes(p)).slice(0, 5);
   const multi = [], single = [];
   for (const s of liveSections) {
     const ps = posts.filter(p => p.section === s.slug && p !== lead);
@@ -189,17 +190,18 @@ fs.cpSync('static', OUT, { recursive: true });
 <div class="secgrid">${single.map(([s, p]) => `<div class="secitem"><a href="${href(s.slug)}" class="secname">${e(s.name)} <span class="arr" aria-hidden="true">→</span></a>${card(p)}</div>`).join('')}</div></section>` : '');
   const html = head({ title: `${site.name}: ${site.tagline}`, desc: site.description, canonical: '', schema: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url + '/', description: site.description }, { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url + '/', logo: site.url + '/logo-mark.svg' }] }) + `
 <div class="util"><div class="wrap"><span class="meta" data-clock>${new Date(BUILD_DATE + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span><nav><a href="about.html" class="meta">About</a><a href="editorial-policy.html" class="meta">How we test</a></nav></div></div>
-<header class="wrap mast"><a href="index.html" aria-label="${e(site.name)} home"><h1 style="margin:0">${wm()}</h1></a><p class="brandline"><i></i>Est. 2026 · Independent · Tested<i></i></p><p class="tag">${e(site.tagline)}</p><hr></header>
+<header class="wrap mast"><a href="index.html" aria-label="${e(site.name)} home"><h1 style="margin:0;display:flex;align-items:center;gap:14px">${mark(46)}${wm()}</h1></a><p class="brandline"><i></i>Est. 2026 · Independent · Tested<i></i></p><p class="tag">${e(site.tagline)}</p><hr></header>
 <nav class="secnav" aria-label="Sections"><div class="wrap"><button type="button" class="iconbtn menu-btn" data-open-menu aria-label="Open menu">${svgMenu}</button><a href="latest.html" class="latestlink">Latest</a>${liveSections.map(s => `<a href="${href(s.slug)}">${e(s.short)}</a>`).join('')}<a href="tools.html" class="toolslink">Free tools</a><button type="button" class="iconbtn" data-open-search aria-label="Search">${svgSearch}</button></div></nav>
 <main class="wrap">
 <section class="lead"><article class="card"><a href="${href(lead.slug)}" class="pic hero-art" tabindex="-1" aria-hidden="true">${img(lead, 1200, true)}</a>
-<span class="k">${e(kicker(lead))}</span><h2 class="h" style="font-size:clamp(32px,4vw,52px);line-height:1.04;letter-spacing:-.02em"><a href="${href(lead.slug)}">${e(lead.title)}</a></h2><p class="dek" style="font-size:18px">${e(lead.standfirst || lead.description)}</p><span class="meta">By ${e(AUTHOR.name)} · ${lead.read} · ${fmt(lead.updated || lead.date)}</span></article>
+<span class="k">${e(kicker(lead))}</span><h2 class="h" style="font-size:clamp(32px,4vw,52px);line-height:1.04;letter-spacing:-.02em"><a href="${href(lead.slug)}">${e(lead.title)}</a></h2><p class="dek" style="font-size:18px">${e(lead.standfirst || lead.description)}</p><span class="meta">By ${e(AUTHOR.name)} · ${lead.read} · ${fmt(lead.updated || lead.date)}</span>
+<div class="justin"><span class="k">Just published</span><div class="jgrid">${rest.slice(0, 3).map(p => card(p, { dek: false, imgW: 400 })).join('')}</div></div></article>
 <aside class="top"><div class="toolbox"><a class="toolpromo" href="ai-prompts.html"><span class="k">Free tool</span><span class="h">AI prompt library</span><span class="dek">Copy-ready prompts for your job. Paste into ChatGPT, Claude, Gemini or Copilot.</span><span class="more">Browse prompts <span class="arr" aria-hidden="true">→</span></span></a>
 <div class="toollinks"><a href="excel-formula-finder.html">Excel formula finder</a><a href="templates.html">Free templates</a><a href="freelance-rate-calculator.html">Freelance rate calculator</a></div></div>
 <div class="sechead"><h2 class="h" style="font-size:22px">Quick fixes</h2><a class="more" href="fix-it.html">All fixes <span class="arr" aria-hidden="true">→</span></a></div>
 <div class="toplist">${quick.map((p, i) => `<a class="card" href="${href(p.slug)}"><span class="n">${i + 1}</span><span class="t"><span class="k">${e(secBy[p.section].name)}</span><span class="h">${e(p.title)}</span><span class="meta">${p.read}</span></span></a>`).join('')}</div></aside></section>
-<section class="block latestblock" id="latest"><div class="sechead"><h2 class="h"><a href="latest.html">Latest posts</a></h2><span style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><span class="meta">New guides every day, newest first</span><a href="latest.html" class="more">See all <span class="arr" aria-hidden="true">→</span></a></span></div>
-<div class="grid4">${rest.slice(0, 8).map(p => card(p, { dek: false })).join('')}</div></section>
+<section class="block latestblock" id="latest"><div class="sechead"><h2 class="h"><a href="latest.html">More new posts</a></h2><span style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><span class="meta">New guides every day, newest first</span><a href="latest.html" class="more">See all <span class="arr" aria-hidden="true">→</span></a></span></div>
+<div class="grid4">${rest.slice(3, 11).map(p => card(p, { dek: false })).join('')}</div></section>
 
 ${blocks}
 </main>` + footer();
@@ -329,7 +331,7 @@ ${field('day', 'Hours in a working day', 7, 'Used for the day rate', ' max="24" 
 </div><div class="calc-out" aria-live="polite">
 <span class="k">Charge at least</span><p class="big"><span id="o-h">0</span><small> an hour</small></p>
 <dl class="res"><div><dt>Day rate</dt><dd id="o-d">0</dd></div><div><dt>Monthly retainer (full time)</dt><dd id="o-m">0</dd></div><div><dt>Yearly revenue needed</dt><dd id="o-y">0</dd></div><div><dt>Billable hours a year</dt><dd id="o-b">0</dd></div></dl>
-<p class="meta" id="o-note"></p></div></div>
+<p class="meta" id="o-note"></p></div></div><div class="calc-sticky" aria-hidden="true"><span id="s-h"></span><span id="s-d"></span></div>
 <div class="acols" style="margin-top:8px"><article class="body page">
 <h2 class="h">How the calculator works</h2>
 <p>It starts from the money you want to keep. Tax is worked out on profit, so it divides that figure by (1 minus your tax rate), adds your yearly costs to get the revenue you need, then divides by your billable hours: weeks worked × billable hours a week.</p>
@@ -348,7 +350,7 @@ function run(){const s=C[$('cur').value],n=i=>Math.max(0,parseFloat($(i).value)|
 const f=x=>s+Math.round(x).toLocaleString('en-US');const prof=n('inc')/(1-t),rev=prof+n('cost');
 if(!bh){$('o-h').textContent='–';['o-d','o-m','o-y'].forEach(i=>$(i).textContent='–');$('o-b').textContent='0';$('o-note').textContent='Add some billable hours and working weeks to see a rate.';return}
 const h=rev/bh;$('o-h').textContent=s+(h<100?h.toFixed(2):Math.round(h).toLocaleString('en-US'));$('o-d').textContent=f(h*n('day'));$('o-m').textContent=f(rev/12);$('o-y').textContent=f(rev);$('o-b').textContent=Math.round(bh).toLocaleString('en-US');
-$('o-note').textContent='Based on '+wk+' working weeks and '+n('hrs')+' billable hours a week. Tax rules differ by country, so check yours.'}
+$('s-h').textContent=$('o-h').textContent+'/hr';$('s-d').textContent=$('o-d').textContent+'/day';$('o-note').textContent='Based on '+wk+' working weeks and '+n('hrs')+' billable hours a week. Tax rules differ by country, so check yours.'}
 document.querySelectorAll('#calc input,#calc select').forEach(x=>x.addEventListener('input',run));run()}</script>` + footer()));
 }
 
