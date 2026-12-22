@@ -331,7 +331,7 @@ ${field('day', 'Hours in a working day', 7, 'Used for the day rate', ' max="24" 
 </div><div class="calc-out" aria-live="polite">
 <span class="k">Charge at least</span><p class="big"><span id="o-h">0</span><small> an hour</small></p>
 <dl class="res"><div><dt>Day rate</dt><dd id="o-d">0</dd></div><div><dt>Monthly revenue needed</dt><dd id="o-m">0</dd></div><div><dt>Yearly revenue needed</dt><dd id="o-y">0</dd></div><div><dt>Billable hours a year</dt><dd id="o-b">0</dd></div></dl>
-<p class="meta" id="o-note"></p></div></div><div class="calc-sticky" aria-hidden="true"><span id="s-h"></span><span id="s-d"></span></div>
+<p class="meta" id="o-note"></p><div class="calc-more"><button type="button" class="btn" id="o-copy">Copy my rates</button><a href="${bySlug['how-to-raise-prices'] ? href('how-to-raise-prices') : 'tools.html'}">${bySlug['how-to-raise-prices'] ? 'Next: how to raise your prices' : 'More free tools'} <span class="arr" aria-hidden="true">→</span></a></div></div></div><div class="calc-sticky" aria-hidden="true"><span id="s-h"></span><span id="s-d"></span></div>
 <div class="acols" style="margin-top:8px"><article class="body page">
 <h2 class="h">How the calculator works</h2>
 <p>It starts from the money you want to keep. Tax is worked out on profit, so it divides that figure by (1 minus your tax rate), adds your yearly costs to get the revenue you need, then divides by your billable hours: weeks worked × billable hours a week.</p>
@@ -351,7 +351,8 @@ const f=x=>s+Math.round(x).toLocaleString('en-US');const prof=n('inc')/(1-t),rev
 if(!bh){$('o-h').textContent='–';['o-d','o-m','o-y'].forEach(i=>$(i).textContent='–');$('o-b').textContent='0';$('o-note').textContent='Add some billable hours and working weeks to see a rate.';return}
 const h=rev/bh;$('o-h').textContent=s+(h<100?h.toFixed(2):Math.round(h).toLocaleString('en-US'));$('o-d').textContent=f(h*n('day'));$('o-m').textContent=f(rev/12);$('o-y').textContent=f(rev);$('o-b').textContent=Math.round(bh).toLocaleString('en-US');
 $('s-h').textContent=$('o-h').textContent+'/hr';$('s-d').textContent=$('o-d').textContent+'/day';$('o-note').textContent='Based on '+wk+' working weeks and '+n('hrs')+' billable hours a week. Tax rules differ by country, so check yours.'}
-document.querySelectorAll('#calc input,#calc select').forEach(x=>x.addEventListener('input',run));run()}</script>` + footer()));
+document.querySelectorAll('#calc input,#calc select').forEach(x=>x.addEventListener('input',run));
+$('o-copy').addEventListener('click',()=>{const t='Hourly: '+$('o-h').textContent+' | Day: '+$('o-d').textContent+' | Monthly revenue: '+$('o-m').textContent;try{navigator.clipboard.writeText(t)}catch(x){}$('o-copy').textContent='Copied';setTimeout(()=>$('o-copy').textContent='Copy my rates',1600)});run()}</script>` + footer()));
 }
 
 // PROMPT LIBRARY, FORMULA FINDER, TEMPLATES
