@@ -164,7 +164,7 @@ const footer = () => {
 ${overlays()}<script src="main.js" defer></script></body></html>`;
 };
 const write = (name, html) => fs.writeFileSync(path.join(OUT, name), html);
-const kicker = p => `${secBy[p.section].name}${p.kicker ? ' · ' + p.kicker : ''}`;
+const kicker = p => `${secBy[p.section].short}${p.kicker ? ' · ' + p.kicker : ''}`;
 const card = (p, { big, imgW = 600, dek = true, imgShow = true } = {}) => `<a class="card ${big ? 'big' : ''}" href="${href(p.slug)}">${imgShow ? `<span class="pic ph">${img(p, imgW)}</span>` : ''}<span class="k">${e(kicker(p))}</span><span class="h">${e(p.title)}</span>${dek ? `<span class="dek">${e(p.description)}</span>` : ''}<span class="meta">${newTag(p)}${fmt(p.date)} · ${p.read}</span></a>`;
 
 // ---------- output ----------
@@ -199,7 +199,7 @@ fs.cpSync('static', OUT, { recursive: true });
 <aside class="top"><div class="toolbox"><a class="toolpromo" href="ai-prompts.html"><span class="k">Free tool</span><span class="h">AI prompt library</span><span class="dek">Copy-ready prompts for your job. Paste into ChatGPT, Claude, Gemini or Copilot.</span><span class="more">Browse prompts <span class="arr" aria-hidden="true">→</span></span></a>
 <div class="toollinks"><a href="excel-formula-finder.html">Excel formula finder</a><a href="templates.html">Free templates</a><a href="freelance-rate-calculator.html">Freelance rate calculator</a></div></div>
 <div class="sechead"><h2 class="h" style="font-size:22px">Quick fixes</h2><a class="more" href="fix-it.html">All fixes <span class="arr" aria-hidden="true">→</span></a></div>
-<div class="toplist">${quick.map((p, i) => `<a class="card" href="${href(p.slug)}"><span class="n">${i + 1}</span><span class="t"><span class="k">${e(secBy[p.section].name)}</span><span class="h">${e(p.title)}</span><span class="meta">${p.read}</span></span></a>`).join('')}</div></aside></section>
+<div class="toplist">${quick.map((p, i) => `<a class="card" href="${href(p.slug)}"><span class="n">${i + 1}</span><span class="t"><span class="k">${e(secBy[p.section].short)}</span><span class="h">${e(p.title)}</span><span class="meta">${p.read}</span></span></a>`).join('')}</div></aside></section>
 <section class="block latestblock" id="latest"><div class="sechead"><h2 class="h"><a href="latest.html">More new posts</a></h2><span style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><span class="meta">New guides every day, newest first</span><a href="latest.html" class="more">See all <span class="arr" aria-hidden="true">→</span></a></span></div>
 <div class="grid4">${rest.slice(3, 11).map(p => card(p, { dek: false })).join('')}</div></section>
 
@@ -239,7 +239,7 @@ for (const p of posts) {
 <div class="wrap"><nav class="crumbs meta" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="${href(sec.slug)}">${e(sec.name)}</a></nav>
 <div class="ahead"><span class="k">${e(kicker(p))}</span><h1 class="h">${e(p.title)}</h1><p class="standfirst">${e(p.standfirst || p.description)}</p>
 <div class="byline"><span class="avatar" aria-hidden="true">${e(AUTHOR.initials)}</span><span style="display:flex;flex-direction:column;gap:3px"><a href="about.html" style="font:600 14px/1 var(--sans)">By ${e(AUTHOR.name)}</a><span class="meta">${e(AUTHOR.role)}</span></span><span class="meta" style="margin-left:auto">${p.updated ? 'Updated' : 'Published'} ${fmt(p.updated || p.date)} · ${p.read}</span><span class="badge">Checked against official sources</span></div>
-<div class="tools"><button type="button" class="btn" data-save aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="none"/></svg><span>Save</span></button><button type="button" class="btn" data-share>Share</button><span style="flex:1"></span><span class="meta">Text size</span><button type="button" class="btn" data-size="-1" aria-label="Smaller text">A−</button><button type="button" class="btn" data-size="1" aria-label="Larger text" style="font-size:16px">A+</button></div></div>
+<div class="tools"><button type="button" class="btn" data-save aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="none"/></svg><span>Save</span></button><button type="button" class="btn" data-share>Share</button></div></div>
 <figure class="figure">${img(p, 1400, true)}<figcaption class="meta">Photo: <a href="${e(p.imageCredit)}" rel="noopener" target="_blank">Unsplash</a></figcaption></figure>
 <div class="acols"><article class="body">
 ${p.takeaways?.length ? `<div class="takeaways"><span class="k" style="color:var(--ink)">Key takeaways</span><ul>${p.takeaways.map(t => `<li>${inline(t)}</li>`).join('')}</ul></div>` : ''}
@@ -322,15 +322,15 @@ write('404.html', head({ title: `Page not found | ${site.name}`, desc: 'Page not
 <div class="ahead"><span class="k">Free tool</span><h1 class="h">Freelance rate calculator</h1><p class="standfirst">Find the hourly and day rate you need to charge to earn the income you want, after costs, tax and time off.</p></div>
 <div class="calc" id="calc"><div class="calc-in">
 <label>Currency<select id="cur">${curs.map(([c]) => `<option>${c}</option>`).join('')}</select></label>
-${field('inc', 'Income you want to keep each year', 40000, 'After tax and business costs')}
-${field('cost', 'Business costs each year', 3000, 'Software, equipment, insurance, accountant, internet')}
+${field('inc', 'Income you want to keep each year <span class="cur">(USD)</span>', 40000, 'After tax and business costs')}
+${field('cost', 'Business costs each year <span class="cur">(USD)</span>', 3000, 'Software, equipment, insurance, accountant, internet')}
 ${field('tax', 'Tax and social contributions (%)', 25, 'Your own estimate of the share of profit you pay', ' max="90" step="1"')}
 ${field('off', 'Weeks off each year', 6, 'Holidays, public holidays and sick days', ' max="51" step="1"')}
 ${field('hrs', 'Billable hours a week', 25, 'Hours you can actually charge for, not admin or sales', ' max="80" step="1"')}
 ${field('day', 'Hours in a working day', 7, 'Used for the day rate', ' max="24" step="0.5"')}
 </div><div class="calc-out" aria-live="polite">
 <span class="k">Charge at least</span><p class="big"><span id="o-h">0</span><small> an hour</small></p>
-<dl class="res"><div><dt>Day rate</dt><dd id="o-d">0</dd></div><div><dt>Monthly retainer (full time)</dt><dd id="o-m">0</dd></div><div><dt>Yearly revenue needed</dt><dd id="o-y">0</dd></div><div><dt>Billable hours a year</dt><dd id="o-b">0</dd></div></dl>
+<dl class="res"><div><dt>Day rate</dt><dd id="o-d">0</dd></div><div><dt>Monthly revenue needed</dt><dd id="o-m">0</dd></div><div><dt>Yearly revenue needed</dt><dd id="o-y">0</dd></div><div><dt>Billable hours a year</dt><dd id="o-b">0</dd></div></dl>
 <p class="meta" id="o-note"></p></div></div><div class="calc-sticky" aria-hidden="true"><span id="s-h"></span><span id="s-d"></span></div>
 <div class="acols" style="margin-top:8px"><article class="body page">
 <h2 class="h">How the calculator works</h2>
@@ -346,7 +346,7 @@ ${field('day', 'Hours in a working day', 7, 'Used for the day rate', ' max="24" 
 <h2 class="h" id="faq">Frequently asked questions</h2><div class="faq">${faq.map(([q, a], i) => `<details${i ? '' : ' open'}><summary>${e(q)}</summary><p>${e(a)}</p></details>`).join('')}</div>
 </article></div></main>
 <script>{const C=${JSON.stringify(Object.fromEntries(curs))},$=i=>document.getElementById(i);
-function run(){const s=C[$('cur').value],n=i=>Math.max(0,parseFloat($(i).value)||0),t=Math.min(n('tax'),90)/100,wk=Math.max(0,52-Math.min(n('off'),52)),bh=wk*n('hrs');
+function run(){document.querySelectorAll('.cur').forEach(x=>x.textContent='('+$('cur').value+')');const s=C[$('cur').value],n=i=>Math.max(0,parseFloat($(i).value)||0),t=Math.min(n('tax'),90)/100,wk=Math.max(0,52-Math.min(n('off'),52)),bh=wk*n('hrs');
 const f=x=>s+Math.round(x).toLocaleString('en-US');const prof=n('inc')/(1-t),rev=prof+n('cost');
 if(!bh){$('o-h').textContent='–';['o-d','o-m','o-y'].forEach(i=>$(i).textContent='–');$('o-b').textContent='0';$('o-note').textContent='Add some billable hours and working weeks to see a rate.';return}
 const h=rev/bh;$('o-h').textContent=s+(h<100?h.toFixed(2):Math.round(h).toLocaleString('en-US'));$('o-d').textContent=f(h*n('day'));$('o-m').textContent=f(rev/12);$('o-y').textContent=f(rev);$('o-b').textContent=Math.round(bh).toLocaleString('en-US');
@@ -368,12 +368,12 @@ document.querySelectorAll('#calc input,#calc select').forEach(x=>x.addEventListe
   let pn = 0;
   const pcard = x => { pn++; return `<div class="pcard" data-job="${e(x.job)}" data-q="${e((x.job + ' ' + x.title + ' ' + x.prompt).toLowerCase())}"><span class="k">${e(x.job)}</span><h3 class="h">${e(x.title)}</h3><div class="prompt"><span class="kk">Prompt</span><pre id="lp${pn}">${e(x.prompt)}</pre><button type="button" class="btn copy" data-copy="#lp${pn}">Copy</button></div>${x.tip ? `<p class="meta">Tip: ${e(x.tip)}</p>` : ''}${x.post ? `<p class="meta">From <a href="${href(x.post.slug)}">${e(x.post.title)}</a></p>` : ''}</div>`; };
   write('ai-prompts.html', fixLinks(toolHead('ai-prompts', 'AI prompt library: copy-ready prompts by job', `${all.length} free, copy-ready AI prompts for teachers, shop owners, recruiters, freelancers, marketers and more. Works with ChatGPT, Claude, Gemini and Copilot.`, 'Free tool', 'AI prompt library', `${all.length} copy-ready prompts, sorted by job. Fill in the [brackets], paste into ChatGPT, Claude, Gemini or Copilot, and check the answer before you use it.`) + `
-<div class="toolbar"><input id="pq" type="search" placeholder="Search prompts, e.g. invoice, lesson, CV" aria-label="Search prompts"><div class="chips">${['All'].concat(jobs).map((j, i) => `<button type="button" class="chip${i ? '' : ' on'}" data-j="${i ? e(j) : ''}" aria-pressed="${i ? 'false' : 'true'}">${e(j)}</button>`).join('')}</div></div>
+<div class="toolbar"><input id="pq" type="search" placeholder="Search prompts, e.g. invoice, lesson, CV" aria-label="Search prompts"><select id="pj" aria-label="Filter by job"><option value="">All jobs (${all.length})</option>${jobs.map(j => `<option value="${e(j)}">${e(j)} (${all.filter(x => x.job === j).length})</option>`).join('')}</select></div>
 <p class="meta" id="pcount" aria-live="polite"></p><div class="pgrid">${all.map(pcard).join('')}</div>
 <div class="callout info" style="margin:30px 0 70px;max-width:760px"><strong>Keep it safe.</strong> Don't paste passwords, card numbers or other people's private details into any AI tool, and check facts, figures and laws yourself before you use an answer.</div></main>
 <script>{const q=document.getElementById('pq'),cs=[...document.querySelectorAll('.pcard')],n=document.getElementById('pcount');let j='';
 function run(){const t=q.value.toLowerCase().trim();let k=0;cs.forEach(c=>{const ok=(!j||c.dataset.job===j)&&(!t||t.split(/\\s+/).every(w=>c.dataset.q.includes(w)));c.hidden=!ok;if(ok)k++});n.textContent=k+' prompt'+(k===1?'':'s')}
-document.querySelectorAll('.chips .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chips .chip').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');j=b.dataset.j;run()}));q.addEventListener('input',run);run()}</script>` + footer()));
+document.getElementById('pj').addEventListener('change',ev=>{j=ev.target.value;run()});q.addEventListener('input',run);run()}</script>` + footer()));
   // formulas
   const fx = JSON.parse(fs.readFileSync('content/formulas.json', 'utf8'));
   const fxPosts = pickBlocks('formula').map(({ text, post }) => ({ task: post.title, keys: post.title.toLowerCase(), formula: text, explain: '', works: '', post }));
