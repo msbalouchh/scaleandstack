@@ -180,4 +180,4 @@ Microsoft says it permanently deletes the duplicate data and suggests copying th
 
 Run the check just before each payment run, while the money is still yours.
 
-New to these formulas? Our [COUNTIFS guide](/countifs-excel) has six examples and a practice file, and [SUMIFS](/sumifs-excel) will total what you've paid each supplier.
+New to these formulas? Our [COUNTIFS guide](/countifs-excel) has six examples and a practice file, and [SUMIFS](/sumifs-excel) will total what you've paid each supplier. To see who still owes you, build an [accounts receivable aging report](/accounts-receivable-aging-report-excel).
