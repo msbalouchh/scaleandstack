@@ -86,6 +86,8 @@ Put this simple process in place and follow it every time, however small the bus
 | Invoice for an unknown service | Don't pay. Check with whoever would have ordered it |
 | Email from the boss asking for a quick transfer | Confirm by phone or in person, not by replying |
 
+Some fake bills are copies of real ones: the same supplier, amount and invoice number, sometimes with one letter added or new bank details. Before each payment run, check your list for repeats. Our guide to [finding duplicate invoices in Excel](/find-duplicate-invoices-excel) has the formulas and a free checker file.
+
 ## How to protect your email and payments
 
 Most of these scams start in email, so locking it down cuts the risk.
