@@ -14,7 +14,11 @@
       "mark": "AI",
       "dek": "Which AI tools to use for your job, how to set them up, and what to never hand over. Sourced, priced and dated.",
       "seoTitle": "AI at work: tools and workflows by job | Scale & Stack",
-      "seoDescription": "Which AI tools fit your job, how to set them up and what never to hand over. Guides by role, with prices, sources and the date we checked."
+      "seoDescription": "Which AI tools fit your job, how to set them up and what never to hand over. Guides by role, with prices, sources and the date we checked.",
+      "guide": [
+        "AI tools can save real time at work, but the right one depends on your job, and some information should never go into one. This section covers which tools fit which roles, how to set them up and what to keep out.",
+        "Start with <a href=\"/ai-toolkit-for-every-job\">the AI toolkit for every job</a>, which suggests tools by role. <a href=\"/claude-quick-write\">Claude Quick Write</a> explains one feature step by step, and the free <a href=\"/ai-prompts\">AI prompt library</a> has prompts ready to copy for your job."
+      ]
     },
     {
       "slug": "ai-tech",
@@ -50,7 +54,11 @@
       "mark": "Fix",
       "dek": "Step-by-step fixes for the app, software and website problems people search for.",
       "seoTitle": "Quick fixes for apps and software | Scale & Stack",
-      "seoDescription": "Step-by-step fixes for common app, email and spreadsheet problems, in the order to try them, with a warning when a step can delete something."
+      "seoDescription": "Step-by-step fixes for common app, email and spreadsheet problems, in the order to try them, with a warning when a step can delete something.",
+      "guide": [
+        "These are step-by-step fixes for problems people search for, in the order to try them: the quickest checks first, then the bigger changes. Each guide says when to stop and get help.",
+        "For spreadsheets, see <a href=\"/excel-spill-error-fix\">how to fix the #SPILL! error in Excel</a>. For email, <a href=\"/gmail-not-syncing\">Gmail not syncing</a> covers phones and computers. When a browser has a security flaw, <a href=\"/update-chrome-critical-flaw-december-2026\">how to update Chrome</a> shows how to check you're protected."
+      ]
     },
     {
       "slug": "marketing",
@@ -62,7 +70,11 @@
       "mark": "SEO",
       "dek": "SEO, social media, email and ads for small teams, with the tools compared.",
       "seoTitle": "Marketing guides for small teams | Scale & Stack",
-      "seoDescription": "SEO, social media, email and advertising guides for small teams: what to do first, what it costs and how to tell whether it is working."
+      "seoDescription": "SEO, social media, email and advertising guides for small teams: what to do first, what it costs and how to tell whether it is working.",
+      "guide": [
+        "Marketing for a small team means doing a few things well rather than everything at once. This section starts with search, because a page that Google doesn't know about can't bring in a single visitor.",
+        "Read <a href=\"/get-website-indexed-by-google\">how to get your website indexed by Google</a> first. It covers Search Console, sitemaps and the reasons a page stays out of the index. For selling online, the <a href=\"/product-page-checklist\">product page checklist</a> in E-commerce shows what a page needs before you spend on ads."
+      ]
     },
     {
       "slug": "earn-online",
@@ -74,7 +86,11 @@
       "mark": "£$€",
       "dek": "How ads, affiliates, YouTube and freelancing really pay, and the rules that decide it.",
       "seoTitle": "Earn online: ads, YouTube, freelancing | Scale & Stack",
-      "seoDescription": "How ads, affiliate links, YouTube and freelancing pay, the rules that decide whether you qualify, and what to check before you start."
+      "seoDescription": "How ads, affiliate links, YouTube and freelancing pay, the rules that decide whether you qualify, and what to check before you start.",
+      "guide": [
+        "Ads, YouTube and affiliate links can all pay, but each platform has rules that decide whether you qualify and when you get paid. The guides here read those rules from the platforms' own pages, so you know what's required before you apply.",
+        "Start with <a href=\"/adsense-approval-requirements\">AdSense approval requirements</a> for a website, or <a href=\"/youtube-partner-programme-requirements\">YouTube Partner Programme requirements</a> for a channel. Already approved? <a href=\"/adsense-paypal-hyperwallet\">Getting AdSense paid through PayPal and Hyperwallet</a> explains the payment options."
+      ]
     },
     {
       "slug": "business",
@@ -86,7 +102,11 @@
       "mark": "Grow",
       "dek": "Business ideas, finding customers and growing without guesswork.",
       "seoTitle": "Business growth guides | Scale & Stack",
-      "seoDescription": "Pricing, finding customers and growing a small business, with worked numbers and free templates you can copy for your own business."
+      "seoDescription": "Pricing, finding customers and growing a small business, with worked numbers and free templates you can copy for your own business.",
+      "guide": [
+        "Growing a small business is mostly about two things: finding people who will pay, and charging enough to make the work worth doing. The guides here use worked numbers so you can test them on your own business.",
+        "<a href=\"/find-first-customers\">Find your first customers</a> covers where they usually come from and how to reach them. <a href=\"/how-to-raise-prices\">How to raise your prices</a> explains how to put prices up without losing good customers. To work out a rate from scratch, use the <a href=\"/freelance-rate-calculator\">freelance rate calculator</a>."
+      ]
     },
     {
       "slug": "startups",
@@ -98,7 +118,11 @@
       "mark": "!",
       "dek": "Validating ideas, funding choices and the risks founders notice too late.",
       "seoTitle": "Startup guides: ideas and risks | Scale & Stack",
-      "seoDescription": "How to test a startup idea before you spend money, compare funding choices and spot the risks that founders often notice too late."
+      "seoDescription": "How to test a startup idea before you spend money, compare funding choices and spot the risks that founders often notice too late.",
+      "guide": [
+        "Most new businesses fail for reasons that could have been spotted early: nobody wanted to pay, the costs were higher than planned, or the founder ran out of money first. This section is about finding those problems before you spend much.",
+        "Start with <a href=\"/validate-startup-idea\">how to test a startup idea</a>, which shows cheap ways to check demand before you build anything. Once customers start to arrive, <a href=\"/find-first-customers\">finding your first customers</a> and <a href=\"/how-to-raise-prices\">how to raise your prices</a> in Business & Growth are the next steps."
+      ]
     },
     {
       "slug": "security",
@@ -110,7 +134,11 @@
       "mark": "2FA",
       "dek": "Scams, passwords and account safety for people and small businesses.",
       "seoTitle": "Scams and account security guides | Scale & Stack",
-      "seoDescription": "How to spot fake invoices and other scams, protect your accounts and act quickly if something goes wrong. For people and small businesses."
+      "seoDescription": "How to spot fake invoices and other scams, protect your accounts and act quickly if something goes wrong. For people and small businesses.",
+      "guide": [
+        "Most attacks on small businesses aren't clever hacks. They are fake invoices, emails pretending to be your boss or supplier, and stolen passwords. The guides here show how each one works and what to do in the first hour if it happens to you.",
+        "Start with <a href=\"/two-step-verification-guide\">turning on two-step verification</a>, the single change that stops most account takeovers. Then read <a href=\"/fake-invoice-scam\">how to spot a fake invoice</a> and <a href=\"/business-email-compromise\">business email compromise</a>, and use the free <a href=\"/find-duplicate-invoices-excel\">duplicate invoice checker</a> to catch double payments."
+      ]
     },
     {
       "slug": "ecommerce",
@@ -122,7 +150,11 @@
       "mark": "Shop",
       "dek": "Selling online: platforms, payments and product pages that convert.",
       "seoTitle": "E-commerce guides: fees and shops | Scale & Stack",
-      "seoDescription": "Selling online explained: marketplace fees, shop platforms, payments and product pages, with worked examples and the date each fee was checked."
+      "seoDescription": "Selling online explained: marketplace fees, shop platforms, payments and product pages, with worked examples and the date each fee was checked.",
+      "guide": [
+        "Selling online means picking where to sell, knowing what each platform takes in fees and following its rules. The guides here work through those costs and rules from the platforms' own pages.",
+        "<a href=\"/amazon-fba-fees-2027\">Amazon FBA fees for 2027</a> shows what Amazon charges and comes with a calculator. Selling on Etsy? <a href=\"/etsy-ai-terms-december-2026\">Etsy's AI terms</a> explains what changed. Before you send people to a listing, check it against the <a href=\"/product-page-checklist\">product page checklist</a>, and print stock labels with the free <a href=\"/barcode-label-maker\">barcode label maker</a>."
+      ]
     }
   ],
   "description": "Independent, plain-English guides to AI tools for work, Excel and Google Sheets, quick tech fixes, marketing, earning online, business growth, startups, online security and e-commerce.",
