@@ -1,94 +1,171 @@
 {
  "slug": "claude-quick-write",
  "section": "ai-at-work",
- "kicker": "News",
- "title": "Claude Quick Write: dictate into almost any app, with a privacy checklist first",
- "seoTitle": "Claude Quick Write: setup and privacy",
- "description": "Claude Quick Write lets you dictate and rewrite text in most desktop apps. It's in beta, free plan included. Setup, keys, limits and what gets sent or stored.",
- "standfirst": "Hold a key, speak, and the words land where your cursor is. Before you switch it on for client work, know what leaves your computer.",
+ "kicker": "How-to",
+ "title": "Claude Quick Write: how to use it, keys, limits and privacy",
+ "seoTitle": "How to Use Claude Quick Write: Setup, Keys, Privacy",
+ "description": "How to use Claude Quick Write: turn on Dictate anywhere, hold Right Command or Right Ctrl and speak. Plans, keys, limits, fixes and what gets stored.",
+ "standfirst": "Hold a key, speak, and the words land where your cursor is. Here is how to switch it on, which keys do what, and what leaves your computer.",
  "time": "20:46",
  "image": "https://images.unsplash.com/photo-1534430071631-854ff55eec78",
  "imageAlt": "A cup of coffee, laptop and red earphones on a wooden table",
  "imageCredit": "https://unsplash.com/photos/cup-of-coffee-laptop-computer-and-red-earphones-plugged-in-laptop-on-brown-wooden-table-W6q15ddqqJo",
  "takeaways": [
-  "Quick Write is in beta on Claude's Free, Pro, Max and Ultra plans, in the desktop app for Mac, Windows and Linux (X11).",
-  "Hold Right Command on a Mac, or Right Ctrl on Windows and Linux, and speak. Dictation stops after two minutes.",
-  "Audio isn't stored, but text can be, if Claude cleans it up or works on it.",
-  "It isn't listed for Team or Enterprise plans, so check with your employer before you use a personal account for work."
+  "Quick Write is a beta feature of the Claude desktop app (Mac, Windows, Linux with X11) on the Free, Pro, Max and Ultra plans. It isn't on Team or Enterprise yet.",
+  "Turn it on in Settings > Desktop app > Quick write > Dictate anywhere, then hold Right Command (Mac) or Right Ctrl (Windows, Linux) and speak.",
+  "Clean up dictation is on by default, and cleaned-up text is stored. Turn it off if you want your exact words and less kept.",
+  "If you can't find it in Settings, check your plan, update the app, or ask whoever manages your computer."
  ],
  "faq": [
   {
-   "q": "Is Claude Quick Write free?",
-   "a": "Yes, it's in beta on the Free plan as well as Pro, Max and Ultra. You need Claude Desktop version 19.28495.0 or later."
+   "q": "How do I use Quick Write in Claude?",
+   "a": "Update Claude Desktop, go to Settings > Desktop app and turn on Dictate anywhere under Quick write. Click where you want to type, hold Right Command on a Mac or Right Ctrl on Windows and Linux, speak, then let go."
   },
   {
-   "q": "Does Claude Quick Write work on a phone?",
-   "a": "The help page covers the desktop app only: macOS 14 or later, Windows, and Linux with X11."
+   "q": "Is Claude Quick Write free?",
+   "a": "Yes. Anthropic lists it in beta on the Free plan as well as Pro, Max and Ultra. You need Claude Desktop version 19.28495.0 or later."
+  },
+  {
+   "q": "Does Claude Quick Write work on a phone or on Team plans?",
+   "a": "No. It is a desktop app feature for macOS 14 or later, Windows and Linux with X11. Anthropic says it isn't on Team or Enterprise plans yet."
   },
   {
    "q": "Does Anthropic train its models on my dictation?",
-   "a": "Anthropic says quick write requests and dictation aren't used for training unless they're flagged for a safety review, whatever your model-improvement setting is."
+   "a": "Anthropic says quick write requests and dictation aren't used for training, whatever your model-improvement setting is, unless they are flagged for a safety review."
   },
   {
-   "q": "Why does nothing happen when I hold the key?",
-   "a": "Hold it a little longer without pressing other keys. Then check that 'Dictate anywhere' is on, the microphone is allowed and you're online."
+   "q": "Why is Quick Write not showing in my settings?",
+   "a": "Anthropic's help page says to check your plan, update Claude Desktop, and ask whether your computer is managed. On a managed computer an admin may need to allow it."
   }
  ],
  "sources": [
   {
-   "name": "Anthropic Help Center: use quick write in Claude Desktop",
+   "name": "Anthropic Help Center: Use quick write in Claude Desktop",
    "url": "https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop"
   },
   {
-   "name": "MacRumors: Claude gains Quick Write dictation (17 December 2026)",
-   "url": "https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/"
+   "name": "Claude changelog: Dictate with quick write (17 December 2026)",
+   "url": "https://claude.com/changelog/dictate-with-quick-write"
+  },
+  {
+   "name": "Claude: Talk instead of type with Claude in more apps and languages (17 December 2026)",
+   "url": "https://claude.com/resources/articles/talk-instead-of-type"
+  },
+  {
+   "name": "Claude changelog: More voice and dictation languages (17 December 2026)",
+   "url": "https://claude.com/changelog/more-voice-and-dictation-languages"
   }
  ],
  "date": "2026-12-18",
- "updated": "2026-12-22",
- "checked": "2026-12-22"
+ "updated": "2026-12-24",
+ "checked": "2026-12-24"
 }
 ---
-**Claude Quick Write** lets you hold a key, speak, and have the text appear in almost any desktop app. It can also rewrite text you select or draft something from a short request. Anthropic [released it in beta on 17 December 2026](https://www.macrumors.com/2026/12/17/anthropic-claude-quick-write/) for the Free, Pro, Max and Ultra plans.
+**Claude Quick Write** is a beta feature of the Claude desktop app that types your speech wherever your cursor is, in almost any app. To use it, open **Settings > Desktop app**, turn on **Dictate anywhere** under Quick write, then hold **Right Command** (Mac) or **Right Ctrl** (Windows, Linux) and speak. It's on the Free, Pro, Max and Ultra plans.
 
-You need the Claude desktop app, and it works on Mac, Windows and some Linux systems.
+Other keys ask Claude to draft a reply, or to rewrite text you have selected. Anthropic [announced it on 17 December 2026](https://claude.com/changelog/dictate-with-quick-write).
 
-It's handy for long emails and notes. It also means speech and sometimes text go to an outside company, so this guide puts the privacy check before the setup.
-
-*Disclosure: Claude, the product in this article, also helped to write it. We haven't tested Quick Write ourselves. The setup steps, keys and limits come from [Anthropic's help page](https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop), checked on 22 December 2026, and we don't rank it against rivals here.*
+*Disclosure: Claude, the product in this article, also helped to write it. We haven't tested Quick Write ourselves. Every step, key and limit below comes from [Anthropic's help page](https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop) and announcement, checked on 24 December 2026. We don't rank it against rivals here.*
 
 ## Who can use Claude Quick Write?
 
-Anyone on a Free, Pro, Max or Ultra plan who has an up-to-date Claude desktop app on Mac, Windows or Linux with X11.
+Anyone on a Free, Pro, Max or Ultra plan with an up-to-date Claude desktop app. Anthropic says it [isn't on Team or Enterprise yet](https://claude.com/resources/articles/talk-instead-of-type).
 
 | What | Requirement |
 |---|---|
-| Plan | Free, Pro, Max or Ultra (beta). Team and Enterprise aren't listed |
-| App version | Claude Desktop 19.28495.0 or later |
+| Plan | Free, Pro, Max or Ultra (beta). Not on Team or Enterprise yet |
+| App | Claude Desktop 19.28495.0 or later |
 | Mac | macOS 14 or later |
 | Windows | Supported |
 | Linux | X11 only. Wayland isn't supported |
+| Phone, tablet, web | Not covered. It's a desktop app feature |
+| Work computer | If IT manages it, an admin may need to allow it |
+| Connection | You must be online |
+
+Anthropic's pages don't list any country limits for Quick Write. They also don't say which languages it understands. Dictation in languages other than English is in beta, according to the [languages update](https://claude.com/changelog/more-voice-and-dictation-languages).
+
+## How to use Quick Write in Claude, step by step
+
+1. **Update the app.** Download or update Claude Desktop to version 19.28495.0 or later.
+2. **Open the setting.** Go to **Settings**, then **Desktop app**. In the older layout it's under **Settings > System**, in the "This computer" part.
+3. **Switch it on.** Under **Quick write**, turn on **Dictate anywhere**.
+4. **Read the notice.** It explains what gets sent. Select **Got it**.
+5. **Give permission (Mac).** Allow **Accessibility** and **Microphone** access when macOS asks.
+6. **Click where you want the text.** An email, a document, a chat box or a form field.
+7. **Hold the key and speak.** Right Command on a Mac, Right Ctrl on Windows and Linux. Let go when you're done. Press **Esc** to cancel.
+8. **Check the result.** Anthropic warns that Claude can make mistakes, and that text on your screen can steer it.
+
+If there's nowhere to type, the dictated text goes to your clipboard instead, so you can paste it.
+
+## Which keys do you press?
+
+| Action | Mac | Windows and Linux |
+|---|---|---|
+| Dictate (your words, typed) | Hold Right Command | Hold Right Ctrl |
+| Speak a request, such as "reply that Thursday works" | Hold Right Command + Right Option | Hold Right Ctrl + Right Shift |
+| Type a request | Hold Right Option | Hold Right Alt |
+| Cancel | Esc | Esc |
+
+You can change any key, or switch it off, in the Quick write settings. On many keyboards outside the US, Right Alt is the **AltGr** key you use for symbols such as @ or €. If that clashes, change the "type a request" key.
+
+## How do you rewrite or draft text with it?
+
+Select text first, then use one of the request keys and say or type what you want, such as "make this shorter" or "make this friendlier". Claude replaces the selection or answers about it.
+
+Short new text is usually typed straight in. Longer results show a preview or an answer card first. These requests don't appear in your chat history, but they do count towards your plan's usage limits.
+
+If nothing is selected, Claude may ask to read the text in your window. It only does this if you agree, and you can choose **Always** or **Never** for an app or site. Anthropic says Quick Write takes no screenshots.
+
+## Which settings should you change first?
+
+- **Clean up dictation.** It's **on by default**. It tidies self-corrections, so "meet at 3, actually 4" becomes "meet at 4". Turn it off to get your exact words. When it's on, the dictated text is sent and stored.
+- **Words to recognize.** Add names and product terms. Up to 30 are sent each time you hold the key.
+- **Never type into.** Add your banking, password and client apps.
+- **Model.** You can choose which Claude model handles requests.
+
+These settings are stored on your computer and shared by every Claude account in the same computer user profile.
 
 ## What gets sent, and what gets stored?
 
-Your voice is sent to Anthropic but isn't stored. Dictated text is stored if you turn on clean-up or ask Claude to work on it, according to [Anthropic's help page](https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop). Read this table before you dictate anything about a client.
+Your voice is sent to Anthropic but isn't stored. Text is stored when clean-up is on or when you ask Claude to work on it, according to [Anthropic's help page](https://support.claude.com/en/articles/18981055-use-quick-write-in-claude-desktop).
 
 | Data | Sent to Anthropic? | Stored? |
 |---|---|---|
 | Your voice, and voices near you | Yes, after you hold the key for 0.7 seconds | No |
-| Dictated text, clean-up **off** | It comes from your audio | Not unless you ask Claude to work on it |
-| Dictated text, clean-up **on** | Yes | Yes, until you delete it |
+| Dictated text, clean-up **off** | Comes from your audio | Not unless you ask Claude to work on it |
+| Dictated text, clean-up **on** (default) | Yes, with your Words to recognize and the type of app | Yes, until you delete it |
 | Text you select, then ask about | Yes | Yes, in your quick write list |
 | Other text in the window | Only if you allow it | Not kept in the quick write list |
-| What you type on the keyboard | It checks which key you press | No |
+| Clipboard content and images | Not stated | Not kept in the quick write list |
 
-Anthropic says full records may be kept for a limited time even after you delete them, and safety-flagged requests for longer. It says dictation isn't used to train models unless it is flagged for a safety review.
+Anthropic says a full record may be kept for a limited time after you delete it, cancelled requests may be saved, and safety-flagged items may be kept longer. Dictation isn't used to train models unless it's flagged for a safety review. To see or delete your history, go to **Settings > Privacy > Your data > Quick write > Manage**.
 
-It doesn't type into password managers, secure fields or terminals.
+## Where doesn't Quick Write work?
+
+- Terminals, password managers, secure fields and fields that aren't for text.
+- Apps you've put on the "never type into" list.
+- Previews and embedded pages. In Claude artifacts and incognito chats, only plain dictation works.
+- **Code editors:** multi-line text comes with a Copy button instead.
+- **Google Docs:** paste the text you want changed into Claude's typing field.
+- **Formatting:** rewritten text is plain, so bold and links in the selection are lost. Don't use it on a finished, formatted document.
+- **Time:** dictation stops on its own after two minutes.
+
+## Quick Write not showing or not working?
+
+These are the checks on Anthropic's help page.
+
+| Problem | What to check |
+|---|---|
+| Quick write isn't in Settings | Your plan (Free, Pro, Max or Ultra), that Claude Desktop is up to date, and whether your computer is managed by an employer |
+| Nothing happens when you hold the key | Hold it a little longer without pressing other keys |
+| Still nothing | Dictate anywhere is on, the key isn't set to Off, microphone access is allowed, and you're online |
+| You're on Linux | It needs X11. Wayland isn't supported |
+
+Don't confuse it with **quick entry**, the Mac shortcut that starts a new Claude chat from anywhere. Quick Write types at your cursor and doesn't start a chat.
 
 ## Should you use it for this job?
 
-Use it for your own notes and routine emails. Don't use a personal plan for confidential, health, legal, HR or customer information.
+Use it for your own notes and routine emails. Think twice before using a personal plan for client or sensitive work.
 
 | What you're writing | Our advice |
 |---|---|
@@ -97,34 +174,6 @@ Use it for your own notes and routine emails. Don't use a personal plan for conf
 | Health, legal, HR or customer records | Don't use a personal plan for this. Ask your employer what is approved |
 | Anything said in a shared office or on a call | Avoid. Nearby voices are sent too |
 | Contracts and prices | Dictate if you like, then check every number by eye |
-
-## How do you set it up?
-
-1. Update the Claude desktop app and open **Settings**, then **Desktop app**. In the older layout, look under **System**.
-2. Under **Quick write**, turn on **Dictate anywhere**.
-3. Read the notice about what gets sent, then select **Got it**.
-4. On a Mac, allow **Accessibility** and **Microphone** when asked.
-5. Add your bank, password and client apps to the list of apps Claude should **never type into**.
-6. Add names and product terms to **Words to recognize**. Up to 30 are sent each time.
-7. Decide on **Clean up dictation**. Leave it off if you don't want dictated text stored.
-
-## Which keys do you press?
-
-| Action | Mac | Windows and Linux |
-|---|---|---|
-| Dictate | Hold Right Command | Hold Right Ctrl |
-| Speak a request | Hold Right Command + Right Option | Hold Right Ctrl + Right Shift |
-| Type a request | Hold Right Option | Hold Right Alt |
-| Cancel | Esc | Esc |
-
-On many keyboards outside the US, Right Alt is **AltGr**, the key for symbols such as @ or €. If that clashes, change or switch off the key in the Quick write settings.
-
-## What are the limits?
-
-- **Two minutes at a time.** Dictation then stops. At a normal speaking pace of about 130 words a minute, that's roughly 260 words, or one long email.
-- **Plain text only.** If you rewrite selected text, bold and links are lost. Don't use it on a finished, formatted document.
-- **Google Docs needs an extra step.** Paste the text you want changed into Claude's typing field.
-- **You must be online.**
 
 ## Three requests worth saving
 

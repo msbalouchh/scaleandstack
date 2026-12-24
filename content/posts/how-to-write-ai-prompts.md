@@ -92,6 +92,8 @@ The first answer is a draft. Reply with specific changes:
 
 Specific feedback gets a better second draft than rewriting the whole prompt from the start.
 
+You can also give this kind of feedback by voice: our step-by-step guide on [how to use Claude Quick Write](/claude-quick-write) shows how to select text in another app and ask Claude to shorten or rewrite it.
+
 The same habits apply when an AI acts on your computer rather than just chatting; our news piece on [Gemini computer use going free](/gemini-computer-use-free) covers the safety settings to check.
 
 ## Prompts you can copy
