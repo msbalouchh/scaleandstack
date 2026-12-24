@@ -100,7 +100,7 @@ Clear delivery and returns information builds trust and reduces disputes. Hiding
 
 ## Search
 
-15. **Product information search engines can read**: a clear title, price, availability and reviews in the page text. Google's documentation on product structured data explains how shops can mark up these details so they can appear in search results. Most shop platforms add this for you; check that it is switched on.
+15. **Product information search engines can read**: a clear title, price, availability and reviews in the page text. Google's documentation on product structured data explains how shops can mark up these details so they can appear in search results. Most shop platforms add this for you; check that it is switched on. If you also sell in person, the same product codes can go on your stock labels: here is [how to print barcode labels from Excel](/print-barcode-labels-from-excel).
 
 ## What is a better product page worth?
 
