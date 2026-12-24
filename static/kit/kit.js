@@ -223,7 +223,7 @@ const keep = rec => { const l = docs().filter(d => d.id !== rec.id); l.unshift(r
 const nextNo = (tool, prefix) => { const n = docs().filter(d => d.tool === tool).map(d => parseInt((String(d.no).match(/(\d+)\D*$/) || [])[1]) || 0); return prefix + String(Math.max(0, ...n) + 1).padStart(3, '0'); };
 const NAMES = { invoice: 'Invoice', quote: 'Quote', receipt: 'Receipt', po: 'Purchase order', timesheet: 'Timesheet', rota: 'Schedule', prices: 'Price list', labels: 'Labels', qr: 'QR code' };
 const PAGES = { invoice: 'invoice-generator', quote: 'quote-generator', receipt: 'receipt-maker', po: 'purchase-order-generator', timesheet: 'timesheet-calculator', rota: 'work-schedule-maker', prices: 'price-list-maker', labels: 'barcode-label-maker', qr: 'qr-code-generator' };
-const open = (tool, data) => { store.set('draft:' + tool, data); location.href = PAGES[tool] + '.html'; };
+const open = (tool, data) => { store.set('draft:' + tool, data); location.href = '/' + PAGES[tool]; };
 function savedPanel(tool, reopen) {
   const box = h('details', { class: 'kg kfold ksaved' });
   const paint = () => {

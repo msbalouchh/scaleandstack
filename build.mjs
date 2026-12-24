@@ -109,8 +109,9 @@ for (const p of posts) for (const m of p.raw.matchAll(/\]\(\/([a-z0-9-]+)\)/g)) 
 }
 
 // ---------- helpers ----------
-const href = slug => slug === '' ? 'index.html' : slug + '.html';
-const fixLinks = html => html.replace(/href="\/([a-z0-9-]+)"/g, (m, s) => `href="${href(s)}"`);
+const href = slug => slug === '' ? '/' : '/' + slug;
+// Internal links use clean addresses (/slug). vercel.json has cleanUrls, so a slug.html link would be redirected.
+const fixLinks = html => html.replace(/href="([a-z0-9-]+)\.html(#[^"]*)?"/g, (m, s, h) => `href="${s === 'index' ? '/' : '/' + s}${h || ''}"`);
 const img = (p, w, eager, cls = '') => {
   const u = p.image;
   return `<img class="${cls}" src="${u}?auto=format&fit=crop&w=${w}&q=70" srcset="${u}?auto=format&fit=crop&w=${Math.round(w / 2)}&q=70 ${Math.round(w / 2)}w, ${u}?auto=format&fit=crop&w=${w}&q=70 ${w}w, ${u}?auto=format&fit=crop&w=${w * 2}&q=60 ${w * 2}w" sizes="(max-width: 900px) 100vw, ${w}px" alt="${e(p.imageAlt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="${w}" height="${Math.round(w * 2 / 3)}">`;
@@ -126,7 +127,7 @@ const svgX = c => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" s
 const liveSections = site.sections.filter(s => posts.some(p => p.section === s.slug));
 const AUTHOR = site.author;
 
-function head({ title, desc, canonical, image, type = 'website', schema = [] }) {
+function head({ title, desc, canonical, image, type = 'website', schema = [], hero }) {
   const url = `${site.url}/${canonical}`;
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${e(title)}</title><meta name="description" content="${e(desc)}">${site.prelaunch ? '\n<meta name="robots" content="noindex,nofollow">' : '\n<meta name="robots" content="index,follow,max-image-preview:large">'}
@@ -134,7 +135,7 @@ function head({ title, desc, canonical, image, type = 'website', schema = [] }) 
 <meta property="og:image" content="${image || posts[0].image}?auto=format&fit=crop&w=1200&h=630&q=70"><meta name="twitter:card" content="summary_large_image">
 <meta name="msvalidate.01" content="D9CB40E837AEFCDFA792D2C12A683DAE"><meta name="theme-color" content="#111110"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${e(site.name)}" href="rss.xml">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com"><link rel="stylesheet" href="styles.css">
+<link rel="preconnect" href="https://images.unsplash.com">${hero ? `<link rel="preload" as="image" href="${hero}?auto=format&fit=crop&w=1400&q=70" imagesrcset="${hero}?auto=format&fit=crop&w=700&q=70 700w, ${hero}?auto=format&fit=crop&w=1400&q=70 1400w, ${hero}?auto=format&fit=crop&w=2800&q=60 2800w" imagesizes="(max-width: 900px) 100vw, 1400px" fetchpriority="high">` : ''}<link rel="stylesheet" href="styles.css">
 ${site.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsense}" crossorigin="anonymous"></script>` : ''}
 ${schema.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('')}
 </head><body id="top">`;
@@ -236,7 +237,9 @@ for (const p of posts) {
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' }, { '@type': 'ListItem', position: 2, name: sec.name, item: `${site.url}/${sec.slug}` }, { '@type': 'ListItem', position: 3, name: p.title, item: url }] }
   ];
   if (p.faq?.length) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
-  const html = head({ title: `${p.seoTitle || p.title} | ${site.name}`, desc: p.description, canonical: p.slug, image: p.image, type: 'article', schema }) + `<div class="progress" aria-hidden="true"></div>${bar(p.section)}
+  const t = p.seoTitle || p.title;
+  // Google shows about 60 characters, so long titles go without the site name
+  const html = head({ title: (t + ' | ' + site.name).length <= 62 ? `${t} | ${site.name}` : t, desc: p.description, canonical: p.slug, image: p.image, type: 'article', schema, hero: p.image }) + `<div class="progress" aria-hidden="true"></div>${bar(p.section)}
 <div class="wrap"><nav class="crumbs meta" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="${href(sec.slug)}">${e(sec.name)}</a></nav>
 <div class="ahead"><span class="k">${e(kicker(p))}</span><h1 class="h">${e(p.title)}</h1><p class="standfirst">${e(p.standfirst || p.description)}</p>
 <div class="byline"><span class="avatar" aria-hidden="true">${e(AUTHOR.initials)}</span><span style="display:flex;flex-direction:column;gap:3px"><a href="about.html" style="font:600 14px/1 var(--sans)">By ${e(AUTHOR.name)}</a><span class="meta">${e(AUTHOR.role)}</span></span><span class="meta" style="margin-left:auto">${p.updated ? 'Updated' : 'Published'} ${fmt(p.updated || p.date)} · ${p.read}</span><span class="badge">Checked against official sources</span></div>
@@ -296,7 +299,7 @@ for (const f of fs.readdirSync('content/pages')) {
   const m = JSON.parse(raw.slice(0, cut));
   page(f.replace('.md', ''), m.title, m.description, raw.slice(cut + 5));
 }
-write('404.html', head({ title: `Page not found | ${site.name}`, desc: 'Page not found', canonical: '404' }) + bar('') + `<main class="wrap" style="padding:80px 32px"><span class="k">Error 404</span><h1 class="h" style="font-size:56px;margin:12px 0">That page is not here.</h1><p class="dek">It may have moved. Try the search, or start from the <a href="/" style="color:var(--red);text-decoration:underline">homepage</a>.</p></main>` + footer().replace(/(href|src)="(?!https?:|#|\/)([^"]+)"/g, '$1="/$2"'));
+write('404.html', fixLinks(head({ title: `Page not found | ${site.name}`, desc: 'Page not found', canonical: '404' }) + bar('') + `<main class="wrap" style="padding:80px 32px"><span class="k">Error 404</span><h1 class="h" style="font-size:56px;margin:12px 0">That page is not here.</h1><p class="dek">It may have moved. Try the search, or start from the <a href="/" style="color:var(--red);text-decoration:underline">homepage</a>.</p></main>` + footer()).replace(/(href|src)="(?!https?:|#|\/)([^"]+)"/g, '$1="/$2"'));
 
 // FREE TOOLS
 {
