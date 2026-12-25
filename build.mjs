@@ -163,7 +163,7 @@ const footer = () => {
 <div><span class="k">More</span>${liveSections.slice(half).map(s => `<a href="${href(s.slug)}">${e(s.name)}</a>`).join('')}</div>
 <div><span class="k">About</span><a href="about.html">About us</a><a href="editorial-policy.html">Editorial policy and how we test</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy policy</a><a href="cookies.html">Cookie policy</a><a href="cookies.html" data-cookie-settings>Cookie settings</a><a href="rss.xml">RSS feed</a><a href="brand.html">Logo and brand</a></div>
 </div><div class="wrap fbase"><span>© ${BUILD_DATE.slice(0, 4)} ${e(site.name)}. General information only, not professional advice. We may earn from ads and some links; it never changes what we recommend.</span><a href="#top">Back to top ↑</a></div></footer>
-${overlays()}<script src="main.js" defer></script><script src="cookies.js" defer data-mode="${site.adsense ? 'choice' : 'notice'}" data-policy="cookies.html" data-bg="var(--paper)" data-ink="var(--ink)" data-line="var(--line)"></script><script defer src="/_vercel/insights/script.js"></script></body></html>`;
+${overlays()}<script src="main.js" defer></script><script src="cookies.js" defer data-mode="${site.adsense ? 'choice' : 'notice'}" data-policy="/cookies" data-bg="var(--paper)" data-ink="var(--ink)" data-line="var(--line)"></script><script defer src="/_vercel/insights/script.js"></script></body></html>`;
 };
 const write = (name, html) => fs.writeFileSync(path.join(OUT, name), html);
 const kicker = p => `${secBy[p.section].short}${p.kicker ? ' · ' + p.kicker : ''}`;
