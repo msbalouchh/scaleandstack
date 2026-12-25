@@ -1,6 +1,6 @@
-{"title":"Privacy and cookies","description":"What information Scale & Stack collects, how it is used, and the choices you have."}
+{"title":"Privacy policy","description":"What information Scale & Stack collects, how it is used, and the choices you have."}
 ---
-This policy explains what happens to your information when you visit Scale & Stack. Last updated: 22 December 2026.
+This policy explains what happens to your information when you visit Scale & Stack. Last updated: 25 December 2026.
 
 ## What we collect
 
@@ -19,7 +19,7 @@ If we show advertising in future, for example through Google AdSense, Google and
 
 ## Your choices
 
-You can clear local storage and block cookies in your browser settings. The site works without them.
+You can clear local storage and block cookies in your browser settings. The site works without them. Our [cookie policy](cookies.html) lists everything we save and how to clear it.
 
 ## Changes to this policy
 

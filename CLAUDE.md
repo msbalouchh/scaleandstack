@@ -67,3 +67,8 @@ gives it. email: empty until the owner gives a contact address (then add it to t
 - Nine generators plus the /business-kit hub. Page text: content/kit.mjs. Behaviour: static/kit/kit.js (one file, one shared page model drawn as screen, PDF and Excel). Styles: static/kit/kit.css. Libraries are self-hosted in static/kit with LICENSES.txt.
 - Owner rules: always free, no watermark, only the small "Made with Scale & Stack" line. No pay stub generator and no copies of shop receipts (fraud risk).
 - Everything stays in the reader's browser (localStorage keys start with "kit:"). Never send it anywhere without the owner's approval and a privacy page update.
+
+## Cookies (added 25 Dec 2026)
+- `static/cookies.js` is the cookie popup, the same file on all six blogs. The cookie policy page is `content/pages/cookies.md`.
+- No optional cookies are used today, so the popup is a short notice. When the AdSense client id is set in the site settings, the build switches it to Accept / Reject and holds back every ad request until the reader accepts.
+- Before setting that id, or adding any other tracker, embed or cookie: update the cookie policy and privacy pages first, and use a consent tool certified by Google for personalised ads in the UK, EEA and Switzerland (AdSense > Privacy & messaging). Never run two consent popups at once.

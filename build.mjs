@@ -136,7 +136,7 @@ function head({ title, desc, canonical, image, type = 'website', schema = [], he
 <meta name="msvalidate.01" content="D9CB40E837AEFCDFA792D2C12A683DAE"><meta name="theme-color" content="#111110"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${e(site.name)}" href="rss.xml">
 <link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">${hero ? `<link rel="preload" as="image" href="${hero}?auto=format&fit=crop&w=1400&q=70" imagesrcset="${hero}?auto=format&fit=crop&w=700&q=70 700w, ${hero}?auto=format&fit=crop&w=1400&q=70 1400w, ${hero}?auto=format&fit=crop&w=2800&q=60 2800w" imagesizes="(max-width: 900px) 100vw, 1400px" fetchpriority="high">` : ''}<link rel="stylesheet" href="styles.css">
-${site.adsense ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsense}" crossorigin="anonymous"></script>` : ''}
+${site.adsense ? `<script>(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsense}" crossorigin="anonymous"></script>` : ''}
 ${schema.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('')}
 </head><body id="top">`;
 }
@@ -161,9 +161,9 @@ const footer = () => {
 <div><span class="brand">${mark(34, true)}${wm()}</span><span style="font:400 14px/1.5 var(--sans)">${e(site.about)}</span></div>
 <div><span class="k">Sections</span>${liveSections.slice(0, half).map(s => `<a href="${href(s.slug)}">${e(s.name)}</a>`).join('')}</div>
 <div><span class="k">More</span>${liveSections.slice(half).map(s => `<a href="${href(s.slug)}">${e(s.name)}</a>`).join('')}</div>
-<div><span class="k">About</span><a href="about.html">About us</a><a href="editorial-policy.html">Editorial policy and how we test</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy and cookies</a><a href="rss.xml">RSS feed</a><a href="brand.html">Logo and brand</a></div>
+<div><span class="k">About</span><a href="about.html">About us</a><a href="editorial-policy.html">Editorial policy and how we test</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy policy</a><a href="cookies.html">Cookie policy</a><a href="cookies.html" data-cookie-settings>Cookie settings</a><a href="rss.xml">RSS feed</a><a href="brand.html">Logo and brand</a></div>
 </div><div class="wrap fbase"><span>© ${BUILD_DATE.slice(0, 4)} ${e(site.name)}. General information only, not professional advice. We may earn from ads and some links; it never changes what we recommend.</span><a href="#top">Back to top ↑</a></div></footer>
-${overlays()}<script src="main.js" defer></script><script defer src="/_vercel/insights/script.js"></script></body></html>`;
+${overlays()}<script src="main.js" defer></script><script src="cookies.js" defer data-mode="${site.adsense ? 'choice' : 'notice'}" data-policy="cookies.html" data-bg="var(--paper)" data-ink="var(--ink)" data-line="var(--line)"></script><script defer src="/_vercel/insights/script.js"></script></body></html>`;
 };
 const write = (name, html) => fs.writeFileSync(path.join(OUT, name), html);
 const kicker = p => `${secBy[p.section].short}${p.kicker ? ' · ' + p.kicker : ''}`;
