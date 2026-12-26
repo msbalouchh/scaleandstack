@@ -26,8 +26,8 @@ Live address: https://www.scaleandstack.com (apex redirects to www). Never use v
 
 ## Writing a post
 File: content/posts/<slug>.md. The file starts with a JSON object (front matter), then a line `---`, then Markdown.
-Required JSON keys: slug (= file name), section, title, description (120–160 chars), date, time, image, imageAlt,
-imageCredit, sources [{name,url}]. Recommended: seoTitle (≤ 60 chars), kicker, standfirst, takeaways (3–4), faq (3–5 {q,a}),
+Required JSON keys: slug (= file name), section, title, description (120–160 chars), date, time,
+sources [{name,url}]. Recommended: seoTitle (≤ 60 chars), kicker, standfirst, takeaways (3–4), faq (3–5 {q,a}),
 quick (true for short how-to fixes), lead (true only for the one homepage lead story), updated, checked.
 Markdown supports: ## / ### headings, paragraphs, - and 1. lists, tables (| a | b |), > quote, ```prompt and ```formula
 code boxes (with a Copy button), :::tip Title / :::warning Title / :::info Title ... ::: callouts,
@@ -44,11 +44,13 @@ own docs/help/pricing page, government or regulator sites) and listed in sources
 describe it in general terms. Never invent statistics, quotes, ratings or test results. Formulas are tested in code
 where possible.
 
-## Images
-Free Unsplash photos only (images.unsplash.com/photo-..., never plus.unsplash.com), not already used by another post
-(grep the URL in content/posts). Pick from content/image-pool.json; when none fits, find new ones with
-WebFetch on https://unsplash.com/s/photos/<topic>?license=free, add them to image-pool.json with url, alt, credit
-(the photo page) and tags. No photos of real public figures, no brand logos as the main subject, no AI-made people.
+## Theme and covers (owner chose "Colour by topic", 26 Dec 2026)
+- No photos. Every post card and article top is a coloured cover made by the build: topic colour + title + drawn icon. This is why nothing can show as broken. Don't bring photos back.
+- Topic colours are set once in static/styles.css (`.t-<section slug>`; the same two colours are in content/site.json). Keep text contrast at 4.5:1 or more.
+- The icon is chosen from the title in icons.mjs. To pick one by hand add "icon": "<name>" to the front matter; look at the names in icons.mjs.
+- image, imageAlt and imageCredit are not used any more. New posts don't need them.
+- Tables with three or more columns turn into small cards on phones by themselves. Keep column names short.
+- After adding a post or changing a title, make the share picture: `node build.mjs && python3 tools/make_covers.py && node build.mjs`, and commit static/og/<slug>.png. For a changed title, delete the old picture first. A post without one shares the general picture.
 
 ## Build, push, verify
 1. `node build.mjs` must pass (it fails on missing fields, bad sections or broken internal links).

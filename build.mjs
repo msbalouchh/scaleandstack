@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { KIT } from './content/kit.mjs';
+import { icon, iconFor, sectionIcon } from './icons.mjs';
 
 const site = JSON.parse(fs.readFileSync('content/site.json', 'utf8'));
 const OUT = 'dist';
@@ -27,7 +28,7 @@ const slugify = t => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g
 function markdown(src) {
   const lines = src.replace(/\r/g, '').split('\n');
   const out = [], toc = [];
-  let i = 0, firstP = true, promptN = 0;
+  let i = 0, promptN = 0;
   while (i < lines.length) {
     const l = lines[i];
     if (!l.trim()) { i++; continue; }
@@ -58,7 +59,8 @@ function markdown(src) {
       while (i < lines.length && lines[i].startsWith('|')) rows.push(lines[i++]);
       const cells = r => r.replace(/^\||\|$/g, '').split('|').map(c => c.trim());
       const head = cells(rows[0]), body = rows.slice(2).map(cells);
-      out.push(`<div class="tablewrap"><table><thead><tr>${head.map(c => `<th>${inline(c)}</th>`).join('')}</tr></thead><tbody>${body.map(r => `<tr>${r.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+      // three columns or more: on phones each row becomes a small card with its column names (see .stack in styles.css)
+      out.push(`<div class="tablewrap${head.length > 2 ? ' stack' : ''}"><table role="table"><thead role="rowgroup"><tr role="row">${head.map(c => `<th role="columnheader">${inline(c)}</th>`).join('')}</tr></thead><tbody role="rowgroup">${body.map(r => `<tr role="row">${r.map((c, n) => `<td role="cell" data-l="${e((head[n] || '').replace(/[*`]/g, ''))}">${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
       continue;
     }
     if (l.startsWith('> ')) {
@@ -78,9 +80,7 @@ function markdown(src) {
     }
     const para = [];
     while (i < lines.length && lines[i].trim() && !/^(#{2,3} |```|:::|\||> |- |\d+\. )/.test(lines[i])) para.push(lines[i++]);
-    let html = inline(para.join(' '));
-    if (firstP) { html = html.replace(/^([A-Za-z])/, '<span class="drop">$1</span>'); firstP = false; }
-    out.push(`<p class="p">${html}</p>`);
+    out.push(`<p class="p">${inline(para.join(' '))}</p>`);
   }
   return { html: out.join('\n'), toc };
 }
@@ -94,7 +94,7 @@ const posts = fs.readdirSync('content/posts').filter(f => f.endsWith('.md')).map
   const words = body.replace(/[#>*`|:\-\[\]()]/g, ' ').split(/\s+/).filter(Boolean).length;
   const { html, toc } = markdown(body);
   if (!secBy[meta.section]) throw new Error(`${f}: unknown section ${meta.section}`);
-  for (const k of ['slug', 'title', 'description', 'section', 'date', 'image', 'imageAlt', 'imageCredit', 'sources']) if (!meta[k]) throw new Error(`${f}: missing ${k}`);
+  for (const k of ['slug', 'title', 'description', 'section', 'date', 'sources']) if (!meta[k]) throw new Error(`${f}: missing ${k}`);
   if (meta.slug + '.md' !== f) throw new Error(`${f}: slug must match file name`);
   return { ...meta, html, toc, words, read: Math.max(3, Math.round(words / 220)) + ' min read', raw: body };
 }).filter(p => p.date <= BUILD_DATE)
@@ -105,21 +105,19 @@ const bySlug = Object.fromEntries(posts.map(p => [p.slug, p]));
 // internal link check
 for (const p of posts) for (const m of p.raw.matchAll(/\]\(\/([a-z0-9-]+)\)/g)) {
   const t = m[1];
-  if (!bySlug[t] && !secBy[t] && !['about', 'contact', 'editorial-policy', 'privacy', 'tools', 'business-kit', ...KIT.map(k => k.slug)].includes(t)) throw new Error(`${p.slug}: broken internal link /${t}`);
+  if (!bySlug[t] && !secBy[t] && !['about', 'contact', 'editorial-policy', 'privacy', 'terms', 'cookies', 'tools', 'business-kit', 'ai-prompts', 'templates', 'excel-formula-finder', 'freelance-rate-calculator', ...KIT.map(k => k.slug)].includes(t)) throw new Error(`${p.slug}: broken internal link /${t}`);
 }
 
 // ---------- helpers ----------
 const href = slug => slug === '' ? '/' : '/' + slug;
 // Internal links use clean addresses (/slug). vercel.json has cleanUrls, so a slug.html link would be redirected.
 const fixLinks = html => html.replace(/href="([a-z0-9-]+)\.html(#[^"]*)?"/g, (m, s, h) => `href="${s === 'index' ? '/' : '/' + s}${h || ''}"`);
-const img = (p, w, eager, cls = '') => {
-  const u = p.image;
-  return `<img class="${cls}" src="${u}?auto=format&fit=crop&w=${w}&q=70" srcset="${u}?auto=format&fit=crop&w=${Math.round(w / 2)}&q=70 ${Math.round(w / 2)}w, ${u}?auto=format&fit=crop&w=${w}&q=70 ${w}w, ${u}?auto=format&fit=crop&w=${w * 2}&q=60 ${w * 2}w" sizes="(max-width: 900px) 100vw, ${w}px" alt="${e(p.imageAlt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" width="${w}" height="${Math.round(w * 2 / 3)}">`;
-};
+// Share pictures are made by tools/make_covers.py. A post without one yet uses the site's own picture.
+const og = p => `${site.url}/og/${p && fs.existsSync(`static/og/${p.slug}.png`) ? p.slug : 'default'}.png`;
 const isNew = p => (new Date(BUILD_DATE) - new Date(p.date)) / 864e5 <= 2;
 const newTag = p => isNew(p) ? '<b class="newtag">New</b>' : '';
 const fmt = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-const mark = (n, dark) => `<svg width="${n}" height="${n}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="${dark ? '#FBFAF7' : '#111110'}"/><rect x="12" y="40" width="22" height="9" fill="${dark ? '#111110' : '#FBFAF7'}"/><rect x="19" y="27.5" width="24" height="9" fill="${dark ? '#111110' : '#FBFAF7'}"/><rect x="26" y="15" width="26" height="9" fill="#C2340F"/></svg>`;
+const mark = (n, dark) => `<svg width="${n}" height="${n}" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="6" fill="${dark ? '#FBFAF7' : '#14171F'}"/><rect x="12" y="40" width="22" height="9" fill="${dark ? '#111110' : '#FBFAF7'}"/><rect x="19" y="27.5" width="24" height="9" fill="${dark ? '#111110' : '#FBFAF7'}"/><rect x="26" y="15" width="26" height="9" fill="#D9481C"/></svg>`;
 const wm = () => `<span class="wm">Scale<em>&amp;</em>Stack</span>`;
 const svgSearch = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>';
 const svgMenu = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>';
@@ -127,28 +125,28 @@ const svgX = c => `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" s
 const liveSections = site.sections.filter(s => posts.some(p => p.section === s.slug));
 const AUTHOR = site.author;
 
-function head({ title, desc, canonical, image, type = 'website', schema = [], hero }) {
+function head({ title, desc, canonical, image, type = 'website', schema = [] }) {
   const url = `${site.url}/${canonical}`;
   return `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${e(title)}</title><meta name="description" content="${e(desc)}">${site.prelaunch ? '\n<meta name="robots" content="noindex,nofollow">' : '\n<meta name="robots" content="index,follow,max-image-preview:large">'}
 <link rel="canonical" href="${url}"><meta property="og:site_name" content="${e(site.name)}"><meta property="og:title" content="${e(title)}"><meta property="og:description" content="${e(desc)}"><meta property="og:type" content="${type}"><meta property="og:url" content="${url}">
-<meta property="og:image" content="${image || posts[0].image}?auto=format&fit=crop&w=1200&h=630&q=70"><meta name="twitter:card" content="summary_large_image">
-<meta name="msvalidate.01" content="D9CB40E837AEFCDFA792D2C12A683DAE"><meta name="theme-color" content="#111110"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${e(site.name)}" href="rss.xml">
-<link rel="preload" href="fonts/newsreader-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/inter-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preconnect" href="https://images.unsplash.com">${hero ? `<link rel="preload" as="image" href="${hero}?auto=format&fit=crop&w=1400&q=70" imagesrcset="${hero}?auto=format&fit=crop&w=700&q=70 700w, ${hero}?auto=format&fit=crop&w=1400&q=70 1400w, ${hero}?auto=format&fit=crop&w=2800&q=60 2800w" imagesizes="(max-width: 900px) 100vw, 1400px" fetchpriority="high">` : ''}<link rel="stylesheet" href="styles.css">
+<meta property="og:image" content="${image || og()}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="msvalidate.01" content="D9CB40E837AEFCDFA792D2C12A683DAE"><meta name="theme-color" content="#14171F"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="alternate" type="application/rss+xml" title="${e(site.name)}" href="rss.xml">
+<link rel="preload" href="fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
 ${site.adsense ? `<script>(window.adsbygoogle=window.adsbygoogle||[]).pauseAdRequests=1</script><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${site.adsense}" crossorigin="anonymous"></script>` : ''}
 ${schema.map(s => `<script type="application/ld+json">${JSON.stringify(s)}</script>`).join('')}
 </head><body id="top">`;
 }
 const overlays = () => `
 <div class="search" id="search" role="dialog" aria-modal="true" aria-label="Search ${e(site.name)}"><div class="box">
-<div style="display:flex;justify-content:space-between;align-items:center"><span class="k">Search</span><button type="button" class="iconbtn" data-close-search aria-label="Close search">${svgX('#111110')}</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><span class="k">Search</span><button type="button" class="iconbtn" data-close-search aria-label="Close search">${svgX('#14171F')}</button></div>
 <label for="q" class="sr">Search articles</label><input id="q" type="search" placeholder="Try excel, adsense, security…" autocomplete="off">
 <span class="meta" id="resultLabel" role="status">Latest articles</span><div class="res" id="results"></div></div></div>
 <div class="drawer" id="drawer"><div class="panel" role="dialog" aria-modal="true" aria-label="Menu">
-<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="brand">${mark(26, true)}${wm()}</span><button type="button" class="iconbtn" data-close-menu aria-label="Close menu">${svgX('#FBFAF7')}</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><span class="brand">${mark(26)}${wm()}</span><button type="button" class="iconbtn" data-close-menu aria-label="Close menu">${svgX('#14171F')}</button></div>
 <a href="#" data-open-search>Search<span aria-hidden="true">→</span></a><a href="index.html">Home<span aria-hidden="true">→</span></a><a href="latest.html">Latest<span aria-hidden="true">→</span></a><a href="tools.html">Free tools<span aria-hidden="true">→</span></a>
-${liveSections.map(s => `<a href="${href(s.slug)}">${e(s.name)}<span aria-hidden="true">→</span></a>`).join('')}</div></div>`;
+${liveSections.map(s => `<a href="${href(s.slug)}" class="t-${s.slug}">${e(s.name)}<i aria-hidden="true"></i></a>`).join('')}</div></div>`;
 const bar = active => `<header class="bar"><div class="wrap">
 <button type="button" class="iconbtn menu-btn" data-open-menu aria-label="Open menu">${svgMenu}</button>
 <a href="index.html" class="brand" aria-label="${e(site.name)} home">${mark(30)}${wm()}</a>
@@ -158,16 +156,16 @@ const bar = active => `<header class="bar"><div class="wrap">
 const footer = () => {
   const half = Math.ceil(liveSections.length / 2);
   return `<footer><div class="wrap fgrid">
-<div><span class="brand">${mark(34, true)}${wm()}</span><span style="font:400 14px/1.5 var(--sans)">${e(site.about)}</span></div>
+<div><span class="brand">${mark(34, true)}${wm()}</span><p>${e(site.about)}</p></div>
 <div><span class="k">Sections</span>${liveSections.slice(0, half).map(s => `<a href="${href(s.slug)}">${e(s.name)}</a>`).join('')}</div>
 <div><span class="k">More</span>${liveSections.slice(half).map(s => `<a href="${href(s.slug)}">${e(s.name)}</a>`).join('')}</div>
-<div><span class="k">About</span><a href="about.html">About us</a><a href="editorial-policy.html">Editorial policy and how we test</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy policy</a><a href="cookies.html">Cookie policy</a><a href="cookies.html" data-cookie-settings>Cookie settings</a><a href="rss.xml">RSS feed</a><a href="brand.html">Logo and brand</a></div>
+<div><span class="k">About</span><a href="about.html">About us</a><a href="editorial-policy.html">Editorial policy and how we test</a><a href="contact.html">Contact</a><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy policy</a><a href="cookies.html">Cookie policy</a><a href="cookies.html" data-cookie-settings>Cookie settings</a><a href="rss.xml">RSS feed</a><a href="brand.html">Logo and brand</a></div>
 </div><div class="wrap fbase"><span>© ${BUILD_DATE.slice(0, 4)} ${e(site.name)}. General information only, not professional advice. We may earn from ads and some links; it never changes what we recommend.</span><a href="#top">Back to top ↑</a></div></footer>
 ${overlays()}<script src="main.js" defer></script><script src="cookies.js" defer data-mode="${site.adsense ? 'choice' : 'notice'}" data-policy="/cookies" data-bg="var(--paper)" data-ink="var(--ink)" data-line="var(--line)"></script><script defer src="/_vercel/insights/script.js"></script></body></html>`;
 };
 const write = (name, html) => fs.writeFileSync(path.join(OUT, name), html);
 const kicker = p => `${secBy[p.section].short}${p.kicker ? ' · ' + p.kicker : ''}`;
-const card = (p, { big, imgW = 600, dek = true, imgShow = true } = {}) => `<a class="card ${big ? 'big' : ''}" href="${href(p.slug)}">${imgShow ? `<span class="pic ph">${img(p, imgW)}</span>` : ''}<span class="k">${e(kicker(p))}</span><span class="h">${e(p.title)}</span>${dek ? `<span class="dek">${e(p.description)}</span>` : ''}<span class="meta">${newTag(p)}${fmt(p.date)} · ${p.read}</span></a>`;
+const tile = (p, { cls = '', dek = false, tag = 'span' } = {}) => `<a class="tile t-${p.section} ${cls}" href="${href(p.slug)}">${icon(iconFor(p))}<span class="k">${e(kicker(p))}</span><${tag} class="h">${e(p.title)}</${tag}>${dek ? `<span class="dek">${e(p.standfirst || p.description)}</span>` : ''}<span class="meta">${newTag(p)}${fmt(p.updated || p.date)} · ${p.read}</span></a>`;
 
 // ---------- output ----------
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -178,34 +176,25 @@ fs.cpSync('static', OUT, { recursive: true });
 {
   const lead = posts.find(p => p.lead) || posts[0];
   const rest = posts.filter(p => p !== lead);
-  const latest = rest.slice(0, 5);
-  const fresh = rest.slice(0, 3);
-  const quick = posts.filter(p => p.quick && p !== lead).concat(posts.filter(p => !p.quick && p.section === 'fix-it' && p !== lead)).filter(p => !fresh.includes(p)).slice(0, 5);
-  const multi = [], single = [];
-  for (const s of liveSections) {
-    const ps = posts.filter(p => p.section === s.slug && p !== lead);
-    if (ps.length >= 2) multi.push([s, ps]); else if (ps.length === 1) single.push([s, ps[0]]);
-  }
-  const blocks = multi.map(([s, ps]) => `<section class="block" id="sec-${s.slug}"><div class="sechead"><h2 class="h"><a href="${href(s.slug)}">${e(s.name)}</a></h2><span style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><span class="meta">${e(s.sub)}</span><a href="${href(s.slug)}" class="more">See all <span class="arr" aria-hidden="true">→</span></a></span></div>
-<div class="three">${card(ps[0])}${ps.slice(1, 3).map(p => card(p, { imgShow: false }).replace('class="card ', 'class="card sub ')).join('')}</div></section>`).join('')
-  + (single.length ? `<section class="block"><div class="sechead"><h2 class="h">Across the magazine</h2><span class="meta">One essential guide from each section</span></div>
-<div class="secgrid">${single.map(([s, p]) => `<div class="secitem"><a href="${href(s.slug)}" class="secname">${e(s.name)} <span class="arr" aria-hidden="true">→</span></a>${card(p)}</div>`).join('')}</div></section>` : '');
-  const html = head({ title: site.homeTitle || `${site.name}: ${site.tagline}`, desc: site.homeDescription || site.description, canonical: '', schema: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url + '/', description: site.description }, { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url + '/', logo: site.url + '/logo-mark.svg' }] }) + `
-<div class="util"><div class="wrap"><span class="meta" data-clock>${new Date(BUILD_DATE + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span><nav><a href="about.html" class="meta">About</a><a href="editorial-policy.html" class="meta">How we test</a></nav></div></div>
-<header class="wrap mast"><a href="index.html" aria-label="${e(site.name)} home"><h1 style="margin:0;display:flex;align-items:center;gap:14px">${mark(46)}${wm()}</h1></a><p class="brandline"><i></i>Est. 2026 · Independent · Tested<i></i></p><p class="tag">${e(site.tagline)}</p><hr></header>
-<nav class="secnav" aria-label="Sections"><div class="wrap"><button type="button" class="iconbtn menu-btn" data-open-menu aria-label="Open menu">${svgMenu}</button><a href="latest.html" class="latestlink">Latest</a>${liveSections.map(s => `<a href="${href(s.slug)}">${e(s.short)}</a>`).join('')}<a href="tools.html" class="toolslink">Free tools</a><button type="button" class="iconbtn" data-open-search aria-label="Search">${svgSearch}</button></div></nav>
-<main class="wrap">
-<section class="lead"><article class="card"><a href="${href(lead.slug)}" class="pic hero-art" tabindex="-1" aria-hidden="true">${img(lead, 1200, true)}</a>
-<span class="k">${e(kicker(lead))}</span><h2 class="h" style="font-size:clamp(32px,4vw,52px);line-height:1.04;letter-spacing:-.02em"><a href="${href(lead.slug)}">${e(lead.title)}</a></h2><p class="dek" style="font-size:18px">${e(lead.standfirst || lead.description)}</p><span class="meta">By ${e(AUTHOR.name)} · ${lead.read} · ${fmt(lead.updated || lead.date)}</span>
-<div class="justin"><span class="k">Just published</span><div class="jgrid">${rest.slice(0, 3).map(p => card(p, { dek: false, imgW: 400 })).join('')}</div></div></article>
-<aside class="top"><div class="toolbox"><a class="toolpromo" href="ai-prompts.html"><span class="k">Free tool</span><span class="h">AI prompt library</span><span class="dek">Copy-ready prompts for your job. Paste into ChatGPT, Claude, Gemini or Copilot.</span><span class="more">Browse prompts <span class="arr" aria-hidden="true">→</span></span></a>
-<div class="toollinks"><a href="business-kit.html">Business kit: 9 free generators</a><a href="invoice-generator.html">Invoice generator</a><a href="excel-formula-finder.html">Excel formula finder</a><a href="templates.html">Free templates</a><a href="freelance-rate-calculator.html">Freelance rate calculator</a></div></div>
-<div class="sechead"><h2 class="h" style="font-size:22px">Quick fixes</h2><a class="more" href="fix-it.html">All fixes <span class="arr" aria-hidden="true">→</span></a></div>
-<div class="toplist">${quick.map((p, i) => `<a class="card" href="${href(p.slug)}"><span class="n">${i + 1}</span><span class="t"><span class="k">${e(secBy[p.section].short)}</span><span class="h">${e(p.title)}</span><span class="meta">${p.read}</span></span></a>`).join('')}</div></aside></section>
-<section class="block latestblock" id="latest"><div class="sechead"><h2 class="h"><a href="latest.html">More new posts</a></h2><span style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap"><span class="meta">New guides every day, newest first</span><a href="latest.html" class="more">See all <span class="arr" aria-hidden="true">→</span></a></span></div>
-<div class="grid4">${rest.slice(3, 11).map(p => card(p, { dek: false })).join('')}</div></section>
-
-${blocks}
+  const strip = [
+    ['business-kit.html', 'Business kit', 'Invoices, quotes, receipts and six more'],
+    ['excel-formula-finder.html', 'Formula finder', 'Say what you need, copy the formula'],
+    ['ai-prompts.html', 'AI prompts', 'Ready to copy, sorted by job'],
+    ['templates.html', 'Templates', 'Free Excel and Google Sheets files'],
+    ['freelance-rate-calculator.html', 'Rate calculator', 'What to charge by the hour or day'],
+  ];
+  const topics = liveSections.map(s => {
+    const ps = posts.filter(p => p.section === s.slug);
+    return `<section class="topic t-${s.slug}"><a href="${href(s.slug)}"><span><h3 class="h">${e(s.name)}</h3><span class="meta">${e(s.sub)}</span></span>${icon(sectionIcon(s.slug))}</a><ul>${ps.slice(0, 3).map(p => `<li><a href="${href(p.slug)}">${e(p.title)}</a></li>`).join('')}</ul></section>`;
+  }).join('');
+  const html = head({ title: site.homeTitle || `${site.name}: ${site.tagline}`, desc: site.homeDescription || site.description, canonical: '', schema: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url + '/', description: site.description }, { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url + '/', logo: site.url + '/logo-mark.svg' }] }) + bar('') + `
+<main class="wrap"><div class="intro"><h1>${e(site.tagline)}</h1><a href="editorial-policy.html" class="more">How we check our guides <span class="arr" aria-hidden="true">→</span></a></div>
+<div class="tiles">${tile(lead, { cls: 'big', dek: true, tag: 'h2' })}${rest.slice(0, 4).map(p => tile(p, { tag: 'h2' })).join('')}</div>
+<section class="block"><div class="sechead"><h2>Free tools, no sign-up</h2><a href="tools.html" class="more">All free tools <span class="arr" aria-hidden="true">→</span></a></div>
+<div class="toolrow">${strip.map(([u, h, d]) => `<a href="${u}"><span class="h">${h}</span><span class="meta">${d}</span></a>`).join('')}</div></section>
+<section class="block" id="latest"><div class="sechead"><h2>More new guides</h2><a href="latest.html" class="more">See all ${posts.length} <span class="arr" aria-hidden="true">→</span></a></div>
+<div class="tiles">${rest.slice(4, 12).map(p => tile(p, { tag: 'h3' })).join('')}</div></section>
+<section class="block"><div class="sechead"><h2>Browse by topic</h2></div><div class="topics">${topics}</div></section>
 </main>` + footer();
   write('index.html', fixLinks(html));
 }
@@ -233,28 +222,28 @@ for (const p of posts) {
   const related = relatedTo(p, posts);
   const url = `${site.url}/${p.slug}`;
   const schema = [
-    { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, image: [p.image + '?auto=format&fit=crop&w=1200&q=70'], datePublished: p.date, dateModified: p.updated || p.date, author: { '@type': 'Person', name: AUTHOR.name, url: site.url + '/about' }, publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: site.url + '/logo-mark.svg' } }, mainEntityOfPage: url },
+    { '@context': 'https://schema.org', '@type': 'Article', headline: p.title, description: p.description, image: [og(p)], datePublished: p.date, dateModified: p.updated || p.date, author: { '@type': 'Person', name: AUTHOR.name, url: site.url + '/about' }, publisher: { '@type': 'Organization', name: site.name, logo: { '@type': 'ImageObject', url: site.url + '/logo-mark.svg' } }, mainEntityOfPage: url },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: site.url + '/' }, { '@type': 'ListItem', position: 2, name: sec.name, item: `${site.url}/${sec.slug}` }, { '@type': 'ListItem', position: 3, name: p.title, item: url }] }
   ];
   if (p.faq?.length) schema.push({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
   const t = p.seoTitle || p.title;
   // Google shows about 60 characters, so long titles go without the site name
-  const html = head({ title: (t + ' | ' + site.name).length <= 62 ? `${t} | ${site.name}` : t, desc: p.description, canonical: p.slug, image: p.image, type: 'article', schema, hero: p.image }) + `<div class="progress" aria-hidden="true"></div>${bar(p.section)}
-<div class="wrap"><nav class="crumbs meta" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="${href(sec.slug)}">${e(sec.name)}</a></nav>
-<div class="ahead"><span class="k">${e(kicker(p))}</span><h1 class="h">${e(p.title)}</h1><p class="standfirst">${e(p.standfirst || p.description)}</p>
-<div class="byline"><span class="avatar" aria-hidden="true">${e(AUTHOR.initials)}</span><span style="display:flex;flex-direction:column;gap:3px"><a href="about.html" style="font:600 14px/1 var(--sans)">By ${e(AUTHOR.name)}</a><span class="meta">${e(AUTHOR.role)}</span></span><span class="meta" style="margin-left:auto">${p.updated ? 'Updated' : 'Published'} ${fmt(p.updated || p.date)} · ${p.read}</span><span class="badge">Checked against official sources</span></div>
-<div class="tools"><button type="button" class="btn" data-save aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="none"/></svg><span>Save</span></button><button type="button" class="btn" data-share>Share</button>${(() => { const m = p.raw.match(/\(\/?files\/([\w.-]+\.xlsx)\)/); return m ? `<a class="btn dlmain" href="files/${m[1]}" download>Download the .xlsx (free)</a>` : ''; })()}</div></div>
-<figure class="figure">${img(p, 1400, true)}<figcaption class="meta">Photo: <a href="${e(p.imageCredit)}" rel="noopener" target="_blank">Unsplash</a></figcaption></figure>
+  const html = head({ title: (t + ' | ' + site.name).length <= 62 ? `${t} | ${site.name}` : t, desc: p.description, canonical: p.slug, image: og(p), type: 'article', schema }) + `<div class="progress" aria-hidden="true"></div>${bar(p.section)}
+<main style="padding-top:0"><header class="acover t-${p.section}"><div class="wrap"><div class="txt"><nav class="crumbs meta" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="${href(sec.slug)}">${e(sec.name)}</a></nav>
+${p.kicker ? `<span class="k">${e(p.kicker)}</span>` : ''}<h1>${e(p.title)}</h1><p class="standfirst">${e(p.standfirst || p.description)}</p>
+<div class="byline"><a href="about.html">By ${e(AUTHOR.name)}</a><span>${p.updated ? 'Updated' : 'Published'} ${fmt(p.updated || p.date)}</span><span>${p.read}</span><span>Sources checked ${fmt(p.checked || p.updated || p.date)}</span></div></div>${icon(iconFor(p))}</div></header>
+<div class="wrap"><div class="tools"><button type="button" class="btn" data-save aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="none"/></svg><span>Save</span></button><button type="button" class="btn" data-share>Share</button>${(() => { const m = p.raw.match(/\(\/?files\/([\w.-]+\.xlsx)\)/); return m ? `<a class="btn dlmain" href="files/${m[1]}" download>Download the .xlsx (free)</a>` : ''; })()}</div>
 <div class="acols"><article class="body">
-${p.takeaways?.length ? `<div class="takeaways"><span class="k" style="color:var(--ink)">Key takeaways</span><ul>${p.takeaways.map(t => `<li>${inline(t)}</li>`).join('')}</ul></div>` : ''}
+${p.takeaways?.length ? `<div class="takeaways"><span class="k">Key takeaways</span><ul>${p.takeaways.map(t => `<li>${inline(t)}</li>`).join('')}</ul></div>` : ''}
 ${p.html}
 ${p.faq?.length ? `<h2 class="h" id="faq">Frequently asked questions</h2><div class="faq">${p.faq.map((f, i) => `<details${i ? '' : ' open'}><summary>${e(f.q)}</summary><p>${inline(f.a)}</p></details>`).join('')}</div>` : ''}
 <div class="vote"><span>Was this guide useful?</span><button type="button" class="btn" data-vote="yes">Yes</button><button type="button" class="btn" data-vote="no">Not really</button><a class="btn" href="https://www.google.com/preferences/favorites?q=scaleandstack.com" target="_blank" rel="noopener">Add to favorites on Google</a></div>
 <div class="sources"><strong style="color:var(--ink)">Sources</strong> (checked ${fmt(p.checked || p.updated || p.date)}): ${p.sources.map(s => `<a href="${e(s.url)}" rel="noopener" target="_blank">${e(s.name)}</a>`).join(' · ')}. <a href="editorial-policy.html">How we check facts</a>.</div>
-<div class="author"><span class="avatar" aria-hidden="true">${e(AUTHOR.initials)}</span><div style="display:flex;flex-direction:column;gap:6px"><span style="font:700 16px/1 var(--sans)">${e(AUTHOR.name)}</span><span style="font:400 15px/1.55 var(--sans);color:var(--body)">${e(AUTHOR.bio)}</span></div></div>
+<div class="author"><span class="avatar" aria-hidden="true">${e(AUTHOR.initials)}</span><div><strong>${e(AUTHOR.name)}</strong>${e(AUTHOR.bio)}</div></div>
 </article>
-<aside class="side">${p.toc.length > 1 ? `<nav aria-label="In this guide"><span class="k" style="color:var(--ink)">In this guide</span>${p.toc.map(t => `<a href="#${t.id}">${inline(t.txt)}</a>`).join('')}${p.faq?.length ? '<a href="#faq">Frequently asked questions</a>' : ''}</nav>` : ''}
-<div class="rn"><span class="k" style="color:var(--ink)">Read next</span>${related.map(r => `<a href="${href(r.slug)}" class="rncard"><span class="pic ph">${img(r, 300)}</span><span>${e(r.title)}</span></a>`).join('')}</div></aside></div></div>` + footer();
+<aside class="side">${p.toc.length > 1 ? `<nav aria-label="In this guide"><span class="sh">In this guide</span>${p.toc.map(t => `<a href="#${t.id}">${inline(t.txt)}</a>`).join('')}${p.faq?.length ? '<a href="#faq">Frequently asked questions</a>' : ''}</nav>` : ''}
+${p.section === 'sheets-excel' ? '<a class="toolpromo" href="excel-formula-finder.html"><span class="k">Free tool</span><span class="h">Excel formula finder</span><span class="dek">Type what you want to do and copy a tested formula.</span></a>' : ''}</aside></div>
+<section class="nextup"><div class="sechead"><h2>Read next</h2></div><div class="tiles">${related.map(r => tile(r, { tag: 'h3' })).join('')}</div></section></div></main>` + footer();
   write(p.slug + '.html', fixLinks(html));
 }
 
@@ -264,35 +253,32 @@ for (const s of liveSections) {
   const [feat, ...more] = ps;
   const jobs = s.slug === 'ai-at-work' ? [...new Set(ps.map(p => p.job).filter(Boolean))] : [];
   const others = posts.filter(p => p.section !== s.slug).slice(0, 4);
-  const html = head({ title: s.seoTitle || `${s.name} | ${site.name}`, desc: s.seoDescription || s.dek, canonical: s.slug, image: feat.image, schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: s.name, description: s.dek, url: `${site.url}/${s.slug}` }] }) + bar(s.slug) + `
-<section class="shero"><div class="wrap"><div style="display:flex;flex-direction:column;gap:16px"><span class="k" style="color:var(--peach)">Section</span><h1>${e(s.name)}</h1><p>${e(s.dek)}</p></div>
-${jobs.length > 1 ? `<div style="display:flex;flex-direction:column;gap:12px"><span class="k" style="color:#B9B5AC">Find guides for your job</span><div class="chips"><button type="button" class="chip on" data-job="all" aria-pressed="true">All jobs</button>${jobs.map(j => `<button type="button" class="chip" data-job="${e(j)}" aria-pressed="false">${e(j)}</button>`).join('')}</div></div>` : `<span class="meta" style="color:#B9B5AC">${ps.length} ${ps.length === 1 ? 'guide' : 'guides'} · updated ${fmt(ps[0].updated || ps[0].date)}</span>`}</div></section>
+  const html = head({ title: s.seoTitle || `${s.name} | ${site.name}`, desc: s.seoDescription || s.dek, canonical: s.slug, schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: s.name, description: s.dek, url: `${site.url}/${s.slug}` }] }) + bar(s.slug) + `
+<section class="shero t-${s.slug}"><div class="wrap"><div><h1>${e(s.name)}</h1><p>${e(s.dek)}</p>
+${jobs.length > 1 ? `<div class="chips" role="group" aria-label="Find guides for your job"><button type="button" class="chip on" data-job="all" aria-pressed="true">All jobs</button>${jobs.map(j => `<button type="button" class="chip" data-job="${e(j)}" aria-pressed="false">${e(j)}</button>`).join('')}</div>` : `<span class="meta">${ps.length} ${ps.length === 1 ? 'guide' : 'guides'} · updated ${fmt(ps[0].updated || ps[0].date)}</span>`}</div>${icon(sectionIcon(s.slug))}</div></section>
 <main class="wrap" style="padding-top:48px">
 ${s.guide ? `<div class="sguide">${s.guide.map(g => `<p>${g}</p>`).join('')}</div>` : ''}
-<a class="card wide" href="${href(feat.slug)}"><span class="pic ph">${img(feat, 800, true)}</span><span class="txt"><span class="k">${e(feat.kicker || 'Latest')}</span><span class="h">${e(feat.title)}</span><span class="dek">${e(feat.description)}</span><span class="meta">${feat.read} · ${fmt(feat.updated || feat.date)}</span></span></a>
-${more.length ? `<div class="sechead" style="margin-top:56px"><h2 class="h" style="font-size:34px" data-gridtitle data-default="More in ${e(s.name)}">More in ${e(s.name)}</h2><span class="meta" role="status" data-count></span></div>
-<div class="grid4" data-grid>${more.map(p => card(p, { dek: false }).replace('class="card ', `data-job="${e(p.job || '')}" class="card `)).join('')}</div><div class="center"><button type="button" class="btn" data-more style="min-height:48px;padding:0 28px;font-weight:700">Load more guides</button></div>` : `<p class="dek" style="margin-top:28px">More ${e(s.name)} guides are on the way. New articles are added every day.</p>`}
-<div class="sechead" style="margin-top:64px"><h2 class="h" style="font-size:28px">From other sections</h2></div>
-<div class="grid4">${others.map(p => card(p, { dek: false })).join('')}</div>
+${tile(feat, { cls: 'wide', dek: true, tag: 'h2' })}
+${more.length ? `<div class="sechead" style="margin-top:36px"><h2 data-gridtitle data-default="More in ${e(s.name)}">More in ${e(s.name)}</h2><span class="meta" role="status" data-count></span></div>
+<div class="tiles" data-grid>${more.map(p => tile(p, { tag: 'h3' }).replace('<a ', `<a data-job="${e(p.job || '')}" `)).join('')}</div><div class="center"><button type="button" class="btn" data-more>Load more guides</button></div>` : ''}
+<section class="block"><div class="sechead"><h2>From other topics</h2></div>
+<div class="tiles">${others.map(p => tile(p, { tag: 'h3' })).join('')}</div></section>
 </main>` + footer();
   write(s.slug + '.html', fixLinks(html));
 }
 
-// LATEST: every post, newest first, grouped by day
+// LATEST: every post, newest first, in one grid so there are no gaps between days
 {
-  const days = [];
-  for (const p of posts) { const d = days.find(x => x.d === p.date); d ? d.ps.push(p) : days.push({ d: p.date, ps: [p] }); }
-  const long = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-  const html = head({ title: `Latest posts | ${site.name}`, desc: `Every new ${site.name} guide, newest first: AI, Excel and Sheets, fixes, marketing, earning online, business and security. New posts every day.`, canonical: 'latest', schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Latest posts', url: `${site.url}/latest` }] }) + bar('latest') + `
-<section class="shero"><div class="wrap"><div style="display:flex;flex-direction:column;gap:16px"><span class="k" style="color:var(--peach)">Newest first</span><h1>Latest posts</h1><p>Every guide we publish, with the newest at the top. New posts are added every day.</p></div><span class="meta" style="color:#B9B5AC">${posts.length} guides · last updated ${fmt(posts[0].date)}</span></div></section>
-<main class="wrap" style="padding-top:40px">${days.map(x => `<section class="block dayblock"><div class="sechead"><h2 class="h" style="font-size:26px">${long(x.d)}</h2><span class="meta">${x.ps.length} ${x.ps.length === 1 ? 'post' : 'posts'}</span></div><div class="grid4">${x.ps.map(p => card(p, { dek: false })).join('')}</div></section>`).join('')}</main>` + footer();
+  const html = head({ title: `Latest posts | ${site.name}`, desc: `Every ${site.name} guide, newest first: AI, Excel and Google Sheets, quick fixes, marketing, earning online, business, security and online shops.`, canonical: 'latest', schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Latest posts', url: `${site.url}/latest` }] }) + bar('latest') + `
+<section class="shero"><div class="wrap"><div><h1>Latest guides</h1><p>Every guide we publish, with the newest at the top.</p><span class="meta">${posts.length} guides · last one added ${fmt(posts[0].date)}</span></div></div></section>
+<main class="wrap"><div class="tiles">${posts.map(p => tile(p, { tag: 'h2' })).join('')}</div></main>` + footer();
   write('latest.html', fixLinks(html));
 }
 
 // STATIC PAGES
 function page(slug, title, desc, bodyMd) {
   const { html } = markdown(bodyMd);
-  write(slug + '.html', fixLinks(head({ title: `${title} | ${site.name}`, desc, canonical: slug }) + bar('') + `<main class="wrap" style="padding-top:48px"><div class="ahead"><h1 class="h">${e(title)}</h1></div><div class="acols" style="margin-top:28px"><article class="body page">${html.replace('<span class="drop">', '<span>')}</article></div></main>` + footer()));
+  write(slug + '.html', fixLinks(head({ title: `${title} | ${site.name}`, desc, canonical: slug }) + bar('') + `<main class="wrap" style="padding-top:48px"><div class="ahead"><h1 class="h">${e(title)}</h1></div><div class="acols" style="margin-top:28px"><article class="body page">${html}</article></div></main>` + footer()));
 }
 for (const f of fs.readdirSync('content/pages')) {
   const raw = fs.readFileSync('content/pages/' + f, 'utf8');
@@ -300,7 +286,7 @@ for (const f of fs.readdirSync('content/pages')) {
   const m = JSON.parse(raw.slice(0, cut));
   page(f.replace('.md', ''), m.title, m.description, raw.slice(cut + 5));
 }
-write('404.html', fixLinks(head({ title: `Page not found | ${site.name}`, desc: 'Page not found', canonical: '404' }) + bar('') + `<main class="wrap" style="padding:80px 32px"><span class="k">Error 404</span><h1 class="h" style="font-size:56px;margin:12px 0">That page is not here.</h1><p class="dek">It may have moved. Try the search, or start from the <a href="/" style="color:var(--red);text-decoration:underline">homepage</a>.</p></main>` + footer()).replace(/(href|src)="(?!https?:|#|\/)([^"]+)"/g, '$1="/$2"'));
+write('404.html', fixLinks(head({ title: `Page not found | ${site.name}`, desc: 'Page not found', canonical: '404' }) + bar('') + `<main class="wrap" style="padding:80px 32px"><span class="k">Error 404</span><h1 class="h" style="font-size:clamp(36px,6vw,56px);margin:12px 0">That page is not here.</h1><p class="dek">It may have moved. Try the search, or start from the <a href="/" style="color:var(--red);text-decoration:underline">homepage</a>.</p></main>` + footer()).replace(/(href|src)="(?!https?:|#|\/)([^"]+)"/g, '$1="/$2"'));
 
 // FREE TOOLS
 {
@@ -377,7 +363,7 @@ $('o-copy').addEventListener('click',()=>{const t='Hourly: '+$('o-h').textConten
   write('ai-prompts.html', fixLinks(toolHead('ai-prompts', 'AI prompt library: copy-ready prompts by job', `${all.length} free, copy-ready AI prompts for teachers, shop owners, recruiters, freelancers, marketers and more. Works with ChatGPT, Claude, Gemini and Copilot.`, 'Free tool', 'AI prompt library', `${all.length} copy-ready prompts, sorted by job. Fill in the [brackets], paste into ChatGPT, Claude, Gemini or Copilot, and check the answer before you use it.`) + `
 <div class="toolbar"><input id="pq" type="search" placeholder="Search prompts, e.g. invoice, lesson, CV" aria-label="Search prompts"></div><div class="chips" role="group" aria-label="Filter by job">${[['', `All (${all.length})`]].concat(jobs.map(j => [j, `${j} (${all.filter(x => x.job === j).length})`])).map(([v, t], i) => `<button type="button" class="chip${i ? '' : ' on'}" data-j="${e(v)}" aria-pressed="${i ? 'false' : 'true'}">${e(t)}</button>`).join('')}</div>
 <p class="meta" id="pcount" aria-live="polite"></p><div class="pgroups">${jobs.map(j => `<section class="pgroup" data-job="${e(j)}"><h2 class="h">${e(j)}</h2><div class="pgrid">${all.filter(x => x.job === j).map(pcard).join('')}</div></section>`).join('')}</div>
-<div class="callout info" style="margin:30px 0 70px;max-width:760px"><strong>Keep it safe.</strong> Don't paste passwords, card numbers or other people's private details into any AI tool, and check facts, figures and laws yourself before you use an answer.</div></main>
+<div class="callout info" style="display:block;margin:30px 0 40px;max-width:760px"><strong>Keep it safe.</strong> Don't paste passwords, card numbers or other people's private details into any AI tool, and check facts, figures and laws yourself before you use an answer.</div></main>
 <script>{const q=document.getElementById('pq'),cs=[...document.querySelectorAll('.pcard')],n=document.getElementById('pcount');let j='';
 function run(){const t=q.value.toLowerCase().trim();let k=0;cs.forEach(c=>{const ok=(!j||c.dataset.job===j)&&(!t||t.split(/\\s+/).every(w=>c.dataset.q.includes(w)));c.hidden=!ok;if(ok)k++});document.querySelectorAll('.pgroup').forEach(g=>{g.hidden=!g.querySelector('.pcard:not([hidden])')});n.textContent=k+' prompt'+(k===1?'':'s')}
 document.querySelectorAll('.chips .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chips .chip').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');j=b.dataset.j;run()}));q.addEventListener('input',run);run()}</script>` + footer()));
@@ -442,7 +428,7 @@ ${nav(k.slug)}<div class="kithead"><h1 class="h">${e(k.name)}</h1><p>${e(k.lead)
 
 // SEARCH, SITEMAP, RSS, LLMS, ROBOTS
 write('search.json', JSON.stringify(posts.map(p => ({ k: secBy[p.section].name, h: p.title, u: href(p.slug) })).concat([{ k: 'Free tools', h: 'Business kit: 9 free generators', u: 'business-kit.html' }], KIT.map(k => ({ k: 'Free tool', h: k.name, u: k.slug + '.html' })))));
-const urls = ['', 'latest', 'tools', 'freelance-rate-calculator', 'ai-prompts', 'excel-formula-finder', 'templates', 'business-kit', ...KIT.map(k => k.slug)].concat(liveSections.map(s => s.slug), posts.map(p => p.slug), ['about', 'contact', 'editorial-policy', 'privacy']);
+const urls = ['', 'latest', 'tools', 'freelance-rate-calculator', 'ai-prompts', 'excel-formula-finder', 'templates', 'business-kit', ...KIT.map(k => k.slug)].concat(liveSections.map(s => s.slug), posts.map(p => p.slug), ['about', 'contact', 'editorial-policy', 'privacy', 'terms']);
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(u => `<url><loc>${site.url}/${u}</loc>${bySlug[u] ? `<lastmod>${bySlug[u].updated || bySlug[u].date}</lastmod>` : ''}</url>`).join('\n')}\n</urlset>\n`);
 write('rss.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>${e(site.name)}</title><link>${site.url}/</link><description>${e(site.description)}</description><language>en-gb</language>\n${posts.slice(0, 30).map(p => `<item><title>${e(p.title)}</title><link>${site.url}/${p.slug}</link><guid>${site.url}/${p.slug}</guid><pubDate>${new Date(p.date + 'T' + (p.time || '09:00') + ':00Z').toUTCString()}</pubDate><description>${e(p.description)}</description></item>`).join('\n')}\n</channel></rss>\n`);
 write('llms.txt', `# ${site.name}\n\n> ${site.description}\n\nEditor: ${AUTHOR.name}. Every article lists its sources and the date they were checked. Full text: ${site.url}/llms-full.txt\n\n## Free tools\n\n${KIT.map(k => `- [${k.name}](${site.url}/${k.slug}): ${k.desc}`).join('\n')}\n\n${liveSections.map(s => `## ${s.name}\n\n${posts.filter(p => p.section === s.slug).map(p => `- [${p.title}](${site.url}/${p.slug}): ${p.description}`).join('\n')}`).join('\n\n')}\n`);

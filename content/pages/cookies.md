@@ -17,7 +17,7 @@ We use Vercel Web Analytics to see which pages are read. Vercel says it stores a
 
 ## Other companies
 
-Article photos load from Unsplash, which receives your IP address and browser details when the picture loads. We don't use this to track you.
+The pictures on our pages are our own drawings and load from this site, not from another company.
 
 ## If we show ads later
 

@@ -86,7 +86,7 @@ fieldset.kg{padding-top:12px}
 .kitsub{font:700 24px/1.2 var(--sans);letter-spacing:-.03em;margin:34px 0 0}
 @media(max-width:1180px){#kit[data-tool=timesheet]{grid-template-columns:minmax(0,1fr)}#kit[data-tool=timesheet] .kit-stick{position:static;max-height:none}}
 @media(max-width:1040px){#kit{grid-template-columns:minmax(0,1fr)}.kit-stick{position:static;max-height:none}
- .kit-bar{display:flex;position:sticky;bottom:0;z-index:15;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:#fff;margin:0 -32px;padding:10px 32px;font:700 16px/1.2 var(--sans)}.kit-bar .btn{background:#fff;color:var(--ink);border-color:#fff}.kit-bar.off{visibility:hidden}}
+ .kit-bar{display:flex;position:sticky;bottom:0;z-index:15;justify-content:space-between;align-items:center;gap:12px;background:var(--ink);color:#fff;margin:0 -28px;padding:10px 28px;font:700 16px/1.2 var(--sans)}.kit-bar .btn{background:#fff;color:var(--ink);border-color:#fff}.kit-bar.off{visibility:hidden}}
 @media(max-width:900px){.kit-bar{margin:0 -18px;padding:10px 18px}}
 @media(max-width:640px){
  .kit-stick{padding:12px;margin:0 -8px}.kg{padding:14px}.kfold{padding:0}.kfold>summary{padding:15px 14px}.kfold>:not(summary){margin-left:14px;margin-right:14px}
