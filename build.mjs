@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { KIT } from './content/kit.mjs';
 import { icon, iconFor, sectionIcon } from './icons.mjs';
+import { scene, hero } from './art3d.mjs';
 
 const site = JSON.parse(fs.readFileSync('content/site.json', 'utf8'));
 const OUT = 'dist';
@@ -188,7 +189,9 @@ fs.cpSync('static', OUT, { recursive: true });
     return `<section class="topic t-${s.slug}"><a href="${href(s.slug)}"><span><h3 class="h">${e(s.name)}</h3><span class="meta">${e(s.sub)}</span></span>${icon(sectionIcon(s.slug))}</a><ul>${ps.slice(0, 3).map(p => `<li><a href="${href(p.slug)}">${e(p.title)}</a></li>`).join('')}</ul></section>`;
   }).join('');
   const html = head({ title: site.homeTitle || `${site.name}: ${site.tagline}`, desc: site.homeDescription || site.description, canonical: '', schema: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url + '/', description: site.description }, { '@context': 'https://schema.org', '@type': 'Organization', name: site.name, url: site.url + '/', logo: site.url + '/logo-mark.svg' }] }) + bar('') + `
-<main class="wrap"><div class="intro"><h1>${e(site.tagline)}</h1><a href="editorial-policy.html" class="more">How we check our guides <span class="arr" aria-hidden="true">→</span></a></div>
+<section class="hero"><div class="wrap"><div class="htxt"><h1>${e(site.tagline)}</h1><p>Plain guides with sources, and free tools that do the paperwork.</p><div class="hbtns"><a class="btn btn-dark" href="latest.html">Read the newest guides</a><a class="btn" href="tools.html">Use the free tools</a></div></div>
+<div class="hart">${hero()}<button type="button" class="pause" data-motion aria-pressed="false">Pause motion</button></div></div></section>
+<main class="wrap">
 <div class="tiles">${tile(lead, { cls: 'big', dek: true, tag: 'h2' })}${rest.slice(0, 4).map(p => tile(p, { tag: 'h2' })).join('')}</div>
 <section class="block"><div class="sechead"><h2>Free tools, no sign-up</h2><a href="tools.html" class="more">All free tools <span class="arr" aria-hidden="true">→</span></a></div>
 <div class="toolrow">${strip.map(([u, h, d]) => `<a href="${u}"><span class="h">${h}</span><span class="meta">${d}</span></a>`).join('')}</div></section>
@@ -231,7 +234,7 @@ for (const p of posts) {
   const html = head({ title: (t + ' | ' + site.name).length <= 62 ? `${t} | ${site.name}` : t, desc: p.description, canonical: p.slug, image: og(p), type: 'article', schema }) + `<div class="progress" aria-hidden="true"></div>${bar(p.section)}
 <main style="padding-top:0"><header class="acover t-${p.section}"><div class="wrap"><div class="txt"><nav class="crumbs meta" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="${href(sec.slug)}">${e(sec.name)}</a></nav>
 ${p.kicker ? `<span class="k">${e(p.kicker)}</span>` : ''}<h1>${e(p.title)}</h1><p class="standfirst">${e(p.standfirst || p.description)}</p>
-<div class="byline"><a href="about.html">By ${e(AUTHOR.name)}</a><span>${p.updated ? 'Updated' : 'Published'} ${fmt(p.updated || p.date)}</span><span>${p.read}</span><span>Sources checked ${fmt(p.checked || p.updated || p.date)}</span></div></div>${icon(iconFor(p))}</div></header>
+<div class="byline"><a href="about.html">By ${e(AUTHOR.name)}</a><span>${p.updated ? 'Updated' : 'Published'} ${fmt(p.updated || p.date)}</span><span>${p.read}</span><span>Sources checked ${fmt(p.checked || p.updated || p.date)}</span></div></div>${scene(p.section, iconFor(p))}</div></header>
 <div class="wrap"><div class="tools"><button type="button" class="btn" data-save aria-pressed="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z" fill="none"/></svg><span>Save</span></button><button type="button" class="btn" data-share>Share</button>${(() => { const m = p.raw.match(/\(\/?files\/([\w.-]+\.xlsx)\)/); return m ? `<a class="btn dlmain" href="files/${m[1]}" download>Download the .xlsx (free)</a>` : ''; })()}</div>
 <div class="acols"><article class="body">
 ${p.takeaways?.length ? `<div class="takeaways"><span class="k">Key takeaways</span><ul>${p.takeaways.map(t => `<li>${inline(t)}</li>`).join('')}</ul></div>` : ''}
@@ -255,7 +258,7 @@ for (const s of liveSections) {
   const others = posts.filter(p => p.section !== s.slug).slice(0, 4);
   const html = head({ title: s.seoTitle || `${s.name} | ${site.name}`, desc: s.seoDescription || s.dek, canonical: s.slug, schema: [{ '@context': 'https://schema.org', '@type': 'CollectionPage', name: s.name, description: s.dek, url: `${site.url}/${s.slug}` }] }) + bar(s.slug) + `
 <section class="shero t-${s.slug}"><div class="wrap"><div><h1>${e(s.name)}</h1><p>${e(s.dek)}</p>
-${jobs.length > 1 ? `<div class="chips" role="group" aria-label="Find guides for your job"><button type="button" class="chip on" data-job="all" aria-pressed="true">All jobs</button>${jobs.map(j => `<button type="button" class="chip" data-job="${e(j)}" aria-pressed="false">${e(j)}</button>`).join('')}</div>` : `<span class="meta">${ps.length} ${ps.length === 1 ? 'guide' : 'guides'} · updated ${fmt(ps[0].updated || ps[0].date)}</span>`}</div>${icon(sectionIcon(s.slug))}</div></section>
+${jobs.length > 1 ? `<div class="chips" role="group" aria-label="Find guides for your job"><button type="button" class="chip on" data-job="all" aria-pressed="true">All jobs</button>${jobs.map(j => `<button type="button" class="chip" data-job="${e(j)}" aria-pressed="false">${e(j)}</button>`).join('')}</div>` : `<span class="meta">${ps.length} ${ps.length === 1 ? 'guide' : 'guides'} · updated ${fmt(ps[0].updated || ps[0].date)}</span>`}</div>${scene(s.slug)}</div></section>
 <main class="wrap" style="padding-top:48px">
 ${s.guide ? `<div class="sguide">${s.guide.map(g => `<p>${g}</p>`).join('')}</div>` : ''}
 ${tile(feat, { cls: 'wide', dek: true, tag: 'h2' })}

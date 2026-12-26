@@ -1,6 +1,6 @@
 // Cover art: one drawn icon per post, chosen from the title. No photos, so nothing can go missing.
 // To choose one by hand, add "icon": "<name>" to the post's front matter.
-const s = d => `<path d="${d}"/>`, f = d => `<path class="fi" d="${d}"/>`;
+const s = d => `<path class="ln" pathLength="1" d="${d}"/>`, f = d => `<path class="fi" d="${d}"/>`;
 export const ICONS = {
   mail: f('M6 14h36v24H6z') + s('M6 14h36v24H6zM6 15l18 14 18-14'),
   play: f('M5 11h38v26H5z') + s('M5 11h38v26H5zM20 18l10 6-10 6z'),

@@ -48,6 +48,8 @@ where possible.
 - No photos. Every post card and article top is a coloured cover made by the build: topic colour + title + drawn icon. This is why nothing can show as broken. Don't bring photos back.
 - Topic colours are set once in static/styles.css (`.t-<section slug>`; the same two colours are in content/site.json). Keep text contrast at 4.5:1 or more.
 - The icon is chosen from the title in icons.mjs. To pick one by hand add "icon": "<name>" to the front matter; look at the names in icons.mjs.
+- 3D drawings are made in code in art3d.mjs: one scene per topic (SCENES), a floating tile with the post's own icon, and hero() for the homepage. No image or video files.
+- Motion: article and topic drawings move for about 4 seconds when the page opens, then stop. Only the homepage scene keeps moving, and it must keep its Pause button. Everything stops for people who turn motion off on their device. Don't add motion next to text that people are reading.
 - image, imageAlt and imageCredit are not used any more. New posts don't need them.
 - Tables with three or more columns turn into small cards on phones by themselves. Keep column names short.
 - After adding a post or changing a title, make the share picture: `node build.mjs && python3 tools/make_covers.py && node build.mjs`, and commit static/og/<slug>.png. For a changed title, delete the old picture first. A post without one shares the general picture.

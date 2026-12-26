@@ -16,6 +16,12 @@
   function closeDrawer(){if(dr)dr.classList.remove('open')}
   $$('[data-open-menu]').forEach(function(b){b.addEventListener('click',function(){dr.classList.add('open')})});
   if(dr){$('[data-close-menu]').addEventListener('click',closeDrawer);dr.addEventListener('click',function(e){if(e.target===dr)closeDrawer()});dr.addEventListener('keydown',function(e){if(e.key==='Escape')closeDrawer()})}
+  // homepage motion: a Pause button, remembered on this device
+  var mo=$('[data-motion]');
+  if(mo){var setMo=function(off){document.documentElement.classList.toggle('still',off);mo.setAttribute('aria-pressed',off);mo.textContent=off?'Play motion':'Pause motion';store.set('ss-still',off?'1':'0')};if(store.get('ss-still')==='1')setMo(true);
+    mo.addEventListener('click',function(){setMo(!document.documentElement.classList.contains('still'))});if(matchMedia('(prefers-reduced-motion:reduce)').matches)mo.hidden=true}
+  // touch screens have no pointer, so a card's icon is drawn once when it scrolls in
+  if(window.IntersectionObserver&&matchMedia('(hover:none)').matches){var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('seen');io.unobserve(x.target)}})},{threshold:.6});$$('.tile').forEach(function(t){io.observe(t)})}
   // article
   var bar=$('.progress');
   if(bar){var onS=function(){var d=document.documentElement,m=d.scrollHeight-innerHeight;bar.style.width=(m>0?Math.min(100,scrollY/m*100):0)+'%'};addEventListener('scroll',onS,{passive:true});onS()}
