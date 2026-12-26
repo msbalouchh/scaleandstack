@@ -6,7 +6,7 @@
  "seoTitle": "Fake invoice scam: how to spot and stop it",
  "description": "A fake invoice scam tricks you into paying a criminal, often by changing a supplier's bank details. Warning signs, a simple check and where to report it.",
  "standfirst": "Criminals pose as suppliers and ask you to pay a new bank account. One phone call to a number you already have stops most of these scams. Here's the process to put in place today.",
- "date": "2026-12-17", "updated": "2026-12-19",
+ "date": "2026-12-17", "updated": "2026-12-26",
  "time": "08:08",
  "image": "https://images.unsplash.com/photo-1614064548237-096f735f344f",
  "imageAlt": "Padlock on a laptop with light trails",
@@ -86,7 +86,17 @@ Put this simple process in place and follow it every time, however small the bus
 | Invoice for an unknown service | Don't pay. Check with whoever would have ordered it |
 | Email from the boss asking for a quick transfer | Confirm by phone or in person, not by replying |
 
-Some fake bills are copies of real ones: the same supplier, amount and invoice number, sometimes with one letter added or new bank details. Before each payment run, check your list for repeats. Our guide to [finding duplicate invoices in Excel](/find-duplicate-invoices-excel) has the formulas and a free checker file.
+## How do you prevent duplicate invoice fraud?
+
+Some fake bills are copies of real ones: the same supplier, amount and invoice number, sometimes with one letter added, a space at the end or new bank details. Others are honest mistakes, such as a supplier sending the same bill by post and by email. Either way, the money is hard to get back once it's paid. These checks catch most of them:
+
+1. **Log every invoice in one list** before anyone pays it, with the supplier, invoice number, date, amount and bank details.
+2. **Check that list for repeats before each payment run.** Compare the supplier and invoice number together, and look again at bills from the same supplier with the same amount a few days apart.
+3. **Clean the invoice number before you compare.** Remove spaces, dashes and slashes and use capitals, or "AB-241" and "ab 241" will look like two different bills.
+4. **Mark each invoice as paid** with the date and payment reference, so nobody pays a second copy that arrives later.
+5. **Treat a copy with new bank details as a warning sign**, not a correction. Use the phone check above before paying anything.
+
+Our guide to [finding duplicate invoices in Excel](/find-duplicate-invoices-excel) has the formulas and a free checker file that does steps 2 and 3 for you.
 
 ## How to protect your email and payments
 
