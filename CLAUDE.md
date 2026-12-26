@@ -76,3 +76,9 @@ gives it. email: empty until the owner gives a contact address (then add it to t
 - `static/cookies.js` is the cookie popup, the same file on all six blogs. The cookie policy page is `content/pages/cookies.md`.
 - No optional cookies are used today, so the popup is a short notice. When the AdSense client id is set in the site settings, the build switches it to Accept / Reject and holds back every ad request until the reader accepts.
 - Before setting that id, or adding any other tracker, embed or cookie: update the cookie policy and privacy pages first, and use a consent tool certified by Google for personalised ads in the UK, EEA and Switzerland (AdSense > Privacy & messaging). Never run two consent popups at once.
+
+## Diagrams and practice files (added 26 Dec 2026)
+- In a post: `:::diagram name`, then the caption, then `:::`. Drawings live in diagrams.mjs as HTML with real text, so they fit phones and screen readers. The build stops on an unknown name.
+- Bars and ranges must be drawn to scale. Drawn app windows must say "drawing, not a screenshot" in the caption. Made-up examples must say so.
+- tools/make_workbooks.py makes the XLOOKUP, first customers and idea validation files. After running it, recalculate the last two so previews show numbers.
+- update-chrome-critical-flaw-december-2026 is now the lasting "how to update Chrome" guide. When Google releases a new stable version, update its version table, takeaways and dates. Keep the address.

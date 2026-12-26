@@ -2,132 +2,187 @@
  "slug": "update-chrome-critical-flaw-december-2026",
  "section": "fix-it",
  "quick": true,
- "kicker": "Security update",
- "title": "Update Chrome now: version 159.0.8154.112 fixes a critical flaw",
- "seoTitle": "Update Chrome now: critical flaw, Dec 2026",
- "description": "Google released a Chrome update on 17 December 2026 that fixes 16 flaws, one critical. Check your version number, update in a minute and see who is affected.",
- "standfirst": "Having 'Chrome 159' isn't enough, because an earlier 159 came out two days before. Check the last digits.",
+ "kicker": "How-to",
+ "title": "How to update Chrome, check your version and fix an update that fails",
+ "seoTitle": "How to update Chrome and check your version",
+ "description": "Update Chrome on a computer, Android phone or iPhone, check you have the safe version number, and fix error codes 3, 4, 7, 10, 11 and 12 when it fails.",
+ "standfirst": "Three clicks and a restart. Then compare one number, because 'I updated it' and 'it is updated' are not always the same.",
  "time": "20:44",
- "image": "https://images.unsplash.com/photo-1499750310107-5fef28a66643",
- "imageAlt": "A laptop, white mug and phone on a table",
- "imageCredit": "https://unsplash.com/photos/macbook-pro-white-ceramic-mugand-black-smartphone-on-table-cckf4TsHAuw",
  "takeaways": [
-  "You want version 159.0.8154.112 or higher on Windows, Mac, Linux and Android.",
-  "The update fixes 16 security flaws: 1 critical, 13 high, 1 medium and 1 low.",
-  "Google's notice doesn't say the flaws are being used in attacks.",
-  "Chrome may have downloaded the fix already, but it only works after you relaunch."
+  "Three-dot menu, Help, About Google Chrome, then Relaunch. The update does not count until Chrome restarts.",
+  "On 26 December 2026 the newest stable Chrome for Windows, Mac, Linux and Android is 159.0.8154.112 (some computers show .113).",
+  "That version fixes 16 security flaws, one of them critical. An earlier 159 does not.",
+  "New versions of Chrome do not support Windows 8.1 or older, or macOS 12 or older."
  ],
  "faq": [
   {
-   "q": "Which Chrome version is safe?",
-   "a": "159.0.8154.112 or higher on Windows, Mac, Linux and Android. Managed computers on the Extended Stable channel need 156.0.8078.159."
-  },
-  {
-   "q": "Is this Chrome flaw being exploited?",
-   "a": "Google's 17 December notice doesn't say so. It holds back details until most people have updated, so it's still best to update now."
+   "q": "Which Chrome version is safe right now?",
+   "a": "On 26 December 2026: 159.0.8154.112 or higher on Windows, Mac, Linux and Android. Most Chromebooks need 158.0.8127.138, and managed computers on Extended Stable need 156.0.8078.159. New versions come out often, so check the About page rather than a number you read a month ago."
   },
   {
    "q": "Will I lose my tabs if I relaunch Chrome?",
-   "a": "Chrome reopens your normal tabs and windows. Incognito windows don't come back, so save anything in them first."
+   "a": "No. Google says Chrome saves your open tabs and windows and opens them again. Incognito windows do not come back, so finish anything there first."
+  },
+  {
+   "q": "Does Chrome update by itself?",
+   "a": "Usually, yes. It updates in the background when you close and reopen it. If you leave Chrome open for weeks, the update waits until you relaunch."
+  },
+  {
+   "q": "Is the December 2026 flaw being used in attacks?",
+   "a": "Google's notice of 17 December does not say so. It says details may stay private until most people have updated."
   },
   {
    "q": "Do I need to update Edge, Brave or Opera too?",
-   "a": "They are built on the same Chromium code, so check for updates there as well. Each company releases its own version with its own number."
+   "a": "Yes, separately. They are built on the same Chromium code, but each company releases its own version with its own number."
   }
  ],
  "sources": [
   {
-   "name": "Google Chrome Releases: Stable update for desktop (17 December 2026)",
-   "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html"
-  },
-  {
-   "name": "Google Chrome Releases: Extended Stable update for desktop",
-   "url": "https://chromereleases.googleblog.com/2026/12/extended-stable-update-for-desktop_01884818848.html"
-  },
-  {
-   "name": "Google Chrome Releases: Chrome for Android update",
-   "url": "https://chromereleases.googleblog.com/2026/12/chrome-for-android-update_01616861603.html"
-  },
-  {
-   "name": "Google Help: update Google Chrome",
+   "name": "Google Help: update Google Chrome (computer, Android, iPhone)",
    "url": "https://support.google.com/chrome/answer/95414"
   },
   {
-   "name": "eSecurity Planet: which December build fixes it (17 December 2026)",
-   "url": "https://www.esecurityplanet.com/threats/news-chrome-security-update-december-17-2026/"
+   "name": "Google Help: fix Chrome update problems",
+   "url": "https://support.google.com/chrome/answer/111996"
+  },
+  {
+   "name": "Google: Chrome system requirements",
+   "url": "https://support.google.com/chrome/a/answer/7100626"
+  },
+  {
+   "name": "Chrome Releases: Stable update for desktop (17 December 2026)",
+   "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-desktop_01147941507.html"
+  },
+  {
+   "name": "Chrome Releases: Extended Stable (17 December 2026)",
+   "url": "https://chromereleases.googleblog.com/2026/12/extended-stable-update-for-desktop_01884818848.html"
+  },
+  {
+   "name": "Chrome Releases: Android (17 December 2026)",
+   "url": "https://chromereleases.googleblog.com/2026/12/chrome-for-android-update_01616861603.html"
+  },
+  {
+   "name": "Chrome Releases: ChromeOS (18 December 2026)",
+   "url": "https://chromereleases.googleblog.com/2026/12/stable-channel-update-for-chromeos_0949362430.html"
+  },
+  {
+   "name": "Google Help: update your Chromebook",
+   "url": "https://support.google.com/chromebook/answer/177889"
   }
  ],
  "date": "2026-12-18",
- "checked": "2026-12-18"
+ "checked": "2026-12-26",
+ "icon": "browser",
+ "updated": "2026-12-26"
 }
 ---
-To **update Chrome** on a computer, open the three-dot menu, choose **Help**, then **About Google Chrome**, and press **Relaunch**. You want version **159.0.8154.112** or higher. Google released it on 17 December 2026 to fix 16 security flaws, including one rated critical. It takes about a minute.
-
-Don't stop at "159". Another Chrome 159 update came out on 15 December, so you need to compare the whole number.
-
-## Which Chrome version do you need?
-
-| Device | Version with the fix |
-|---|---|
-| Windows | 159.0.8154.112 or .113 |
-| Mac | 159.0.8154.112 or .113 |
-| Linux | 159.0.8154.112 |
-| Android | 159.0.8154.112 |
-| Managed Windows or Mac on Extended Stable | 156.0.8078.159 |
-
-**How to compare:** read the number from left to right and stop at the first part that differs. 159.0.8154.113 is newer than .112, so it's fine. If the third part is lower than 8154 and the first part is 159, you still need the update.
-
-Google says the update will reach everyone over the coming days and weeks. Opening the About page makes Chrome check straight away.
+To **update Chrome** on a computer, open the three-dot menu, choose **Help**, then **About Google Chrome**, and select **Relaunch**. Then look at the version number on that same page. On 26 December 2026 you want **159.0.8154.112** or higher on Windows, Mac and Linux. It takes about a minute.
 
 ## How do you update Chrome on a computer?
 
-1. Open Chrome and select the **three-dot menu** at the top right.
-2. Choose **Help**, then **About Google Chrome**.
-3. Wait while Chrome checks. The version number is under the Chrome name.
-4. Select **Relaunch**. If there is no Relaunch button, you already have the latest version Chrome can find.
-5. Go back to the About page and check the number against the table.
-
-:::warning Save Incognito work first
-Chrome reopens your normal tabs after a relaunch. It does not reopen Incognito windows.
+:::diagram chrome-steps
+A simplified drawing, not a screenshot. Your Chrome may look a little different.
 :::
 
-On Android, open the Play Store, search for Chrome and tap **Update** if you see it.
+1. Open Chrome and select the **three-dot menu** at the top right.
+2. Choose **Help**, then **About Google Chrome**. Opening this page makes Chrome look for an update.
+3. Wait for the check to finish, then select **Relaunch**.
+4. Open the About page again and read the number.
 
-## What if the update doesn't appear?
+If there is no Relaunch button, Chrome has found nothing newer. That is normal when you are up to date. It can also happen in the first days of a release, because Google sends new versions out in stages.
 
-| What you see | What to do |
+:::warning Finish Incognito work first
+Your normal tabs and windows open again after a relaunch. Incognito windows do not.
+:::
+
+## How do you update Chrome on a phone?
+
+| Device | Steps | Needs |
+|---|---|---|
+| Android | Play Store → your profile picture → **Manage apps & device** → Updates available → **Update** next to Chrome | Android 10 or later |
+| iPhone or iPad | App Store → your profile picture → scroll to the updates → **Update** next to Chrome | iOS 18 or later |
+| Chromebook | It checks and downloads by itself when online. Restart it to finish | A Chromebook that still gets updates |
+
+To see the version on Android, open Chrome, then the three-dot menu, **Settings**, **About Chrome**.
+
+## Which version should you have?
+
+These are the newest stable versions on 26 December 2026.
+
+| Device | Version | Released |
+|---|---|---|
+| Windows and Mac | 159.0.8154.112 or .113 | 17 December |
+| Linux | 159.0.8154.112 | 17 December |
+| Android | 159.0.8154.112 | 17 December |
+| Most Chromebooks | 158.0.8127.138 | 18 December |
+| Managed Windows or Mac on Extended Stable | 156.0.8078.159 | 17 December |
+
+Extended Stable is a slower version that some companies use. Its lower first number is not a problem: Google adds the security fixes to it too. The same goes for the Chromebook number.
+
+### How to compare two version numbers
+
+Read from left to right. Stop at the first part that is different. The higher one is newer.
+
+:::diagram chrome-version
+"159.0.8154.90" is an example, to show how to compare. "I have 159" is not enough, because more than one 159 was released.
+:::
+
+## What if Chrome won't update?
+
+Start with the message you see.
+
+| Message | What it means | What to do |
+|---|---|---|
+| Updates are disabled by administrator | Your work or school controls Chrome | Ask IT. Give them the version number you need |
+| Error 3 or 11: update server not available | Chrome could not reach Google | Check your internet, then your firewall or antivirus settings |
+| Error 4 or 10: update check failed to start | The updater did not run | Restart the computer and try again |
+| Error 7 or 12: download failed | The file did not arrive | Try another network, then check firewall and antivirus settings |
+| This computer will no longer receive updates | The system is too old | See the next section |
+
+Still stuck? Work through these in order and stop when one works:
+
+1. **Restart the computer**, then open the About page again.
+2. **Check your security software.** Google says the addresses `tools.google.com` and `dl.google.com` must not be blocked.
+3. **Scan for malware.** Unwanted software can stop updates.
+4. **Install Chrome again.** Turn on sync, or export your bookmarks and passwords, before you remove it. Then download it from google.com/chrome and nowhere else.
+
+## Is your computer too old for Chrome?
+
+| System | Works with new Chrome versions? |
 |---|---|
-| "Your browser is managed by your organization" | Ask your IT team. Give them the version number you need |
-| An older number and no Relaunch button | Close Chrome fully, open it and visit the About page again. Then try later, since the release is gradual |
-| An update error | Restart the computer, check the internet connection and try again |
-| The computer is too old for new Chrome versions | Stop using Chrome there for banking, email and work until you can move to a supported system |
-| You only use Edge, Brave or Opera | Open that browser's own About page and update it |
+| Windows 10 and 11 | Yes |
+| Windows 7, 8 and 8.1 | No. Chrome 109, from January 2023, was the last one |
+| macOS 13 and later | Yes |
+| macOS 12 and earlier | No |
 
-## What does the update fix?
+An old Chrome still opens websites, which is why people keep using it. But it gets no new security fixes. Don't use it for banking, email or work. If the computer can't take a newer system, use a newer device for those jobs.
 
-The critical flaw is CVE-2026-155242, a "use after free" bug in FileAPI, the part of Chrome that handles files. In this type of bug, a program goes on using memory it has already given up, and an attacker may be able to take advantage of that.
+## What did the December 2026 update fix?
 
-| Severity | Number of flaws |
-|---|---|
-| Critical | 1 |
-| High | 13 |
-| Medium | 1 |
-| Low | 1 |
+The update of 17 December fixed 16 security flaws: 1 critical, 13 high, 1 medium and 1 low. The critical one is CVE-2026-155242, in the part of Chrome that handles files. It is a "use after free" bug, which means the browser goes on using a piece of memory it has already given up. An attacker may be able to take advantage of that.
 
-Google's notice **doesn't say** anyone is using these flaws in attacks. It also says details may stay private until most people have updated. That's a good reason to update before the details come out.
+Google's notice does not say anyone is using these flaws in attacks. It does say the details may stay private until most people have the fix, so it's better to update before they come out.
 
-## For a small team: a five-minute check
+## How to check a whole team in five minutes
 
-Send this to everyone who uses a work computer:
+Ask for the number, not for "done". The number shows who is still behind.
 
 ```
 Please update Chrome today.
 1. Three-dot menu > Help > About Google Chrome
-2. Press Relaunch (save any Incognito work first)
-3. Reply with the version number you see
+2. Press Relaunch (finish any Incognito work first)
+3. Open the About page again and reply with the full version number
 You need 159.0.8154.112 or higher.
 ```
 
-Ask for the number, not "done". It shows you who is still behind. Keep a list with the person, device, version and date, and chase anyone who hasn't answered by the next working day.
+Write down the person, device, version and date. Ask again the next working day if someone hasn't replied. Then make it a habit: check once a month, and straight away when a critical flaw is in the news.
 
-Never update from a pop-up on a website, an email link or a phone call. Real Chrome updates come through the menu above or your phone's app store. Fake "your browser is out of date" pages are a common trick, and our guide to [business email compromise](/business-email-compromise) has a checklist for other messages that push you to act fast. While you're at it, turn on [two-step verification](/two-step-verification-guide) for your main accounts.
+## How do you spot a fake update?
+
+A web page can't tell you that Chrome needs an update. Real updates come from the Chrome menu, the Play Store or the App Store.
+
+- **Never** download "Chrome" from a pop-up, an email link or a chat message.
+- **Never** let a caller "help" you update it.
+- If a page won't let you leave, close Chrome and open it again.
+
+Our [business email compromise checklist](/business-email-compromise) covers other messages that push you to act fast. While you're here, turn on [two-step verification](/two-step-verification-guide) for your main accounts.

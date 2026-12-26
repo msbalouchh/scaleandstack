@@ -5,138 +5,215 @@
  "quick": true,
  "title": "XLOOKUP vs VLOOKUP: which one to use, with real examples",
  "seoTitle": "XLOOKUP vs VLOOKUP: differences and examples",
- "description": "XLOOKUP vs VLOOKUP explained: what each does, the key differences, which Excel and Google Sheets versions have XLOOKUP, and formulas you can copy.",
- "standfirst": "XLOOKUP fixes VLOOKUP's biggest traps. Here is how both work, when you still need VLOOKUP, and formulas to copy.",
+ "description": "XLOOKUP vs VLOOKUP with pictures: how each one works, seven tested examples on one small table, the errors you will meet and a free practice file.",
+ "standfirst": "See what each formula really does, on one small table. Then practise in a free file that checks your answers.",
  "date": "2026-12-17",
  "time": "08:20",
- "image": "https://images.unsplash.com/photo-1784334312040-5b3d4cf78b88",
- "imageAlt": "Hand operating a laptop showing a data spreadsheet on a desk",
- "imageCredit": "https://unsplash.com/photos/hand-operating-laptop-displaying-data-spreadsheet-on-a-desk-qLf_ML_Rfq8",
  "takeaways": [
   "Use XLOOKUP if everyone who opens the file has Excel 2021 or later, Microsoft 365, Excel for the web or Google Sheets.",
-  "XLOOKUP finds an exact match by default; VLOOKUP looks for an approximate match unless you add FALSE.",
-  "XLOOKUP can look left, return several columns and show your own message when nothing is found.",
-  "Use VLOOKUP only when the file must work in Excel 2019 or earlier."
+  "XLOOKUP looks for an exact match unless you say otherwise. VLOOKUP does the opposite: leave out FALSE and it can return a wrong answer with no error.",
+  "XLOOKUP can look left, return several columns, search from the bottom and show your own message.",
+  "For Excel 2019 or earlier, use VLOOKUP with FALSE, or INDEX and MATCH."
  ],
  "faq": [
-  {"q": "Is XLOOKUP available in Excel 2016 or 2019?", "a": "No. Microsoft's help page says XLOOKUP is not available in Excel 2016 and Excel 2019. It is in Microsoft 365, Excel 2021, Excel 2024, Excel for the web and the mobile apps."},
-  {"q": "Does Google Sheets have XLOOKUP?", "a": "Yes. Google Sheets has an XLOOKUP function with the same idea: search key, lookup range, result range, then optional missing value, match mode and search mode."},
-  {"q": "Why does my VLOOKUP return the wrong value?", "a": "The most common reason is a missing FALSE at the end. Without it, VLOOKUP uses approximate match, which can return a nearby value instead of an error. Add FALSE for an exact match."},
-  {"q": "Is XLOOKUP slower than VLOOKUP?", "a": "For everyday spreadsheets you will not notice a difference. On very large, sorted lists, XLOOKUP's binary search mode can make lookups faster."}
+  {
+   "q": "Is XLOOKUP available in Excel 2016 or 2019?",
+   "a": "No. Microsoft says XLOOKUP is not available in Excel 2016 and Excel 2019. You may still meet it there in a file someone made in a newer version."
+  },
+  {
+   "q": "Does Google Sheets have XLOOKUP?",
+   "a": "Yes. It works the same way, with the same match and search settings. Google calls the parts search_key, lookup_range, result_range, missing_value, match_mode and search_mode."
+  },
+  {
+   "q": "Why does my VLOOKUP return the wrong value?",
+   "a": "Most often because FALSE is missing at the end. Without it, VLOOKUP looks for a near match and expects a sorted list. The second common reason is that someone added a column, so the column number now points at the wrong one."
+  },
+  {
+   "q": "Is XLOOKUP case-sensitive?",
+   "a": "No. Like VLOOKUP, it treats 'desk', 'Desk' and 'DESK' as the same."
+  },
+  {
+   "q": "Can XLOOKUP return more than one match?",
+   "a": "No. It returns one match: the first, or the last if you set search_mode to -1. To list every match, use FILTER. To add them up, use SUMIFS."
+  }
  ],
  "sources": [
-  {"name": "Microsoft: XLOOKUP function", "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"},
-  {"name": "Microsoft: VLOOKUP function", "url": "https://support.microsoft.com/en-us/office/vlookup-function-0bbc8083-26fe-4963-8ab8-93a18ad188a1"},
-  {"name": "Google: XLOOKUP in Google Sheets", "url": "https://support.google.com/docs/answer/12405947"}
- ]
+  {
+   "name": "Microsoft: XLOOKUP function",
+   "url": "https://support.microsoft.com/en-us/office/xlookup-function-b7fd680e-6d10-43e6-84f9-88eae8bf5929"
+  },
+  {
+   "name": "Microsoft: VLOOKUP function",
+   "url": "https://support.microsoft.com/en-us/office/vlookup-function-0bbc8083-26fe-4963-8ab8-93a18ad188a1"
+  },
+  {
+   "name": "Google: XLOOKUP in Google Sheets",
+   "url": "https://support.google.com/docs/answer/12405947"
+  }
+ ],
+ "updated": "2026-12-26",
+ "checked": "2026-12-26"
 }
 ---
-Use XLOOKUP if your version of Excel has it, and VLOOKUP only when the file must work in older Excel. XLOOKUP finds an exact match by default, can look to the left, can return several columns at once and lets you choose what to show when nothing is found.
+Use XLOOKUP if everyone who opens the file has Excel 2021 or later, Microsoft 365, Excel for the web or Google Sheets. Use VLOOKUP only when the file must work in Excel 2019 or earlier. Both find a value in one column and bring back something from the same row. XLOOKUP does it with fewer traps.
 
-According to Microsoft, XLOOKUP is in Microsoft 365, Excel 2021, Excel 2024, Excel for the web and the mobile apps, but not in Excel 2016 or Excel 2019.
+You can [download the practice file (.xlsx)](/files/xlookup-practice.xlsx) with every table and formula on this page. Type your own formula and it tells you if the answer is right.
 
-## The quick comparison
+## What is the difference?
+
+Here both formulas find the price of product A102.
+
+:::diagram lookup-how
+Blue is where the formula searches. Green is what it brings back. Red is the wrong column.
+:::
+
+```formula
+=VLOOKUP("A102", A2:C7, 3, FALSE)
+```
+
+```formula
+=XLOOKUP("A102", A2:A7, C2:C7, "Not found")
+```
+
+Both give **120**. The difference shows up later, when the sheet changes.
 
 | | XLOOKUP | VLOOKUP |
 |---|---|---|
-| Default match | Exact | Approximate, unless you add FALSE |
-| Look to the left | Yes | No, the lookup column must be first |
-| Return several columns | Yes, from one formula | No, one column per formula |
-| Breaks if you insert a column | No | Often, because it uses a column number |
-| Custom "not found" message | Built in | Needs IFERROR or IFNA around it |
-| Search from the bottom up | Yes | No |
-| Works in Excel 2019 and earlier | No | Yes |
+| Normal match | Exact | Near match, unless you add FALSE |
+| Can look left | Yes | No, it searches the first column only |
+| Several columns at once | Yes, one formula | One column for each formula |
+| Someone adds a column | Still right | Often wrong, because it counts columns |
+| Your own "not found" text | Built in | Needs IFNA around it |
+| Search from the bottom | Yes | No |
+| Works in Excel 2016 and 2019 | No | Yes |
 
-## How VLOOKUP works
+## Why does VLOOKUP return the wrong answer?
 
-```formula
-=VLOOKUP(lookup_value, table_array, col_index_num, [range_lookup])
-```
+This is the mistake that costs people the most, because nothing looks broken.
 
-VLOOKUP searches the first column of a table and returns a value from the column number you give it. To find the price of product code A102 in a table in A2:C100, where price is the third column:
-
-```formula
-=VLOOKUP("A102", A2:C100, 3, FALSE)
-```
-
-:::warning The FALSE that catches everyone
-If you leave out the last argument, VLOOKUP uses approximate match. On an unsorted list this can return a wrong value instead of an error, which is worse because it looks right. Always add FALSE unless you really want approximate match.
+:::diagram lookup-trap
+The names are not in A to Z order. Without FALSE, VLOOKUP expects a sorted list and stops in the wrong place.
 :::
 
-## How XLOOKUP works
+Zoe's score is 10. VLOOKUP without FALSE says 50. There is no error and no warning, only a wrong number in your report. **Always end VLOOKUP with FALSE** unless you want a near match on a sorted list.
 
-Microsoft gives the syntax as:
+## How do you write an XLOOKUP?
 
 ```formula
 =XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found], [match_mode], [search_mode])
 ```
 
-Instead of a table and a column number, you point to the column to search and the column to return. The same price lookup becomes:
+Read it as a sentence: *find this, in this column, and give me what is in that column.* The first three parts are needed. The last three are optional.
+
+| Optional part | What you can type |
+|---|---|
+| if_not_found | Any text, such as "Not found". Leave it out and you get #N/A |
+| match_mode | `0` exact (normal), `-1` exact or next smaller, `1` exact or next larger, `2` wildcards |
+| search_mode | `1` first to last (normal), `-1` last to first, `2` or `-2` fast search on a sorted list |
+
+Microsoft warns that `2` and `-2` give invalid results if the list is not sorted. Most people never need them.
+
+## Seven XLOOKUP examples to copy
+
+Examples 1, 2, 3 and 6 use this table in cells A1:D7.
+
+| Code (A) | Product (B) | Price (C) | Stock (D) |
+|---|---|---|---|
+| A101 | Desk lamp | 25 | 14 |
+| A102 | Office chair | 120 | 6 |
+| A103 | Standing desk | 340 | 3 |
+| A104 | Monitor stand | 45 | 20 |
+| A105 | Desk mat | 18 | 35 |
+| A106 | Filing box | 12 | 0 |
+
+### 1. Find a price from a code
 
 ```formula
-=XLOOKUP("A102", A2:A100, C2:C100, "Not found")
+=XLOOKUP("A102", A2:A7, C2:C7, "Not found")
 ```
 
-Because you point at the return column directly, inserting a new column in the middle of the table does not break the formula.
+Answer: **120**. In your own sheet, use a cell such as `F2` in place of `"A102"`.
 
-### The optional settings
-
-- **if_not_found**: what to show when there is no match. If you leave it out, you get #N/A.
-- **match_mode**: 0 for exact match (the default), -1 for exact or the next smaller item, 1 for exact or the next larger item, and 2 for wildcard matching with `*`, `?` and `~`.
-- **search_mode**: 1 searches from first to last (the default) and -1 from last to first. 2 and -2 use a faster binary search, but Microsoft warns the list must be sorted first or the results will be wrong.
-
-## Five XLOOKUP examples you can copy
-
-### 1. Look to the left
-
-Find a customer's name (column A) from their email address (column C):
+### 2. Look to the left
 
 ```formula
-=XLOOKUP(F2, C2:C500, A2:A500, "No customer")
+=XLOOKUP("Desk mat", B2:B7, A2:A7, "Not found")
 ```
 
-VLOOKUP cannot do this without moving columns around.
+Answer: **A105**. The code sits to the left of the name, so VLOOKUP can't do this.
 
-### 2. Return several columns at once
-
-Return name and department (columns B and C) for an employee ID:
+### 3. Bring back several columns
 
 ```formula
-=XLOOKUP(F2, A2:A200, B2:C200)
+=XLOOKUP("A104", A2:A7, B2:D7)
 ```
 
-The answer spills into two cells. Make sure the cells to the right are empty, or you will see a #SPILL! error. Our guide to [fixing the #SPILL! error](/excel-spill-error-fix) explains what to do.
+Answer: **Monitor stand, 45, 20**, in three cells. Keep the cells to the right empty, or you get a #SPILL! error. Here is [how to fix #SPILL!](/excel-spill-error-fix).
 
-### 3. Find the most recent entry
+### 4. Find a customer's last order
 
-Find the last order for a customer in a list sorted by date, by searching from the bottom up:
+With customers in B2:B6 (Sara, Imran, Sara, Lena, Sara) and amounts in C2:C6 (80, 150, 60, 210, 95), oldest first:
 
 ```formula
-=XLOOKUP(F2, B2:B1000, D2:D1000, "No orders", 0, -1)
+=XLOOKUP("Sara", B2:B6, C2:C6, "No orders", 0, -1)
 ```
 
-### 4. Grade bands with "next smaller" match
+Answer: **95**, her last order. Without the `-1` you get 80, her first.
 
-With minimum scores in A2:A6 (0, 40, 50, 60, 70) and grades in B2:B6:
+### 5. Find the right band
+
+With "order total from" in A2:A5 (0, 50, 100, 250) and the discount in B2:B5 (0%, 5%, 10%, 15%):
 
 ```formula
-=XLOOKUP(F2, A2:A6, B2:B6, , -1)
+=XLOOKUP(180, A2:A5, B2:B5, , -1)
 ```
 
-A score of 55 returns the grade for 50, the next smaller item.
+Answer: **10%**. 180 is not in the list, so `-1` takes the next smaller number, 100. This works for tax bands, grades and delivery prices too.
 
-### 5. Partial matches with wildcards
-
-Find the first product whose name contains "desk":
+### 6. Search for part of a word
 
 ```formula
-=XLOOKUP("*desk*", B2:B300, C2:C300, "None", 2)
+=XLOOKUP("*desk*", B2:B7, C2:C7, "None", 2)
 ```
 
-## XLOOKUP in Google Sheets
+Answer: **25**, the price of Desk lamp. The stars mean "anything can be here". It stops at the first match, so Standing desk and Desk mat are not shown.
 
-Google Sheets has its own XLOOKUP. Google's help page gives the syntax as `XLOOKUP(search_key, lookup_range, result_range, missing_value, match_mode, search_mode)`, with exact match and first-to-last search as the defaults. The examples above work the same way in Sheets.
+### 7. Look down and across together
 
-## When to still use VLOOKUP
+With months in B1:D1, products in A2:A4 and sales in B2:D4:
 
-Stick with VLOOKUP, or INDEX and MATCH, when the workbook will be opened in Excel 2019 or earlier. In those versions an XLOOKUP formula will not calculate. If you are not sure what everyone uses, ask before switching a shared file. If you need a total rather than a single value, see our [SUMIFS examples](/sumifs-excel).
+```formula
+=XLOOKUP("Feb", B1:D1, XLOOKUP("Tea", A2:A4, B2:D4))
+```
+
+Answer: tea sales for February, **140** in the practice file. The inside formula finds the Tea row. The outside one picks the Feb column.
+
+## Which error did you get?
+
+| You see | Usual reason | Fix |
+|---|---|---|
+| #N/A, but the value is there | Extra spaces | Use `TRIM(F2)` as the first part, or clean the list |
+| #N/A with numbers | One side is text, the other a number | Use `VALUE(F2)` if the list has real numbers, or `F2&""` if the list is text |
+| #VALUE! | The two ranges are different sizes | Make both start and end on the same rows |
+| #NAME? | The function name is misspelled, or this Excel has no XLOOKUP | Check the spelling, then use INDEX and MATCH |
+| #SPILL! | Something is in the way of the answer | Clear the cells to the right |
+
+## What should you use in Excel 2016 or 2019?
+
+VLOOKUP with FALSE is fine when the search column comes first. To look left, use INDEX and MATCH. This is example 2 for older Excel:
+
+```formula
+=INDEX(A2:A7, MATCH("Desk mat", B2:B7, 0))
+```
+
+It gives **A105** and works in every version. Ask who opens the file before you change a shared sheet to XLOOKUP.
+
+## How do you change a VLOOKUP into an XLOOKUP?
+
+1. Keep the first part: the value you look for.
+2. Replace the table with its first column only: `A2:C7` becomes `A2:A7`.
+3. Replace the column number with that column: `3` becomes `C2:C7`.
+4. Delete FALSE. Add your "Not found" text.
+5. Check three answers against the old formula before you delete it.
+
+Need a total instead of one value? See [SUMIFS examples](/sumifs-excel). Need a count? See [COUNTIFS examples](/countifs-excel).

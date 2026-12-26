@@ -5,6 +5,7 @@ import path from 'node:path';
 import { KIT } from './content/kit.mjs';
 import { icon, iconFor, sectionIcon } from './icons.mjs';
 import { scene, hero } from './art3d.mjs';
+import { diagram } from './diagrams.mjs';
 
 const site = JSON.parse(fs.readFileSync('content/site.json', 'utf8'));
 const OUT = 'dist';
@@ -26,7 +27,7 @@ function inline(t) {
     .replace(/\u0000(\d+)\u0000/g, (m, n) => `<code>${codes[n]}</code>`);
 }
 const slugify = t => t.toLowerCase().replace(/<[^>]+>/g, '').replace(/&[a-z]+;/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-function markdown(src) {
+function markdown(src, sec = '') {
   const lines = src.replace(/\r/g, '').split('\n');
   const out = [], toc = [];
   let i = 0, promptN = 0;
@@ -51,6 +52,8 @@ function markdown(src) {
       const kind = m[1], title = m[2], body = []; i++;
       while (i < lines.length && lines[i].trim() !== ':::') body.push(lines[i++]);
       i++;
+      // :::diagram name, then the caption in words. The drawings live in diagrams.mjs
+      if (kind === 'diagram') { out.push(`<figure class="dg t-${sec}">${diagram(title.trim())}<figcaption>${inline(body.join(' '))}</figcaption></figure>`); continue; }
       const inner = markdown(body.join('\n')).html;
       out.push(`<aside class="callout ${kind}">${title ? `<span class="k">${inline(title)}</span>` : ''}${inner}</aside>`);
       continue;
@@ -93,7 +96,7 @@ const posts = fs.readdirSync('content/posts').filter(f => f.endsWith('.md')).map
   const meta = JSON.parse(raw.slice(0, cut));
   const body = raw.slice(cut + 5);
   const words = body.replace(/[#>*`|:\-\[\]()]/g, ' ').split(/\s+/).filter(Boolean).length;
-  const { html, toc } = markdown(body);
+  const { html, toc } = markdown(body, meta.section);
   if (!secBy[meta.section]) throw new Error(`${f}: unknown section ${meta.section}`);
   for (const k of ['slug', 'title', 'description', 'section', 'date', 'sources']) if (!meta[k]) throw new Error(`${f}: missing ${k}`);
   if (meta.slug + '.md' !== f) throw new Error(`${f}: slug must match file name`);
@@ -390,6 +393,9 @@ q.addEventListener('input',run);run()}</script>` + footer()));
     ['budget-template.xlsx', 'budget-template', 'Monthly budget', 'Track income, bills and spending. Comes with a filled-in example.'],
     ['calendar-2027.xlsx', 'excel-calendar-2027', '2027 calendar and leave tracker', 'Pick your weekend, add holidays and leave, and it colours itself.'],
     ['price-rise-calculator.xlsx', 'how-to-raise-prices', 'Price rise calculator', 'See how a price rise changes profit and how many customers you could lose and still be ahead.'],
+    ['first-customers-tracker.xlsx', 'find-first-customers', 'First customers tracker', 'Who you wrote to, who to follow up, and which channel brings buyers.'],
+    ['idea-validation-sheet.xlsx', 'validate-startup-idea', 'Idea validation sheet', 'Interview notes, a target you set first, and the likely range behind your sign-ups.'],
+    ['xlookup-practice.xlsx', 'xlookup-vs-vlookup', 'XLOOKUP practice workbook', 'Eleven lookups to try yourself. It checks each answer for you.'],
     ['countifs-examples.xlsx', 'countifs-excel', 'COUNTIFS practice workbook', 'Worked examples of COUNTIF and COUNTIFS to copy.'],
     ['amazon-fba-2027-calculator.xlsx', 'amazon-fba-fees-2027', 'Amazon FBA profit calculator', 'Estimate profit per unit after Amazon fees.'],
   ].filter(([f]) => fs.existsSync('static/files/' + f));
