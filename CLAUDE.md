@@ -82,3 +82,4 @@ gives it. email: empty until the owner gives a contact address (then add it to t
 - Bars and ranges must be drawn to scale. Drawn app windows must say "drawing, not a screenshot" in the caption. Made-up examples must say so.
 - tools/make_workbooks.py makes the XLOOKUP, first customers and idea validation files. After running it, recalculate the last two so previews show numbers.
 - update-chrome-critical-flaw-december-2026 is now the lasting "how to update Chrome" guide. When Google releases a new stable version, update its version table, takeaways and dates. Keep the address.
+- Use ```text for messages and templates people send to each other, ```prompt for AI prompts, ```formula for formulas.

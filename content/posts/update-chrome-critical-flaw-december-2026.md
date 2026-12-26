@@ -167,7 +167,7 @@ Google's notice does not say anyone is using these flaws in attacks. It does say
 
 Ask for the number, not for "done". The number shows who is still behind.
 
-```
+```text
 Please update Chrome today.
 1. Three-dot menu > Help > About Google Chrome
 2. Press Relaunch (finish any Incognito work first)

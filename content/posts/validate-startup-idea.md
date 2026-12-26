@@ -68,7 +68,7 @@ To make it real, we'll follow one example: **an app that helps small cafés orde
 
 Describe the problem without mentioning your product.
 
-```
+```text
 [Who] has trouble with [problem] when [situation].
 Today they [what they do instead].
 It costs them [time, money or stress].
@@ -89,7 +89,7 @@ People who have the problem, not people who like you. Y Combinator's talk on use
 
 Try past colleagues, online groups for that job, local businesses and introductions. Ask like this:
 
-```
+```text
 Hi [name], I'm trying to understand how [people like them] deal with [problem].
 
 Could I ask you a few questions for 15 minutes? I'm not selling anything.
@@ -133,7 +133,7 @@ In our example, 6 of 10 café owners had a workaround. The target was half, so t
 
 One page and one button. Any website builder will do.
 
-```
+```text
 Headline: [Result] without [pain]
 One line: For [who]. [What it does in plain words.]
 

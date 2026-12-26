@@ -157,7 +157,7 @@ So an old photo can still carry AI edits and an AI label, even if your switch ha
 6. **Check the export** for a Content Credentials label before you send it.
 7. **Tell the client what you did.** Copy this, and send it only if every line is true:
 
-```
+```text
 These images were edited from the original raw files in [app and version], with Adobe's generative AI features turned off.
 I used [masking / subject selection / colour and tone tools]. These do not create new content.
 No generative plug-ins were used.

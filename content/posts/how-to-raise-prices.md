@@ -145,7 +145,7 @@ If you sell on a marketplace, look at its fee bands before you choose the number
 
 **1. A regular client**
 
-```
+```text
 Subject: My rates from [DATE]
 
 Hi [NAME],
@@ -160,7 +160,7 @@ Thanks for working with me,
 
 **2. A subscription or retainer**
 
-```
+```text
 Subject: Your [PLAN] price is changing on [DATE]
 
 Hi [NAME],
@@ -176,7 +176,7 @@ If you want to stay, there's nothing to do. If you'd rather change to [CHEAPER O
 
 **3. Someone who says it's too expensive**
 
-```
+```text
 Hi [NAME],
 
 Thanks for telling me. I can't do the full job at the old price, but I can do [SMALLER VERSION] for [PRICE]. It leaves out [WHAT IS REMOVED].

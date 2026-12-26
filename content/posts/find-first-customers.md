@@ -89,7 +89,7 @@ Start with people who already trust you. Write 50 names before you write any mes
 
 Then send each person a short message of their own. Not a group post.
 
-```
+```text
 Hi [name], how is [something real about them]?
 
 I've started [business]. I help [who] get [result], for [price].
@@ -126,7 +126,7 @@ The tracker works out the day-4 date for you.
 
 **Day 4:**
 
-```
+```text
 Hi [name], a quick follow-up on my message from [day].
 
 [One useful thing: a tip, an example or an answer to a question they had.]
@@ -136,7 +136,7 @@ Is this something you'd like to talk about, or is now a bad time?
 
 **Day 10:**
 
-```
+```text
 Hi [name], I'll leave it here so I don't fill your inbox.
 
 If [the problem] comes up later, you can always write to me. Good luck with [something real about their work].
@@ -156,7 +156,7 @@ If someone says no, thank them and stop.
 
 Partners are the one most people forget. A florist and a wedding photographer want the same customer and don't compete. So do a bookkeeper and an IT support firm. Write to three of them:
 
-```
+```text
 Hi [name], we both work with [customer type]. People often ask me for [what they sell], and I'd like someone good to send them to.
 
 Could we talk for 15 minutes about sending each other work?
@@ -186,7 +186,7 @@ Do these four things in the week you finish the job:
 3. Ask: "Who else do you know with this problem?"
 4. Write down where they came from.
 
-```
+```text
 Hi [name], thank you for working with me on [job].
 
 Two small things. Could you write two sentences about what changed for you? I'd like to put them on my website with your name, if that's all right.

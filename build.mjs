@@ -41,7 +41,7 @@ function markdown(src, sec = '') {
       out.push(`<h${lvl} class="h" id="${id}">${txt}</h${lvl}>`); i++; continue;
     }
     if (l.startsWith('```')) {
-      const kind = l.slice(3).trim() || 'prompt', label = kind === 'formula' ? 'Formula' : 'Prompt';
+      const named = l.slice(3).trim(), kind = named === 'formula' ? 'formula' : 'prompt', label = { formula: 'Formula', text: 'Template' }[named] || 'Prompt'; // ```text = a message or template for people, not an AI prompt
       const body = []; i++;
       while (i < lines.length && !lines[i].startsWith('```')) body.push(lines[i++]);
       i++; promptN++;
