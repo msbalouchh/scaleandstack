@@ -17,7 +17,7 @@
       "seoDescription": "Which AI tools fit your job, how to set them up and what never to hand over. Guides by role, with prices, sources and the date we checked.",
       "guide": [
         "AI tools can save real time at work, but the right one depends on your job, and some information should never go into one. This section covers which tools fit which roles, how to set them up and what to keep out.",
-        "Start with <a href=\"/ai-toolkit-for-every-job\">the AI toolkit for every job</a>, which suggests tools by role. <a href=\"/claude-quick-write\">Claude Quick Write</a> explains one feature step by step, and the free <a href=\"/ai-prompts\">AI prompt library</a> has prompts ready to copy for your job."
+        "Start with <a href=\"/ai-toolkit-for-every-job\">the AI toolkit for every job</a>. We gave an AI assistant six real work tasks and show what it got right and what it made up. Then learn <a href=\"/how-to-write-ai-prompts\">how to write prompts</a> that cut those mistakes. <a href=\"/claude-quick-write\">Claude Quick Write</a> explains one feature step by step, and the free <a href=\"/ai-prompts\">AI prompt library</a> has prompts ready to copy for your job."
       ]
     },
     {
@@ -73,7 +73,7 @@
       "seoDescription": "SEO, social media, email and advertising guides for small teams: what to do first, what it costs and how to tell whether it is working.",
       "guide": [
         "Marketing for a small team means doing a few things well rather than everything at once. This section starts with search, because a page that Google doesn't know about can't bring in a single visitor.",
-        "Read <a href=\"/get-website-indexed-by-google\">how to get your website indexed by Google</a> first. It covers Search Console, sitemaps and the reasons a page stays out of the index. For selling online, the <a href=\"/product-page-checklist\">product page checklist</a> in E-commerce shows what a page needs before you spend on ads."
+        "Read <a href=\"/get-website-indexed-by-google\">how to get your website indexed by Google</a> first. It uses the real Search Console numbers from this site, and explains what each status means and what to do about it. If AI helps with your captions and emails, <a href=\"/how-to-write-ai-prompts\">our prompt tests</a> show how to stop it inventing promises. For selling online, the <a href=\"/product-page-checklist\">product page checklist</a> in E-commerce shows what a page needs before you spend on ads."
       ]
     },
     {

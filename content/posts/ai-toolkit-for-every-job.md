@@ -1,111 +1,165 @@
 {
  "slug": "ai-toolkit-for-every-job",
  "section": "ai-at-work",
- "kicker": "The big guide",
+ "kicker": "Tested by job",
  "lead": true,
  "title": "The AI toolkit for every job: what to hand over and what to keep",
  "seoTitle": "AI tools for work, job by job",
- "description": "How teachers, estate agents, shop owners, bookkeepers and freelancers can use AI at work: the tasks to hand over, the checks to keep, and prompts to copy.",
- "standfirst": "The tasks AI does well, the checks you must never skip, and prompts you can copy, set out job by job.",
+ "description": "AI tools for work, tested on six tasks: a quiz, a listing, invoices, a customer reply, a job advert and a client brief. See what to hand over.",
+ "standfirst": "Six jobs, six real tasks, and what the AI wrote back. Use the results to decide what to hand over and what to keep.",
  "date": "2026-12-17",
  "time": "09:00",
- "image": "https://images.unsplash.com/photo-1762341110466-7d493b93ab4c",
- "imageAlt": "Woman working on a laptop at a desk with notebooks",
- "imageCredit": "https://unsplash.com/photos/woman-working-on-laptop-at-desk-with-notebooks-pzjeeyl5C38",
  "takeaways": [
-  "Most people need one general AI assistant they know well, not five tools they half use.",
-  "AI is strongest at first drafts, summaries, rewording and turning messy notes into structure.",
-  "Facts, prices, legal wording and anything about a named person always get a human check.",
-  "Never paste personal or client data into a tool until you have checked how it uses your data."
+  "We ran six everyday work tasks in Gemini on 27 December 2026 and checked every answer.",
+  "The sums were right: a four-line invoice total and five fraction answers.",
+  "The trouble was invented details, such as \"integrated appliances\" in a flat we had only said had a new kitchen.",
+  "Telling it to use only your facts, and to list what is missing, fixed most of this. You still have to read every line."
  ],
  "faq": [
-  {"q": "Do I need a paid AI plan for work?", "a": "Not to start. Use a free plan for two weeks, write down the tasks you repeat every day, and only pay if the free limits get in the way of those tasks."},
-  {"q": "Is it safe to paste client details into an AI tool?", "a": "Only after you have read the tool's data settings and your own organisation's rules. Remove names, addresses, account numbers and health details unless you are sure the plan you use allows it and your client would agree."},
-  {"q": "Will AI replace my job?", "a": "For most roles, AI changes how the routine parts are done rather than the whole job. The parts that need judgement, relationships and responsibility for the result stay with people."},
-  {"q": "Which AI assistant should I choose?", "a": "Pick the one that fits the tools you already use, such as your email and documents, and learn it well. Switching between several assistants wastes more time than any difference between them saves."}
+  {
+   "q": "Do I need a paid AI plan for work?",
+   "a": "Not to start. Use a free plan for two weeks, write down the tasks you repeat every day, and only pay if the free limits get in the way of those tasks."
+  },
+  {
+   "q": "Is it safe to paste client details into an AI tool?",
+   "a": "Only after you have read the tool's data settings and your own organisation's rules. Remove names, addresses, account numbers and health details unless you are sure the plan you use allows it and your client would agree."
+  },
+  {
+   "q": "Will AI replace my job?",
+   "a": "For most roles, AI changes how the routine parts are done rather than the whole job. The parts that need judgement, relationships and responsibility for the result stay with people."
+  },
+  {
+   "q": "Which AI assistant should I choose?",
+   "a": "Pick the one that fits the tools you already use, such as your email and documents, and learn it well. Switching between several assistants wastes more time than any difference between them saves."
+  }
  ],
  "sources": [
-  {"name": "Anthropic: prompt engineering overview", "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"},
-  {"name": "ICO: guidance on AI and data protection", "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/"}
- ]
+  {
+   "name": "Anthropic: prompt engineering overview",
+   "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"
+  },
+  {
+   "name": "ICO (UK): guidance on AI and data protection",
+   "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/artificial-intelligence/guidance-on-ai-and-data-protection/"
+  }
+ ],
+ "updated": "2026-12-27",
+ "checked": "2026-12-27"
 }
 ---
-Most people do not need more AI tools. They need to know which parts of their own job an AI assistant handles well, and which parts it should never touch. This guide goes job by job: what to hand over, what to check yourself, and prompts you can copy today.
+Give AI the slow, low-risk parts of your job: first drafts, summaries, question lists and rewording. Keep the parts you are paid to get right: prices, promises, legal wording and decisions about people. To see where that line falls, we gave one AI assistant six real tasks from six jobs and checked every answer.
 
-## The one rule that works in every job
+:::info How we tested
+We ran each prompt once in Gemini on 27 December 2026, on Auto mode, each in its own new chat. The people and businesses are made up. Quotes are copied from the answers, with cuts marked by "...". Another assistant, or a second run, may answer differently.
+:::
 
-Give AI the parts of a task that are slow but low-risk, and keep the parts you are paid to get right. A first draft of an email is slow and low-risk. The price in that email is not. A lesson outline is slow and low-risk. A judgement about a named pupil is not.
+## What happened in each job?
 
-When you follow that rule, AI saves time without creating new problems. When you break it, you end up checking everything twice and trusting nothing.
+| Job | Task we gave it | What was good | What needed fixing |
+|---|---|---|---|
+| Teacher | Five fraction questions with answers | All five answers correct | Nothing wrong. Check the level suits your class |
+| Estate agent | A listing from five facts | Short and accurate, with strict rules | With a loose prompt, it added features we never mentioned |
+| Bookkeeper | A payment reminder for three invoices and a credit note | The total was right | Tone was a little flat |
+| Shop owner | A reply about a broken mug | Kind and clear | With a loose prompt, it said a refund had been started |
+| Recruiter | A job advert from five facts | Plain and friendly | It added "no prior experience is needed" |
+| Freelancer | Questions to ask before pricing a website | Six useful questions | Nothing wrong. Some may be too technical for the client |
 
-Not sure which assistant to use? We compared the [prices of ChatGPT, Claude and Gemini by job](/chatgpt-vs-claude-vs-gemini).
+The pattern: **the sums were fine and the invented details were not.** That is the opposite of what many people check for.
 
-## What AI does well in each job
+## Teachers: quizzes and answer keys
 
-| Job | Hand to AI | Always check yourself |
-|---|---|---|
-| Teacher | Lesson outlines, quiz questions, simpler or harder versions of a worksheet | Facts, curriculum fit, anything about a named pupil |
-| Estate agent | Listing drafts, viewing follow-ups, social posts | Room sizes, tenure, prices and any legal wording |
-| Shop owner | Product descriptions, reply templates, stock notes into a summary | Claims about the product, refund rules, prices |
-| Bookkeeper | Client emails, checklists, turning notes into a plan | Every number, tax rule and deadline |
-| Freelancer | Proposals, project plans, meeting summaries | Scope, fees and what you are promising |
-| Recruiter | Job adverts, interview questions, scheduling messages | Shortlisting decisions and anything that could be unfair |
-
-The pattern is the same in every row. AI is good with words and structure. It is not a source of truth for facts, figures or decisions about people.
-
-## How to write a prompt that gets a usable first draft
-
-Most weak AI output comes from a weak request. A good work prompt has four parts: who the AI should act as, the facts it may use, who the result is for, and the limits. Anthropic's own prompting guide makes the same point: be clear and direct, give context, and say what a good answer looks like.
-
+```prompt
+You are a maths teacher. Write 5 quiz questions on adding fractions with different denominators for 11-year-olds, from easy to hard. Then give an answer key with each answer in its simplest form. No introduction. Write fractions like 1/2.
 ```
-You are an experienced [JOB]. Using only the facts below, write a [TASK] for [AUDIENCE] in a warm, plain tone, under [LENGTH] words. Do not invent details. At the end, list anything you needed but did not have.
+
+It started with 1/4 + 1/2 and finished with 5/6 + 3/4. We worked out all five separately in code, and the answer key was right each time.
+
+**Hand over:** practice questions, easier and harder versions, a first lesson outline. **Keep:** checking every answer, and anything about a named pupil.
+
+## Estate agents: listings
+
+This was the clearest difference. First, a loose prompt:
+
+```prompt
+Write a property listing for a two-bedroom flat on the third floor with a balcony and a new kitchen, near the station.
+```
+
+The kitchen now had features we never mentioned:
+
+> Contemporary cabinetry, worktops, and integrated appliances designed for everyday cooking and storage.
+
+It also said the living room had "direct balcony access". We had not said where the balcony was. A buyer who finds no integrated appliances has a fair complaint.
+
+Then the strict version:
+
+```prompt
+You are an experienced estate agent. Using only the facts below, write a property listing for first-time buyers in a warm, plain tone, under 90 words. Do not invent details. At the end, list anything you needed but did not have.
+Facts: two-bedroom flat, third floor, balcony, new kitchen, near the station.
+```
+
+> A welcoming two-bedroom flat on the third floor, ideal for first-time buyers. Enjoy a new kitchen for everyday cooking and a balcony for fresh air.
+
+It then listed what was missing, including the price, lease length, service charge and lift access. That list is a useful checklist before a viewing.
+
+**Hand over:** the first draft and follow-up messages. **Keep:** sizes, tenure, prices and every feature. Type those in from your own records.
+
+## Bookkeepers: chasing payment
+
+We gave it invoices for 386.40, 1,219.75 and 94.60, less a credit note of 57.25, and asked for a polite email with the total. It gave **1,643.50**, which is correct.
+
+It also noticed what we had left out: the client's name, the currency and the payment details.
+
+**Hand over:** reminder emails and document requests. **Keep:** tax, deadlines and the final sum. One correct total is not proof that the next one will be. For a list of overdue invoices, a formula is safer: see our [accounts receivable aging report](/accounts-receivable-aging-report-excel).
+
+## Shop owners: customer replies
+
+Without our refund policy, the AI told the customer: "I've initiated a full refund for your order right away." Nobody had. With the policy in the prompt, it asked for a photo and gave the real refund time instead. Both replies are in our guide to [writing AI prompts that work](/how-to-write-ai-prompts).
+
+**Hand over:** reply templates and first drafts of product descriptions. **Keep:** refund promises, delivery dates and claims about the product.
+
+## Recruiters: job adverts
+
+We said "training given" and told it not to add requirements. It still wrote "No prior experience is needed". That is a hiring decision, and it wasn't the AI's to make.
+
+**Hand over:** the first draft and interview questions. **Keep:** who can apply, pay, and every decision about a person.
+
+## Freelancers: questions before a quote
+
+```prompt
+You are an experienced freelance web designer. A client wrote: "We need a new website, nothing fancy, maybe five pages, and it should come up on Google. We want it soon." Write the 6 questions I should ask before I give a price. One line each. Do not suggest a price.
+```
+
+One of the six was about who approves the work:
+
+> Who has final sign-off on copy and design, and how quickly can they turn around feedback so we do not stall?
+
+This may be the best use of all. A list of questions can't promise anything on your behalf.
+
+**Hand over:** questions, outlines and meeting summaries. **Keep:** your price, your terms and what you agree to deliver.
+
+## A prompt that works for any job
+
+The strict tests all used the same shape:
+
+```prompt
+You are an experienced [JOB]. Using only the facts below, write a [TASK] for [READER] in a warm, plain tone, under [LENGTH] words. Do not invent details. At the end, list anything you needed but did not have.
 Facts: [PASTE FACTS]
 ```
 
-The last line matters most. Asking the tool to list what is missing stops it from filling gaps with confident guesses.
+Then read the answer one sentence at a time and ask: "Did I tell it that?"
 
-:::tip Save your best prompts
-Keep a simple document of prompts that worked, one per task. After a month you will have a personal toolkit that saves more time than any new app.
-:::
+## What should you never paste into an AI tool?
 
-## Job by job: where the real time savings are
-
-### Teachers
-
-The biggest win is variation. Paste a worksheet and ask for an easier and a harder version, or ten quiz questions at three levels. Check every fact and answer key yourself, and keep pupil names and personal details out of the tool unless your school has approved it for that use.
-
-### Estate agents
-
-Turn your viewing notes into a first listing draft, then edit. Ask for three different opening lines and pick one. Never let AI guess measurements, tenure or prices: type those in from your own records, and read the final copy against them before it goes live.
-
-### Shop owners
-
-Ask for product descriptions in your own voice by pasting two descriptions you already like as examples. Use AI to draft polite replies to common questions, such as delivery times, then keep them as templates. Your refund and delivery terms should come from your own policy, word for word.
-
-### Bookkeepers and accountants
-
-AI helps most with communication: chasing missing documents, explaining a deadline in plain words, or turning a call into a checklist. It should not calculate tax or decide how a rule applies. Treat any number it produces as unchecked until you have worked it out yourself.
-
-### Freelancers
-
-Use AI to turn a client's rambling brief into a clear scope with questions to ask. Then write your own price and terms. A proposal that over-promises because a tool wrote it confidently is still your promise.
-
-## Your data: the check to do before anything else
-
-Before you paste work material into any AI tool, find out three things: whether your chats are used to train the model, how long they are kept, and whether your organisation allows the tool. If you work with personal data in the UK, the Information Commissioner's Office has detailed guidance on AI and data protection; other countries' data regulators publish similar advice.
+Find out three things first: whether your chats are used to train the model, how long they are kept, and whether your employer allows the tool. In the UK, the Information Commissioner's Office publishes guidance on AI and data protection. Look for your own country's data regulator if you work elsewhere.
 
 :::warning Keep these out unless you are sure
-Names with personal details, addresses, account or card numbers, health information, passwords and anything a client told you in confidence.
+Names with personal details, addresses, account or card numbers, health information, passwords, and anything a client told you in confidence. Our tests used made-up details for this reason.
 :::
 
 ## A two-week plan to start
 
-1. Pick one assistant and use only that one.
-2. Each day, give it one real task from the table above.
-3. Write down how long the task took before and after.
+1. Pick one assistant. We compared the [prices of ChatGPT, Claude and Gemini](/chatgpt-vs-claude-vs-gemini).
+2. Give it one real task a day, with the private details taken out.
+3. Write down how long the task took, **including your checking time**.
 4. Keep the prompts that worked in one document.
-5. After two weeks, decide whether a paid plan would save enough time to be worth it.
-
-If you are new to writing prompts, start with our guide to [writing AI prompts that work](/how-to-write-ai-prompts).
-
-Prefer talking to typing? Our guide to [Claude Quick Write](/claude-quick-write) covers dictating into desktop apps, with a privacy checklist to read first.
+5. After two weeks, pay for a plan only if you saved more time than it costs.
