@@ -198,6 +198,8 @@ Answer: tea sales for February, **140** in the practice file. The inside formula
 | #NAME? | The function name is misspelled, or this Excel has no XLOOKUP | Check the spelling, then use INDEX and MATCH |
 | #SPILL! | Something is in the way of the answer | Clear the cells to the right |
 
+If you're comparing two whole lists and getting lots of false #N/A results, our guide to [reconciling two lists in Excel](/reconcile-two-lists-excel) cleans both sides first and checks the totals too.
+
 ## What should you use in Excel 2016 or 2019?
 
 VLOOKUP with FALSE is fine when the search column comes first. To look left, use INDEX and MATCH. This is example 2 for older Excel:
