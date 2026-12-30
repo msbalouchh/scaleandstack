@@ -178,6 +178,8 @@ Microsoft says it permanently deletes the duplicate data and suggests copying th
 4. **If it was paid twice,** send the supplier both payment dates and ask for a refund or a credit note.
 5. **Check the bank details too.** A copy of a real bill with a new account number may be a [fake invoice scam](/fake-invoice-scam).
 
+To keep track of the invoices you send out, and who has really paid them, try our free [Excel invoice tracker template](/excel-invoice-tracker-template).
+
 Run the check just before each payment run, while the money is still yours.
 
 New to these formulas? Our [COUNTIFS guide](/countifs-excel) has six examples and a practice file, and [SUMIFS](/sumifs-excel) will total what you've paid each supplier. To see who still owes you, build an [accounts receivable aging report](/accounts-receivable-aging-report-excel).

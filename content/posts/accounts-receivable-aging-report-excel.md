@@ -71,7 +71,7 @@ We ran this in LibreOffice Calc, a free spreadsheet app, on 23 December 2026. Th
 
 ## 1. Set up your invoice list
 
-Use one row per invoice, with these columns:
+If you don't keep a list yet, our free [Excel invoice tracker template](/excel-invoice-tracker-template) has the same columns and works out the balance and status for you. Otherwise, use one row per invoice, with these columns:
 
 | Column | What goes in it |
 |---|---|
