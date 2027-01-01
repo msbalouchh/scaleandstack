@@ -181,6 +181,7 @@ Not much, and that's deliberate. A tracker you update in two minutes a day beats
 - **Type payments the day they arrive.** Add them to "Paid so far" rather than overwriting it, and fill in the paid date only when the balance reaches zero.
 - **Spell client names the same way.** "Harbour Cafe" and "Harbour Café" count as two clients in any total by client.
 - **Check for repeats before you pay supplier bills.** If you also track bills you owe, our guide to [finding duplicate invoices in Excel](/find-duplicate-invoices-excel) catches the ones a simple check misses.
+- **Match payments to your bank statement each month.** Our [bank reconciliation in Excel template](/bank-reconciliation-excel) pairs each bank line with your records, even when the same amount appears twice.
 
 If you still need the invoices themselves, the free invoice generator in our [business kit](/business-kit) makes them in your browser.
 

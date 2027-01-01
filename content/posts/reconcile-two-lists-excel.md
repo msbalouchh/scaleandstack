@@ -198,6 +198,6 @@ To count with more than one condition, such as supplier and month, see our [COUN
 
 ## Limits of this check
 
-- It needs a shared reference. Lists matched only on date and amount, such as many bank statements, need a different approach.
+- It needs a shared reference. Lists matched only on date and amount, such as many bank statements, need a different approach: our [bank reconciliation in Excel guide](/bank-reconciliation-excel) shows one.
 - It treats references as text. Very long numbers and numbers with leading zeros can still trip COUNTIF, as our duplicate invoices guide explains. Adding a letter or a supplier name in front of the reference avoids it.
 - We tested the files in LibreOffice Calc 24.2, not in Excel or Google Sheets. The test lists are invented, so open the example file and check it does what you expect before you rely on it.
